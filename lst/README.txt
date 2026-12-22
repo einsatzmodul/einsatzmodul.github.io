@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.22:
+- MacBook: Die Kacheln in der Seitenleiste rechts sind kleiner, der Inhalt links hat dadurch etwas mehr Platz. iPad und Handy sind unverändert.
+
 Version 8.21:
 - Layout-Auswahl: neben Handy und iPad gibt es jetzt „MacBook / Laptop“. Umschalten über Menü, „Layout wechseln“. Auch bei Zusatz-Monitoren wählbar.
 - MacBook: Die obere Leiste passt sich der Fensterbreite an, nichts überlappt mehr. Wird es eng, fallen zuerst Versionsnummer, Verbindungstext und Uhr weg; in schmalen Fenstern wird die Leiste zweizeilig. Der Rest der Seite ist wie beim iPad.

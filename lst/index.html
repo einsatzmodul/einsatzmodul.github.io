@@ -362,6 +362,11 @@ html[data-device="mac"]:is([data-tbfit="5"],[data-tbfit="6"]) #topbar #deskTag{m
 html[data-device="mac"][data-tbfit="6"] #topbar{flex-wrap:wrap!important;justify-content:space-between;row-gap:5px}
 html[data-device="mac"][data-tbfit="6"] #topbar #simCtl{order:3;flex:1 0 100%;flex-wrap:wrap;row-gap:4px}
 html[data-device="mac"][data-tbfit="6"] .outer-grid>aside{top:76px!important}
+/* v8.22: MacBook – kleinere Kacheln in der Seitenleiste */
+html[data-device="mac"] .outer-grid{grid-template-columns:1fr 78px}
+html[data-device="mac"] .bereiche-card{padding:8px!important}
+html[data-device="mac"] .bereiche-card nav{gap:6px!important}
+html[data-device="mac"] .bereiche-card nav button{width:60px!important;height:min(40px,var(--navbtn,40px))!important;min-height:34px;font-size:10.5px!important;padding:0 2px!important}
 
 /* ═══ v7.25: Handy-Ansicht aufgeräumt ═══════════════════════════════════════════════════════════ */
 html[data-device="handy"] body{font-size:15px;-webkit-text-size-adjust:100%}
@@ -497,7 +502,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
 <header id="topbar">
  <div class="tb-left">
   <span class="tb-brand"><span class="tb-logo">🚑</span><span class="tb-name">Leitstelle<b>.sim</b></span></span>
-  <span id="versionTag" class="tb-ver">v8.21</span>
+  <span id="versionTag" class="tb-ver">v8.22</span>
   <span id="syncState"></span>
   <a id="deskTag" href="#" onclick="renameDesk();return false" title="Name dieses Platzes (für „offen an …“) – antippen zum Ändern"></a>
  </div>
