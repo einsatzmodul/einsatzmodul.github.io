@@ -333,6 +333,35 @@ html[data-ui="plain"] #topbar .tb-ico.off{opacity:.55;text-decoration:line-throu
 @media (max-width:860px){#topbar #simCtl{justify-content:flex-start!important;overflow-x:auto;scrollbar-width:none}#topbar #simCtl::-webkit-scrollbar{display:none}#topbar #simCtl .tb-group{flex:0 0 auto}}
 @media (max-width:1200px){#topbar .tb-areasel .lbl{display:none}#topbar .tb-areasel select{max-width:110px}}
 @media (max-width:1100px){html[data-ui="plain"] #topbar .tb-tog .st{display:none}html[data-ui="plain"] #topbar .tb-tog{padding:4px 7px}html[data-ui="plain"] #topbar .tb-group{gap:4px}#topbar .tb-left{gap:6px}#topbar .tb-brand{padding-right:6px}}
+/* v8.21: MacBook – obere Leiste einzeilig ohne Überlappung. data-tbfit (1–6, siehe tbFit) spart stufenweise Platz */
+html[data-device="mac"] #topbar{flex-wrap:nowrap!important;gap:12px;padding:5px 14px!important}
+html[data-device="mac"] #topbar .tb-left,html[data-device="mac"] #topbar .tb-right{flex:0 0 auto;flex-wrap:nowrap}
+html[data-device="mac"] #topbar #simCtl{flex:0 0 auto;order:0;margin:0 auto;gap:0;overflow:visible}
+html[data-device="mac"] #topbar .tb-name{display:inline!important}
+html[data-device="mac"] #topbar .tb-ver,html[data-device="mac"] #topbar #syncState .stxt{display:inline}
+html[data-device="mac"] #topbar .tb-clock{display:inline-block!important}
+html[data-device="mac"] #topbar .tb-group{gap:6px}
+html[data-device="mac"] #topbar .tb-tools{margin-left:14px}
+html[data-device="mac"] #topbar .tb-tog{padding:4px 8px!important;font-size:12px!important;gap:5px}
+html[data-device="mac"] #topbar .tb-tog .st{display:inline;font-size:10px!important;padding:0 4px!important}
+html[data-device="mac"] #topbar .tb-area button,html[data-device="mac"] .tb-menu-btn{padding:4px 9px!important;font-size:12px!important}
+html[data-device="mac"] #topbar .tb-btn{padding:4px 8px}
+html[data-device="mac"] #topbar #deskTag{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+html[data-device="mac"][data-tbfit] #topbar .tb-ver{display:none}
+html[data-device="mac"][data-tbfit]:not([data-tbfit="1"]) #topbar #syncState .stxt{display:none}
+html[data-device="mac"]:is([data-tbfit="3"],[data-tbfit="4"],[data-tbfit="5"],[data-tbfit="6"]) #topbar .tb-tog{padding:3px 6px!important;font-size:11px!important;gap:4px}
+html[data-device="mac"]:is([data-tbfit="3"],[data-tbfit="4"],[data-tbfit="5"],[data-tbfit="6"]) #topbar .tb-tog .st{font-size:9px!important;padding:0 3px!important}
+html[data-device="mac"]:is([data-tbfit="3"],[data-tbfit="4"],[data-tbfit="5"],[data-tbfit="6"]) #topbar .tb-area button{padding:3px 7px!important;font-size:11px!important}
+html[data-device="mac"]:is([data-tbfit="3"],[data-tbfit="4"],[data-tbfit="5"],[data-tbfit="6"]) #topbar{gap:8px;padding:5px 10px!important}
+html[data-device="mac"]:is([data-tbfit="4"],[data-tbfit="5"],[data-tbfit="6"]) #topbar .tb-clock{display:none!important}
+html[data-device="mac"]:is([data-tbfit="5"],[data-tbfit="6"]) #topbar .tb-group{gap:4px}
+html[data-device="mac"]:is([data-tbfit="5"],[data-tbfit="6"]) #topbar .tb-tools{margin-left:8px}
+html[data-device="mac"]:is([data-tbfit="5"],[data-tbfit="6"]) #topbar .tb-left,html[data-device="mac"]:is([data-tbfit="5"],[data-tbfit="6"]) #topbar .tb-right{gap:5px}
+html[data-device="mac"]:is([data-tbfit="5"],[data-tbfit="6"]) #topbar .tb-brand{padding-right:6px}
+html[data-device="mac"]:is([data-tbfit="5"],[data-tbfit="6"]) #topbar #deskTag{max-width:90px}
+html[data-device="mac"][data-tbfit="6"] #topbar{flex-wrap:wrap!important;justify-content:space-between;row-gap:5px}
+html[data-device="mac"][data-tbfit="6"] #topbar #simCtl{order:3;flex:1 0 100%;flex-wrap:wrap;row-gap:4px}
+html[data-device="mac"][data-tbfit="6"] .outer-grid>aside{top:76px!important}
 
 /* ═══ v7.25: Handy-Ansicht aufgeräumt ═══════════════════════════════════════════════════════════ */
 html[data-device="handy"] body{font-size:15px;-webkit-text-size-adjust:100%}
@@ -468,7 +497,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
 <header id="topbar">
  <div class="tb-left">
   <span class="tb-brand"><span class="tb-logo">🚑</span><span class="tb-name">Leitstelle<b>.sim</b></span></span>
-  <span id="versionTag" class="tb-ver">v8.20</span>
+  <span id="versionTag" class="tb-ver">v8.21</span>
   <span id="syncState"></span>
   <a id="deskTag" href="#" onclick="renameDesk();return false" title="Name dieses Platzes (für „offen an …“) – antippen zum Ändern"></a>
  </div>
@@ -477,7 +506,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
   <div id="areaSel" class="seg tb-area" title="Welcher Bereich wird disponiert?" style="display:none"><button data-v="fri" onclick="setDispatchArea('fri')">Friesland</button><button data-v="whv" onclick="setDispatchArea('whv')">Wilhelmshaven</button></div>
   <a id="homeLink" href="#" onclick="render('leitstelle');return false" class="hidden tb-btn" title="Zur Leitstelle">🏠 <span>Leitstelle</span></a>
   <a id="monitorLink" href="#" onclick="showMonitorQR();return false" class="tb-btn" title="Monitor hinzufügen">📺 <span>Monitor</span></a>
-  <a id="deviceSwitchLink" href="#" onclick="switchViewLink();return false" class="tb-btn" title="Ansicht wechseln (Tablet/Handy)">📱 <span>Ansicht</span></a>
+  <a id="deviceSwitchLink" href="#" onclick="switchViewLink();return false" class="tb-btn" title="Ansicht wechseln (Handy/iPad/MacBook)">📱 <span>Ansicht</span></a>
   <a href="#" onclick="localStorage.removeItem('dlrg-jet-scenario');location.reload();return false" class="tb-btn" title="Szenario wechseln">🔀 <span>Szenario</span></a>
   <a id="wxChip" href="#" onclick="wxOpen();return false" class="tb-btn" title="Wetter"><b id="wxChipT">🌡️ –</b></a>
   <span id="tbClock" class="tb-clock" title="Uhrzeit"></span>
@@ -2340,13 +2369,15 @@ function chooseDeviceMode(mode){
  localStorage.setItem("dlrg-jet-device",mode);
  location.reload();
 }
+// v8.21: dritte Auswahl „mac“ – Layout wie iPad, obere Leiste passt sich der Fensterbreite an (tbFit)
+const DEVICE_MODES=["handy","ipad","mac"];
 let deviceMode=localStorage.getItem("dlrg-jet-device");
 let monitorStartPage=null;
 if(IS_MONITOR){
  try{monitorStartPage=sessionStorage.getItem(MONITOR_VIEW_KEY)}catch(e){}
  const pages=NAV_PAGES_ALL.filter(x=>SC_BASE==="fri-whv"||REGION||x[0]!=="nachbarLks");
  if(!monitorStartPage||!pages.some(x=>x[0]===monitorStartPage)){
-   const dm=deviceMode==="handy"?"handy":"ipad";
+   const dm=DEVICE_MODES.includes(deviceMode)?deviceMode:"ipad";
    document.getElementById("app").innerHTML=`<div class="card" style="max-width:560px;margin:40px auto">
     <h2>🖥️ Zusatz-Monitor</h2>
     <p class="muted">Dieser Bildschirm ist live mit der Leitstelle ${esc(MONITOR_PARAMS.sid)} verbunden (${esc(SCENARIOS[currentScenarioId].label)}). Alle Änderungen erscheinen hier und auf allen anderen Monitoren in Echtzeit. Welche Ansicht soll dieser Monitor zeigen?</p>
@@ -2359,8 +2390,9 @@ if(IS_MONITOR){
     <div id="mRoleName" style="display:none;margin-top:6px"><input id="mDeskName" placeholder="Name des Platzes, z. B. Platz 2" value="${esc((()=>{try{return localStorage.getItem("lst-desk-name-mon-platz")||""}catch(e){return ""}})())}"></div>
     <label style="margin-top:14px">Layout</label>
     <div class="row">
-     <button id="mLayoutipad" class="${dm==="ipad"?"primary":""}" onclick="monitorPickLayout('ipad')">📲 iPad / Bildschirm</button>
-     <button id="mLayouthandy" class="${dm==="handy"?"primary":""}" onclick="monitorPickLayout('handy')">📱 Handy</button>
+     <button id="mLayoutipad" class="${dm==="ipad"?"primary":""}" onclick="monitorPickLayout('ipad')">iPad / Bildschirm</button>
+     <button id="mLayoutmac" class="${dm==="mac"?"primary":""}" onclick="monitorPickLayout('mac')">MacBook</button>
+     <button id="mLayouthandy" class="${dm==="handy"?"primary":""}" onclick="monitorPickLayout('handy')">Handy</button>
     </div>
     <label style="margin-top:14px">Ansicht</label>
     <div class="answer">${pages.map(x=>`<button style="padding:16px" onclick="monitorPickView('${x[0]}')">${esc(x[1])}</button>`).join("")}</div>
@@ -2370,8 +2402,8 @@ if(IS_MONITOR){
    document.getElementById("monitorLink")?.remove();
    document.querySelector('a[onclick*="dlrg-jet-scenario"]')?.remove();
    document.getElementById("deviceSwitchLink")?.remove();
-   window.monitorPickLayout=m=>{localStorage.setItem("dlrg-jet-device",m);["ipad","handy"].forEach(x=>document.getElementById("mLayout"+x).className=x===m?"primary":"")};
-   if(deviceMode!=="handy"&&deviceMode!=="ipad")localStorage.setItem("dlrg-jet-device",dm);
+   window.monitorPickLayout=m=>{localStorage.setItem("dlrg-jet-device",m);DEVICE_MODES.forEach(x=>document.getElementById("mLayout"+x).className=x===m?"primary":"")};
+   if(!DEVICE_MODES.includes(deviceMode))localStorage.setItem("dlrg-jet-device",dm);
    window.monitorPickRole=r=>{window._mRole=r;["monitor","platz"].forEach(x=>document.getElementById("mRole"+x).className=x===r?"primary":"");
      document.getElementById("mRoleName").style.display=r==="platz"?"":"none";
      document.getElementById("mRoleHint").textContent=r==="platz"?"Ein weiterer Disponenten-Platz: eigener Name, eigene Notrufannahme und Übungsanrufe, Notrufe/Einsätze können hierher verlegt werden.":"Gehört zu einem bestehenden Platz: zeigt alles live an, hier klingelt aber nichts und es entstehen keine eigenen Übungsanrufe."};
@@ -2380,14 +2412,15 @@ if(IS_MONITOR){
      if(r==="platz"){const n=(document.getElementById("mDeskName")?.value||"").trim();if(n)localStorage.setItem("lst-desk-name-mon-platz",n.slice(0,30))}}catch(e){};location.reload()};
    throw new Error("Warte auf Monitor-Ansicht");
  }
- deviceMode=localStorage.getItem("dlrg-jet-device")==="handy"?"handy":"ipad";
+ if(!DEVICE_MODES.includes(deviceMode))deviceMode="ipad";
 }
-if(!isTerminalLink && (deviceMode!=="handy" && deviceMode!=="ipad")){
+if(!isTerminalLink && !DEVICE_MODES.includes(deviceMode)){
  document.getElementById("app").innerHTML=`<div class="card" style="max-width:480px;margin:40px auto">
   <h2>Wie zeigst du die Leitstelle an?</h2>
-  <p class="muted">Legt das Layout fest (feste Seitenleiste/Funkleiste für iPad, schlankes einspaltiges Layout für Handy). Kann jederzeit oben über „📱⇄📲 Ansicht wechseln“ geändert werden.</p>
-  <button class="primary" style="width:100%;margin-top:10px;text-align:left;padding:16px" onclick="chooseDeviceMode('handy')">📱 Handy</button>
-  <button class="primary" style="width:100%;margin-top:10px;text-align:left;padding:16px" onclick="chooseDeviceMode('ipad')">📲 iPad / Tablet</button>
+  <p class="muted">Legt das Layout fest: einspaltig für Handy, mit fester Seitenleiste für iPad und MacBook. Beim MacBook passt sich die obere Leiste der Fensterbreite an. Kann jederzeit oben über „Menü“, „Layout wechseln“ geändert werden.</p>
+  <button class="primary" style="width:100%;margin-top:10px;text-align:left;padding:16px" onclick="chooseDeviceMode('handy')">Handy</button>
+  <button class="primary" style="width:100%;margin-top:10px;text-align:left;padding:16px" onclick="chooseDeviceMode('ipad')">iPad / Tablet</button>
+  <button class="primary" style="width:100%;margin-top:10px;text-align:left;padding:16px" onclick="chooseDeviceMode('mac')">MacBook / Laptop</button>
   <button style="width:100%;margin-top:14px;padding:12px" onclick="lstJoinOpen()">🔗 Als Monitor einer laufenden Leitstelle verbinden</button>
  </div>`;
  throw new Error("Warte auf Geräteauswahl");
@@ -20034,11 +20067,29 @@ function tbMenuToggle(ev){
   ${IS_MONITOR?"":it("Dieses Gerät als Monitor verbinden","lstJoinOpen()")}
   ${it(`Platzname ändern (${esc(deskName())})`,"renameDesk()")}
   <hr><div class="tb-mh">Ansicht</div>
-  ${it("Layout wechseln (Tablet/Handy)","switchViewLink()")}
+  ${it("Layout wechseln (Handy/iPad/MacBook)","switchViewLink()")}
   ${IS_MONITOR?"":it("Szenario wechseln","localStorage.removeItem('dlrg-jet-scenario');location.reload()")}`;
  m.style.display="block";
 }
 document.addEventListener("click",e=>{const m=document.getElementById("tbMenu");if(m&&m.style.display!=="none"&&!e.target.closest("#tbMenuWrap"))m.style.display="none"});
+// v8.21: MacBook – Leiste ausmessen und nur so weit verkleinern, bis alles in eine Zeile passt:
+// 1 ohne Version · 2 Verbindung nur als Punkt · 3 kleinere Schalter · 4 ohne Uhr · 5 engere Abstände · 6 zweizeilig
+function tbFit(){
+ const root=document.documentElement, bar=document.getElementById("topbar");
+ if(!bar||root.dataset.device!=="mac")return;
+ const right=bar.querySelector(".tb-right");
+ for(let i=0;i<=6;i++){
+   if(i)root.setAttribute("data-tbfit",i);else root.removeAttribute("data-tbfit");
+   if(right.getBoundingClientRect().right<=bar.getBoundingClientRect().right-8)break;
+ }
+}
+if(!isTerminalLink&&deviceMode==="mac"){
+ window.addEventListener("resize",tbFit);
+ new MutationObserver(ms=>{if(ms.some(m=>{const t=m.target.nodeType===3?m.target.parentElement:m.target;return t&&!t.closest("#tbClock,#tbMenu")}))tbFit()})
+   .observe(document.getElementById("topbar"),{childList:true,subtree:true,characterData:true});
+ try{document.fonts.ready.then(tbFit)}catch(e){}
+ tbFit();
+}
 function renderSimCtl(){
  areaSelSync(); const dt=document.getElementById("deskTag"); if(dt)dt.textContent=(db.cloud?.enabled&&!isTerminalLink)?"🎧 "+deskName():"";
  const el=document.getElementById("simCtl");if(!el)return;

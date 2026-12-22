@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.21:
+- Layout-Auswahl: neben Handy und iPad gibt es jetzt „MacBook / Laptop“. Umschalten über Menü, „Layout wechseln“. Auch bei Zusatz-Monitoren wählbar.
+- MacBook: Die obere Leiste passt sich der Fensterbreite an, nichts überlappt mehr. Wird es eng, fallen zuerst Versionsnummer, Verbindungstext und Uhr weg; in schmalen Fenstern wird die Leiste zweizeilig. Der Rest der Seite ist wie beim iPad.
+
 Version 8.20:
 - Neue Adresse: einsatzmodul.github.io/lst (vorher lst-sim.github.io). Alte Links und QR-Codes leiten weiter.
 
