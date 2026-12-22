@@ -504,7 +504,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
 <header id="topbar">
  <div class="tb-left">
   <span class="tb-brand"><span class="tb-logo">🚑</span><span class="tb-name">Leitstelle<b>.sim</b></span></span>
-  <span id="versionTag" class="tb-ver">v8.23</span>
+  <span id="versionTag" class="tb-ver">v8.24</span>
   <span id="syncState"></span>
   <a id="deskTag" href="#" onclick="renameDesk();return false" title="Name dieses Platzes (für „offen an …“) – antippen zum Ändern"></a>
  </div>
@@ -12008,6 +12008,11 @@ function scheduleStateSync(){
  clearTimeout(syncPushTimer);
  syncPushTimer=setTimeout(syncPush,150);
 }
+// v8.24: Hochladen in kleinen Paketen – die Datenbank bricht Aufträge nach 3 s ab, der erste Upload großer
+// Bereiche (GOL, Niedersachsen-Nord) dauerte in einem Stück länger. Schlägt ein Paket fehl, wird es kleiner.
+var syncChunk=50;
+// Monitor: erst übernehmen, wenn der Hauptplatz fertig hochgeladen hat – sonst käme ein halber Stand an
+function syncRemoteComplete(){const u=syncRemote&&syncRemote.units;return !!u&&(typeof u.o==="string"||typeof u.v==="string")}
 async function syncPush(){
  if(!syncReady||!db.cloud?.enabled)return;
  if(syncPushing){syncPushAgain=true;return}
@@ -12021,10 +12026,18 @@ async function syncPush(){
  }
  if(!Object.keys(upd).length)return;
  syncPushing=true;
- const flight=Object.keys(upd); flight.forEach(p=>syncInFlight.add(p));
+ // Reihenfolge-Listen (…/o) zuletzt: andere Geräte brauchen vorher die Einträge selbst
+ // Die Fahrzeugliste geht als Allerletztes raus: Erst damit gilt der Stand als vollständig (syncRemoteComplete)
+ const isO=p=>p==="units/o"||p==="units/v"?2:p.endsWith("/o")?1:0;
+ const flight=Object.keys(upd).sort((a,b)=>isO(a)-isO(b)); flight.forEach(p=>syncInFlight.add(p));
  try{
-   const r=await fetch(`${base}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(upd)});
-   if(!r.ok)throw new Error("HTTP "+r.status);
+   for(let i=0;i<flight.length;){
+     const part=flight.slice(i,i+syncChunk), body={}; part.forEach(p=>body[p]=upd[p]);
+     const r=await fetch(`${base}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+     if(!r.ok){syncChunk=Math.max(5,Math.floor(syncChunk/2));throw new Error("HTTP "+r.status)}
+     part.forEach(p=>{prev.delete(p);syncInFlight.delete(p)}); // gespeichert – bei Fehler später nicht erneut senden
+     i+=part.length;
+   }
    if(syncState==="error")syncSetState("live");
  }catch(e){
    console.warn("State-Sync",e);
@@ -12102,13 +12115,13 @@ function syncHandleEvent(type,msg){
      syncReady=true; syncSetState("live"); syncPush();
      return;
    }
-   if(!syncRemote||!Object.keys(syncRemote).length){syncSetState("waiting");return}
+   if(!syncRemoteComplete()){syncSetState("waiting");return}
    syncApplyRemote(null,true);
    syncReady=true; syncSetState("live");
    return;
  }
  if(IS_MONITOR && !syncReady){
-   if(syncRemote&&Object.keys(syncRemote).length){syncApplyRemote(null,true);syncReady=true;syncSetState("live")}
+   if(syncRemoteComplete()){syncApplyRemote(null,true);syncReady=true;syncSetState("live")}
    return;
  }
  if(syncState!=="live")syncSetState("live");

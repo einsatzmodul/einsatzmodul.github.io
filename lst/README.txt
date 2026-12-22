@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.24:
+- Fehler behoben (seit dem Umzug der Datenbank): Bei großen Bereichen wie GOL und Niedersachsen-Nord wurde der Verbindungspunkt rot („Sync-Fehler“), weil der erste Upload zu lange dauerte. Der Stand wird jetzt in kleinen Paketen hochgeladen.
+- Monitore warten beim ersten Verbinden, bis der Hauptplatz vollständig hochgeladen hat („warte auf Hauptplatz“).
+
 Version 8.23:
 - MacBook: Die Schalter und Knöpfe in der oberen Leiste sind kleiner. Die Kacheln in der Seitenleiste haben wieder die vorherige Größe (8.22 war ein Missverständnis).
 
