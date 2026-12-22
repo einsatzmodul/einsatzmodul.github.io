@@ -349,9 +349,6 @@ html[data-device="mac"] #topbar .tb-btn{padding:4px 8px}
 html[data-device="mac"] #topbar #deskTag{max-width:150px;overflow:hidden;text-overflow:ellipsis}
 html[data-device="mac"][data-tbfit] #topbar .tb-ver{display:none}
 html[data-device="mac"][data-tbfit]:not([data-tbfit="1"]) #topbar #syncState .stxt{display:none}
-html[data-device="mac"]:is([data-tbfit="3"],[data-tbfit="4"],[data-tbfit="5"],[data-tbfit="6"]) #topbar .tb-tog{padding:3px 6px!important;font-size:11px!important;gap:4px}
-html[data-device="mac"]:is([data-tbfit="3"],[data-tbfit="4"],[data-tbfit="5"],[data-tbfit="6"]) #topbar .tb-tog .st{font-size:9px!important;padding:0 3px!important}
-html[data-device="mac"]:is([data-tbfit="3"],[data-tbfit="4"],[data-tbfit="5"],[data-tbfit="6"]) #topbar .tb-area button{padding:3px 7px!important;font-size:11px!important}
 html[data-device="mac"]:is([data-tbfit="3"],[data-tbfit="4"],[data-tbfit="5"],[data-tbfit="6"]) #topbar{gap:8px;padding:5px 10px!important}
 html[data-device="mac"]:is([data-tbfit="4"],[data-tbfit="5"],[data-tbfit="6"]) #topbar .tb-clock{display:none!important}
 html[data-device="mac"]:is([data-tbfit="5"],[data-tbfit="6"]) #topbar .tb-group{gap:4px}
@@ -362,11 +359,16 @@ html[data-device="mac"]:is([data-tbfit="5"],[data-tbfit="6"]) #topbar #deskTag{m
 html[data-device="mac"][data-tbfit="6"] #topbar{flex-wrap:wrap!important;justify-content:space-between;row-gap:5px}
 html[data-device="mac"][data-tbfit="6"] #topbar #simCtl{order:3;flex:1 0 100%;flex-wrap:wrap;row-gap:4px}
 html[data-device="mac"][data-tbfit="6"] .outer-grid>aside{top:76px!important}
-/* v8.22: MacBook – kleinere Kacheln in der Seitenleiste */
-html[data-device="mac"] .outer-grid{grid-template-columns:1fr 78px}
-html[data-device="mac"] .bereiche-card{padding:8px!important}
-html[data-device="mac"] .bereiche-card nav{gap:6px!important}
-html[data-device="mac"] .bereiche-card nav button{width:60px!important;height:min(40px,var(--navbtn,40px))!important;min-height:34px;font-size:10.5px!important;padding:0 2px!important}
+/* v8.23: MacBook – Schalter und Knöpfe der oberen Leiste kleiner */
+html[data-device="mac"] #topbar{padding-top:4px!important;padding-bottom:4px!important}
+html[data-device="mac"] #topbar :is(.tb-tog,.tb-btn,.tb-menu-btn,.tb-clock,.tb-ver,#deskTag,.tb-area button){line-height:14px!important}
+html[data-device="mac"] #topbar .tb-tog{padding:2px 6px!important;font-size:10.5px!important;gap:4px}
+html[data-device="mac"] #topbar .tb-tog .st{font-size:8.5px!important;padding:0 3px!important;line-height:12px}
+html[data-device="mac"] #topbar .tb-area{padding:1px}
+html[data-device="mac"] #topbar .tb-area button{padding:1px 7px!important;font-size:10.5px!important}
+html[data-device="mac"] #topbar .tb-area select{font-size:10.5px;padding:1px 20px 1px 6px}
+html[data-device="mac"] #topbar .tb-btn,html[data-device="mac"] #topbar .tb-menu-btn{padding:2px 7px!important;font-size:10.5px!important}
+html[data-device="mac"] #topbar .tb-clock,html[data-device="mac"] #topbar #deskTag,html[data-device="mac"] #topbar .tb-ver{padding:1px 6px!important;font-size:10.5px!important}
 
 /* ═══ v7.25: Handy-Ansicht aufgeräumt ═══════════════════════════════════════════════════════════ */
 html[data-device="handy"] body{font-size:15px;-webkit-text-size-adjust:100%}
@@ -502,7 +504,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
 <header id="topbar">
  <div class="tb-left">
   <span class="tb-brand"><span class="tb-logo">🚑</span><span class="tb-name">Leitstelle<b>.sim</b></span></span>
-  <span id="versionTag" class="tb-ver">v8.22</span>
+  <span id="versionTag" class="tb-ver">v8.23</span>
   <span id="syncState"></span>
   <a id="deskTag" href="#" onclick="renameDesk();return false" title="Name dieses Platzes (für „offen an …“) – antippen zum Ändern"></a>
  </div>
@@ -20078,7 +20080,7 @@ function tbMenuToggle(ev){
 }
 document.addEventListener("click",e=>{const m=document.getElementById("tbMenu");if(m&&m.style.display!=="none"&&!e.target.closest("#tbMenuWrap"))m.style.display="none"});
 // v8.21: MacBook – Leiste ausmessen und nur so weit verkleinern, bis alles in eine Zeile passt:
-// 1 ohne Version · 2 Verbindung nur als Punkt · 3 kleinere Schalter · 4 ohne Uhr · 5 engere Abstände · 6 zweizeilig
+// 1 ohne Version · 2 Verbindung nur als Punkt · 3 schmalere Ränder · 4 ohne Uhr · 5 engere Abstände · 6 zweizeilig
 function tbFit(){
  const root=document.documentElement, bar=document.getElementById("topbar");
  if(!bar||root.dataset.device!=="mac")return;

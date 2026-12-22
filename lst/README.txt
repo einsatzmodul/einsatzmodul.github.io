@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.23:
+- MacBook: Die Schalter und Knöpfe in der oberen Leiste sind kleiner. Die Kacheln in der Seitenleiste haben wieder die vorherige Größe (8.22 war ein Missverständnis).
+
 Version 8.22:
 - MacBook: Die Kacheln in der Seitenleiste rechts sind kleiner, der Inhalt links hat dadurch etwas mehr Platz. iPad und Handy sind unverändert.
 
