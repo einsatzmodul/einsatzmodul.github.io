@@ -3542,3 +3542,10 @@ Version 5.06:
   C Unauffällig, D Wach / orientiert) und springt direkt dorthin. „✓ Rest unauffällig“ übernimmt
   alle noch offenen Punkte inkl. E als unauffällig. Im Verlauf steht „⏭️ XABCDE übersprungen“;
   „Zurück“ nimmt den ganzen Sprung zurück.
+
+Version 8.25:
+- Zurücksetzen: Danach stehen wirklich alle Fahrzeuge auf Status 2 an ihrer Wache. Das gilt für „Alle angelegten Einsätze löschen“, „Alle Fahrzeuge auf Status 2“ und „Alles vier zurücksetzen“.
+  - Bisher blieben Reste eines Einsatzes am Fahrzeug, zum Beispiel Route, Einsatzstelle, Transport oder Nachalarm. Die werden jetzt entfernt.
+  - Die Position wird auf die Wache gesetzt. Der LNA steht wie gewohnt an seinem Wohnort.
+  - Der neue Stand wird in die gemeinsame Sitzung geschrieben. Bisher konnte der Abgleich die alten Status (3, 4, 7, 8) wieder zurückholen.
+  - Danach gilt der Dienstplan: Status 6 haben nur Fahrzeuge, die laut Dienstplan nicht im Dienst sind.
