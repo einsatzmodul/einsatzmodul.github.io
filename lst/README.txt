@@ -1607,6 +1607,21 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.29:
+- Notaufnahme mit Kapazität:
+  - Für jede Klinik lässt sich unter IVENA → Klinikname antippen (Fachrichtungen) die Kapazität der Notaufnahme in Behandlungsplätzen eingeben. 0 heißt: nicht simulieren.
+  - Ohne Eintrag gilt eine Vorgabe nach Größe des Hauses: 6, 9, 14 oder 22 Plätze. Das Klinikum Wilhelmshaven hat 6 Plätze und ist deshalb schnell voll.
+  - Belegt werden die Plätze von Rettungsdienst-Patienten, sobald sie laut IVENA eintreffen, und von Selbsteinweisern. Tagsüber kommen mehr Selbsteinweiser als nachts.
+  - Nach 1,5–5 Stunden werden Patienten entlassen oder auf Station verlegt. Die Notaufnahme läuft also nicht einfach voll.
+  - Sind alle Plätze belegt, meldet sich die Klinik selbst ab (rot), bis wieder zwei Plätze frei sind. Ab 80 % Auslastung steht sie auf gelb. Für Kliniken im eigenen Bereich kommt dazu eine Meldung. Von Hand gesetzte Zustände werden nicht überschrieben.
+  - In der IVENA-Übersicht steht bei jeder Klinik „NA belegt/Kapazität“.
+- Verlegungen von Klinik zu Klinik:
+  - Bei eingeschalteten Übungsnotrufen ruft etwa alle 40–110 Minuten eine Klinik aus dem eigenen Bereich über 19222 an und bestellt eine Verlegung. In Hohendorf passiert das seltener.
+  - Gründe: fehlende Fachabteilung (Kardiologie/Herzkatheter, Stroke Unit, Brandverletztenzentrum, Intensivstation, Kinderklinik, Psychiatrie, Urologie, HNO). Ziel ist dann das nächste Haus, das diese Fachrichtung hat und nicht abgemeldet ist.
+  - Außerdem: volle Notaufnahme, dann geht ein stabiler Patient zur stationären Aufnahme in ein weniger ausgelastetes Haus. Und Rückverlegungen ins heimatnahe Krankenhaus.
+  - Dringende Verlegungen werden als „liegend, mit Monitor – bitte RTW mit Notarzt“ bestellt, die anderen als Krankentransport.
+  - Häufigkeit, Liegezeiten und Kapazitäten sind Annahmen.
+
 Version 8.28:
 - Hilfsorganisationen im Rettungsdienst je Landkreis (Menü → „Hilfsorganisationen im Rettungsdienst (je Landkreis)“):
   - Je Landkreis lässt sich einstellen, ob RTW, KTW und NEF von DRK, JUH, MHD und ASB im Regelrettungsdienst fahren oder nur Hintergrund.
