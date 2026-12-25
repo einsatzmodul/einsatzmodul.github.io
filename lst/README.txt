@@ -1607,6 +1607,17 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.37:
+- Neues Szenario „FRLSt Bremen – Feuerwehr- und Rettungsleitstelle Bremen (Stadt, im Aufbau)“. Es ersetzt die bisherige „Übung Bremen“ mit ihren erfundenen Fahrzeugen. Das Szenario hat einen eigenen Spielstand.
+  - Berufsfeuerwehr: Feuer- und Rettungswachen 1–7 mit HLF, DLK, KdoW, ELW, WLF, TLF, RW, Feuerwehrkran, Messfahrzeug und GRTW, dazu 13 Abrollbehälter.
+  - Rettungsdienst: 31 RTW der Berufsfeuerwehr und 2 Notfall-Transportwagen. Die RTW sind nur mit Kennzeichen bekannt, deshalb sind sie gleichmäßig auf die sieben Wachen verteilt (ANNAHME). NEF an FRW 2–6, Standorte laut Wikipedia, Funkrufnamen abgeleitet. Dazu RTW und MTW der Johanniter (Akkon Bremen) sowie 20 KTW und ein S-RTW privater Krankentransport-Unternehmen.
+  - 15 der 19 Freiwilligen Feuerwehren mit ihren Fahrzeugen. Nummern laut Bremer Fahrzeugliste: 21 Mahndorf bis 66 Farge.
+  - THW-Ortsverbände Bremen-Mitte und Bremen-Nord.
+  - 36 Stadtteile als Einsatzorte, Gewässer (Weser, Werdersee, Unisee, Häfen) und Streifenwagen. Die Streifenwagen sind wie in den anderen Szenarien erfunden.
+- Die Fahrzeugtypen sind aus der Kennzahl im Funkrufnamen abgeleitet (43 HLF, 44 LF, 33 DLK, 19 MTF, 72 KdoW usw.) und als „abgeleitet“ gekennzeichnet. Fahrzeuge mit unklarer Kennzahl sind weggelassen, ebenso Werkfeuerwehren (Airbus, Daimler, Stahlwerke).
+- Noch unvollständig: Einige Seiten der Fahrzeugliste auf BOS-Fahrzeuge.info ließen sich wegen Serverfehlern nicht lesen. Es fehlen deshalb noch die FF Schönebeck, Vegesack und Blumenthal, Teile von Burgdamm und Farge sowie DRK, ASB, MHD und DLRG Bremen. Bremerhaven kommt als Nächstes.
+- Neu für alle Szenarien: Wachen, deren Standort nur ungefähr bekannt ist (Markierung „Standort ungefähr“), sucht die App beim ersten Start einmal über ihre Adresse auf der Karte (OpenStreetMap). Das Ergebnis wird übernommen, wenn es höchstens 15 km vom ungefähren Punkt entfernt liegt, und im Gerät gemerkt. Die Fahrzeuge sind dann als „Standort per Adresssuche ermittelt“ gekennzeichnet.
+
 Version 8.36:
 - Abfrage deutlich schneller. Nach jeder Antwort erscheint die nächste Frage schneller, in den großen Szenarien etwa vier- bis sechsmal so schnell wie vorher. Gemessen am Rechner: RLS Niedersachsen 150 ms → 35 ms, GOL 115 ms → 16 ms. Auf dem iPad ist der Unterschied entsprechend größer.
   - Ursache 1: Beim Sortieren der Fahrzeuge nach Eintreffzeit wurde für jeden einzelnen Vergleich die Eintreffzeit neu berechnet und ein neuer Textvergleicher angelegt. Bei 1.000–2.000 Fahrzeugen kostete das am meisten Zeit. Jetzt wird beides nur einmal berechnet.
