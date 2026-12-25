@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.40:
+- Neues Szenario „Rettungsleitstelle Hamburg (im Aufbau)“, Runde 1: alle 17 Feuer- und Rettungswachen der BF plus Technik- und Umweltschutzwache F32 und die Außenstellen Othmarschen, Waltershof und Volkspark, mit Adressen und Fahrzeugen laut Wikipedia-Wachentabelle (Stand 12/2026), 212 Fahrzeuge und 33 Abrollbehälter. Funkrufnamen sind aus den Fahrzeugbezeichnungen gebildet (z. B. „Florian Hamburg 13 RTW A“) und so gekennzeichnet; die echten Rufnamen konnte ich nicht zuordnen. Noch fehlen in Hamburg: die übrigen Rettungswachen der BF, die RTW der HiOrgs, die Freiwilligen Feuerwehren und die Löschbootstationen.
+- Sonder-RTW (I-RTW, Verlegungs-RTW, taktische Reserve, SEG/KatS) werden nur noch alarmiert, wenn kein normales Fahrzeug frei ist.
+- Korrektur aus v8.37/v8.38: Feuerwehr-ELW in Bremen und Bremerhaven hatten den Typ „ELW 1“ statt „ELW“ und wurden deshalb von der AAO nicht gefunden.
+
 Version 8.39:
 - Neues Szenario „Leitstelle Unterweser-Elbe – Stadt Bremerhaven (im Aufbau)“. Bremerhaven wird laut BOS-Fahrzeuge.info von der Leitstelle Unterweser-Elbe (Cuxhaven, Bremerhaven, Osterholz) disponiert, daher eigenes Szenario statt Teil von Bremen.
 - Daten von BOS-Fahrzeuge.info: BF Bremerhaven (Zur Hexenbrücke 12) mit 2 NEF und 9 RTW (01/83-01 bis -09), HLF, DLK, TLF, ELW, WLF, CBRN-ErkKw, DEKON-P, GW-Höhenrettung, Abrollbehälter; FF Weddewarden, Lehe, Wulsdorf (neue Wache Bohmsiel 17); DRK KV Bremerhaven (Fritz-Erler-Straße 10) mit SEG-Fahrzeugen; JUH/MHD-KatS-Fahrzeuge an der BF-Wache; THW OV Bremerhaven (Batteriestraße 100).
