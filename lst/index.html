@@ -504,7 +504,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
 <header id="topbar">
  <div class="tb-left">
   <span class="tb-brand"><span class="tb-logo">🚑</span><span class="tb-name">Leitstelle<b>.sim</b></span></span>
-  <span id="versionTag" class="tb-ver">v8.25</span>
+  <span id="versionTag" class="tb-ver">v8.26</span>
   <span id="syncState"></span>
   <a id="deskTag" href="#" onclick="renameDesk();return false" title="Name dieses Platzes (für „offen an …“) – antippen zum Ändern"></a>
  </div>
@@ -1355,7 +1355,7 @@ const DEFAULTS_GOL=regionDefaults(REGION_GOL);
 // v7.03: Übungsszenario „Regionalleitstelle Niedersachsen-Nord“ – fasst ALLE eingepflegten Fahrzeuge zusammen:
 // Fri/WHV (Friesland + Wilhelmshaven), LST Ostfriesland (Aurich, Leer, Wittmund, Emden) und GOL (Stadt Oldenburg,
 // LK Oldenburg, Delmenhorst, Ammerland, Cloppenburg, Wesermarsch). Fiktive Leitstelle (gibt es so nicht).
-const REGION_NN={id:"nn",label:"RLS Niedersachsen-Nord",
+const REGION_NN={id:"nn",label:"RLS Niedersachsen",
  areas:[{k:"fri",label:"Friesland",district:"Friesland",rm:3},{k:"whv",label:"Wilhelmshaven",district:"Wilhelmshaven",rm:3},
    {k:"aur",label:"Aurich",district:"Aurich",rm:4},{k:"ler",label:"Leer",district:"Leer",rm:4},{k:"wtm",label:"Wittmund",district:"Wittmund",rm:2},{k:"emd",label:"Emden",district:"Emden",rm:2},
    {k:"ols",label:"Oldenburg",district:"Oldenburg (Stadt)",rm:4},{k:"oll",label:"LK Oldenburg",district:"Oldenburg (Land)",rm:3},{k:"del",label:"Delmenhorst",district:"Delmenhorst",rm:2},
@@ -2156,9 +2156,9 @@ const SCENARIOS={
  // v6.79: LST Ostfriesland mit den Bereichen Aurich, Leer, Wittmund, Friesland und Emden – je Platz ein Bereich (oben umschaltbar)
  "ostfriesland":{label:"LST Ostfriesland (AUR · LER · WTM · FRI · EMD)",storageKey:"dlrg-jet-of",defaults:DEFAULTS_OF,region:REGION_OF,center:[53.38,7.55]},
  // v7.03: alle eingepflegten Fahrzeuge in einer (fiktiven) Regionalleitstelle
- "nn":{label:"RLS Niedersachsen-Nord (FRI · WHV · AUR · LER · WTM · EMD · OL · DEL · WST · CLP · BRA)",storageKey:"dlrg-jet-nn",defaults:DEFAULTS_NN,region:REGION_NN,center:[53.25,7.95]},
+ "nn":{label:"RLS Niedersachsen (FRI · WHV · AUR · LER · WTM · EMD · OL · DEL · WST · CLP · BRA)",storageKey:"dlrg-jet-nn",defaults:DEFAULTS_NN,region:REGION_NN,center:[53.25,7.95]},
  // v6.85: GOL mit den Bereichen Stadt Oldenburg, LK Oldenburg, Delmenhorst, Ammerland, Cloppenburg, Wesermarsch – ohne KV-Dienst (kein ÄBD hinterlegt)
- "gol":{label:"GOL – Großleitstelle Oldenburger Land (OL · DEL · WST · CLP · BRA)",storageKey:"dlrg-jet-gol",defaults:DEFAULTS_GOL,region:REGION_GOL,center:[53.08,8.12],flags:{noKv:true}},
+ "gol":{label:"GOL – Großleitstelle Oldenburger Land (OL · DEL · WST · CLP · BRA)",storageKey:"dlrg-jet-gol",defaults:DEFAULTS_GOL,region:REGION_GOL,center:[53.08,8.12],flags:{noKv:true,ctd:true}},
  // v7.64: Modellbahn-Anlage – fiktiver Ort Hohendorf im Schwarzwald (eigene Fahrzeuge, KH, Hubschrauber, Bundeswehr auf Anfrage)
  "hohendorf":{label:"Leitstelle Hohendorf (Modellbahn)",storageKey:"dlrg-jet-hoh",defaults:DEFAULTS_HOH,region:REGION_HOH,center:HOHP(1250,1500),isolated:true,flags:{noKv:true}},
  "bremen":{label:"Übung Bremen",storageKey:"dlrg-jet-v3-2-bremen",defaults:DEFAULTS_BREMEN},
@@ -2202,7 +2202,26 @@ function csBuildDefaults(cs){
  return {units,aao:DEFAULTS_FRI_WHV.aao,ivena,neighborUnits:[]};
 }
 setTimeout(()=>{try{csPull()}catch(e){}},3000); // neuere Szenarien aus der Datenbank holen (gelten ab dem nächsten Öffnen)
-csLoad().forEach(cs=>{SCENARIOS["custom-"+cs.id]={label:"⭐ "+cs.label,storageKey:"dlrg-jet-custom-"+cs.id,defaults:csBuildDefaults(cs),custom:cs,center:cs.center}});
+// v8.26: Eigene Szenarien mit ausgewählten Landkreisen – echte Wachen und Fahrzeuge aus den eingepflegten Daten
+// (RLS Niedersachsen), dazu Orte, Gewässer und Streifen dieser Landkreise; eigene Wachen kommen zusätzlich dazu.
+function csDistrictList(){return REGION_NN.areas.map(a=>a.district)}
+function csRegion(cs){
+ const sel=new Set((cs.districts||[]).filter(d=>csDistrictList().includes(d)));if(!sel.size)return null;
+ const areas=REGION_NN.areas.filter(a=>sel.has(a.district)).map(a=>({...a})),keys=new Set(areas.map(a=>a.k));
+ const stations=REGION_NN.stations.filter(w=>sel.has(w[2])),stn=new Set(stations.map(w=>w[0]));
+ const towns=REGION_NN.towns.filter(t=>keys.has(t[3])),near=(la,lo)=>towns.some(t=>haversine(la,lo,t[1],t[2])<12);
+ return {id:"cs-"+cs.id,label:cs.label,areas,stations,towns,water:(REGION_NN.water||[]).filter(w=>near(w[1],w[2])),police:(REGION_NN.police||[]).filter(p=>near(p[1],p[2])),
+   abs:(REGION_NN.abs||[]).filter(a=>stn.has(a[0])),includeFri:sel.has("Friesland"),withWhv:sel.has("Wilhelmshaven"),nbMap:{},neighborUnits:()=>[],nbPlaces:[],out:[],breaks:REGION_NN.breaks,corhelper:true,plates:REGION_NN.plates}}
+function csRegionDefaults(cs,R){
+ const own=csBuildDefaults(cs);
+ const fri=DEFAULTS_FRI_WHV.units.filter(u=>{const whv=/wilhelmshaven/i.test(`${u.location||""} ${u.opta||""}`)||u.district==="Wilhelmshaven";if(["Luftrettung"].includes(u.org))return false;return whv?R.withWhv:(R.includeFri&&(u.type==="ÄBD"||!["Polizei","DGzRS"].includes(u.org)))})
+   .map(u=>({...u,district:/wilhelmshaven/i.test(`${u.location||""} ${u.opta||""}`)&&u.type!=="ÄBD"?"Wilhelmshaven":(u.district||"Friesland")}));
+ const seen=new Set(fri.map(u=>String(u.opta||"").replace(/\s+/g,"").toLowerCase()));
+ const reg=regionBuildUnits(R,60000).filter(u=>{const k=String(u.opta||"").replace(/\s+/g,"").toLowerCase();if(/\d/.test(k)&&seen.has(k))return false;seen.add(k);return true});
+ return {units:[...fri,...heliUnitsAll(),...reg,...regionAbUnits(R,980000),...regionPolice(R,995000),...own.units],aao:DEFAULTS_FRI_WHV.aao,ivena:own.ivena.length?own.ivena:DEFAULTS_FRI_WHV.ivena,neighborUnits:[]}}
+csLoad().forEach(cs=>{let R=null;try{R=csRegion(cs)}catch(e){console.warn("Szenario-Landkreise",e)}
+  const ctr=R&&R.stations.length?[R.stations.reduce((a,w)=>a+w[3],0)/R.stations.length,R.stations.reduce((a,w)=>a+w[4],0)/R.stations.length]:cs.center;
+  SCENARIOS["custom-"+cs.id]={label:"⭐ "+cs.label,storageKey:"dlrg-jet-custom-"+cs.id,defaults:R?csRegionDefaults(cs,R):csBuildDefaults(cs),custom:cs,center:(cs.wachen||[]).length?cs.center:ctr,...(R?{region:R}:{})}});
 // Monitore/Terminals auf anderen Geräten kennen das Szenario nicht – Platzhalter, Daten kommen per Sync
 (()=>{const sc=new URLSearchParams(location.search).get("scenario");if(sc&&/^custom-/.test(sc)&&!SCENARIOS[sc])SCENARIOS[sc]={label:"Eigenes Szenario",storageKey:"dlrg-jet-"+sc,defaults:{units:[],aao:DEFAULTS_FRI_WHV.aao,ivena:[],neighborUnits:[]}}})();
 const csEsc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
@@ -2217,7 +2236,7 @@ async function csDelete(id){
 async function csStore(start){
  const d=csDraft; if(!d)return;
  d.label=String(d.label||"").trim()||"Eigenes Szenario";
- if(!d.wachen.length&&!confirm("Noch keine Wache angelegt – trotzdem speichern?"))return;
+ if(!d.wachen.length&&!(d.districts||[]).length&&!confirm("Noch keine Wache und kein Landkreis ausgewählt – trotzdem speichern?"))return;
  if(csMap){const c=csMap.getCenter();d.center=[c.lat,c.lng];d.zoom=csMap.getZoom()}
  const list=csLoad().filter(x=>x.id!==d.id); list.push(d); csSave(list);
  const ok=await csPush(); if(!ok)alert("Lokal gespeichert – in der Datenbank konnte nicht gespeichert werden (keine Internetverbindung?). Wird beim nächsten Öffnen nachgeholt.");
@@ -2236,6 +2255,9 @@ function csEditor(){
    <div><label>Landkreis / Gebiet</label><input value="${csEsc(d.district)}" placeholder="z. B. Landkreis Cuxhaven" oninput="csDraft.district=this.value"></div>
    <div><label>Kurzzeichen (Funkrufgruppen)</label><input value="${csEsc(d.code)}" placeholder="z. B. CUX" maxlength="5" oninput="csDraft.code=this.value.toUpperCase()"></div>
   </div>
+  <div style="margin-top:10px"><label>Landkreise mit echten Wachen und Fahrzeugen (mehrere möglich)</label>
+   <div class="muted" style="font-size:12px;margin-bottom:4px">Die ausgewählten Landkreise kommen mit allen eingepflegten Wachen, Fahrzeugen, Orten und Streifen ins Szenario. Je Landkreis gibt es oben einen Bereich zum Umschalten. Eigene Wachen weiter unten kommen zusätzlich dazu.</div>
+   <div style="display:flex;flex-wrap:wrap;gap:4px 12px">${csDistrictList().map(x=>`<label style="display:flex;gap:5px;align-items:center;font-weight:400"><input type="checkbox" ${(d.districts||[]).includes(x)?"checked":""} onchange="csDraft.districts=csDraft.districts||[];if(this.checked){if(!csDraft.districts.includes('${csEsc(x)}'))csDraft.districts.push('${csEsc(x)}')}else csDraft.districts=csDraft.districts.filter(v=>v!=='${csEsc(x)}')">${csEsc(x)} <small class="muted">(${REGION_NN.stations.filter(w=>w[2]===x).length?REGION_NN.stations.filter(w=>w[2]===x).length+" Wachen":"wie Fri/WHV"})</small></label>`).join("")}</div></div>
   <div class="row" style="gap:6px;margin-top:10px;flex-wrap:nowrap"><input id="csSearch" placeholder="Ort/Adresse suchen, um die Karte dorthin zu schieben" style="flex:1"><button onclick="csFind()">🔎 Suchen</button></div>
   <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">
    <button id="csModeW" onclick="csSetMode('wache')" style="${csMode==="wache"?"background:#1d4ed8;color:#fff":""}">🏠 Wache setzen (Karte antippen)</button>
@@ -6071,7 +6093,8 @@ function activeUnitsOpen(){
  window._auOpen=true;
 }
 function areaBadgeHTML(c){if(!c||dispatchArea()==="beide"||!c.location)return "";const a=callAreaOf(c);return a===dispatchArea()?"":` <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:12px;font-weight:800;vertical-align:middle">📍 ${REGION?esc(regionAreaLabel(a)||"anderer Bereich"):a==="whv"?"Wilhelmshaven":"Friesland"} – anderer Platz</span>`}
-function deskBadgeHTML0(c){if(c&&c.simDesk&&!c.deskId)return ` <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:12px;font-weight:800;vertical-align:middle" title="Vom simulierten Kollegen-Platz angenommen und alarmiert – kann normal weiterbearbeitet werden">👥 Kollegen-Platz</span>`;return c&&c.deskId&&c.deskId!==DEVICE_ID&&c!==db.currentCall?` <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#e0e7ff;color:#3730a3;font-size:12px;font-weight:800;vertical-align:middle">🎧 offen an ${esc(c.deskName||"anderem Platz")}</span>`:""}
+function deskBadgeHTML0(c){if(c&&c.ctdOpen&&!c.alarmTime&&!c.endTime)return ` <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#fee2e2;color:#991b1b;font-size:12px;font-weight:800;vertical-align:middle">Zu disponieren</span>`+deskBadgeHTML1(c);return deskBadgeHTML1(c)}
+function deskBadgeHTML1(c){if(c&&c.simDesk&&!c.deskId)return ` <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:12px;font-weight:800;vertical-align:middle" title="Vom simulierten Kollegen-Platz angenommen und alarmiert – kann normal weiterbearbeitet werden">👥 Kollegen-Platz</span>`;return c&&c.deskId&&c.deskId!==DEVICE_ID&&c!==db.currentCall?` <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#e0e7ff;color:#3730a3;font-size:12px;font-weight:800;vertical-align:middle">🎧 offen an ${esc(c.deskName||"anderem Platz")}</span>`:""}
 function waitBadgeHTML(c){
  if(!c||!c.waitingSince)return "";
  return ` <span class="waitTimer" data-call="${esc(String(c.id))}" style="color:#dc2626;font-weight:900;font-size:16px" title="Wartet seit ${new Date(c.waitingSince).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})} Uhr">⏸ ${waitTimerText(c)}</span>${c.waitAlerted?` <span style="color:#dc2626;font-weight:900">⏰ erneut vorgelegt</span>`:""}`;
@@ -6187,7 +6210,7 @@ function showResourcePicker0(mode="additional"){
   ${!isNafo?`<div class="row" style="margin-top:14px;justify-content:flex-end">${c.alarmTime
     ?(c.realarmPending?`<button onclick="delete db.currentCall.realarmPending;save();render('leitstelle')" title="Änderung behalten, aber keinen neuen Alarm senden">Ohne neuen Alarm</button><button class="primary" style="background:#ea580c;border-color:#ea580c;font-size:16px;padding:10px 18px" onclick="resendAlarm()">📢 Alarm erneut senden</button>`
       :`<button onclick="resendAlarm()" title="Alarm erneut an alle Fahrzeuge des Einsatzes senden">📢 Alarm erneut senden</button><button class="primary" style="background:#16a34a;border-color:#16a34a;font-size:16px;padding:10px 18px" onclick="render('leitstelle')">✅ Fertig</button>`)
-    :`<button class="primary" style="background:#16a34a;border-color:#16a34a;font-size:16px;padding:10px 18px" onclick="confirmAlarm()">✅ Jetzt alarmieren</button>`}</div>`:""}
+    :`<button class="primary" style="background:#16a34a;border-color:#16a34a;font-size:16px;padding:10px 18px" onclick="confirmAlarm()">${ctdCtNow()?"An Dispatcher übergeben":"✅ Jetzt alarmieren"}</button>`}</div>`:""}
   <p class="muted">${isNafo?"Das gewählte Mittel wird sofort als Nachforderung alarmiert und auf Status 3 gesetzt.":"Bei bereits alarmiertem Einsatz wird ein neu hinzugefügtes Mittel sofort dem Einsatz zugeordnet und auf Status 3 gesetzt. Ein entferntes Mittel wird sofort wieder freigegeben (Status 1). Vor der Erstalarmierung wirkt sich beides nur auf den Alarmvorschlag aus."}</p>
  </div>`;
 }
@@ -8798,7 +8821,7 @@ function prepareAlarm(){
      <button onclick="showResourcePicker('additional')">✏️ Fahrzeuge bearbeiten</button>
      <button onclick="manageProposal()">🚗 Vorschlag bearbeiten</button>
      ${callIsLowPrio(c)?`<button onclick="waitCall('${esc(c.id)}')" title="R0/KT zurückstellen – roter Timer, nach 2 Std. erneut vorgelegt">⏸ Warten</button>`:""}
-     <button class="primary" onclick="confirmAlarm()">🚨 Jetzt alarmieren</button>
+     <button class="primary" onclick="confirmAlarm()">${ctdCtNow()?"An Dispatcher übergeben":"🚨 Jetzt alarmieren"}</button>
    </div>
    <p class="muted">Simulation: Es wird keine reale Alarmierung ausgelöst.</p>
  </div>`;
@@ -8850,6 +8873,7 @@ function confirmAlarm0(){
  const ft=document.getElementById("alarmFreeText"); if(ft)c.alarmFreeText=ft.value||"";
  const sb=document.getElementById("alarmSub"); if(sb)c.alarmSub=String(sb.value||"").trim(); // v6.46
  // Angehakte optionale AAO-Fahrzeuge mit alarmieren (nur wenn noch frei)
+ if(ctdCtNow()){c.proposedUnitIds=c.proposedUnitIds||[];for(const id of (c.optionalChecked||[])){const u=db.units.find(x=>String(x.id)===String(id));if(u&&!c.proposedUnitIds.includes(u.id))c.proposedUnitIds.push(u.id)}c.optionalChecked=[];alarmProposal();return} // v8.26: Calltaker – nur vorschlagen
  for(const id of (c.optionalChecked||[])){
    const u=db.units.find(x=>String(x.id)===String(id));
    const o=(c.optionalOffer||[]).find(x=>String(x.unitId)===String(id));
@@ -8869,6 +8893,8 @@ function alarmProposal(){
  }
  {const why=wxNoFlyWhy();if(why){const al=new Set((c.alarmedUnits||[]).map(a=>String(a.id||a.unitId||a)));const drop=(c.proposedUnitIds||[]).map(id=>db.units.find(u=>String(u.id)===String(id))).filter(u=>u&&isAirUnit(u)&&!al.has(String(u.id))&&["1","2"].includes(String(u.status)));
    if(drop.length){c.proposedUnitIds=c.proposedUnitIds.filter(id=>!drop.some(u=>String(u.id)===String(id)));toast(`🚁 Kein Flugwetter (${why}) – ${drop.map(u=>u.opta||u.name).join(", ")} nicht alarmiert`)}}} // v7.94
+ if(ctdOn()&&ctdRole()==="ct"&&!c.alarmTime&&!c.kt){ctdHandover(c);return} // v8.26: Calltaker alarmiert nicht selbst
+ if(c.ctdOpen){c.ctdOpen=false;try{db.ctdQueue=(db.ctdQueue||[]).filter(x=>x.id!==String(c.id))}catch(e){}}
  const now=new Date();
  c.alarmedUnits=c.alarmedUnits||[];
  // v5.27: Nachbar-LK-Fahrzeuge werden NICHT direkt alarmiert – die zuständige Leitstelle muss
@@ -18257,7 +18283,7 @@ function simRing(pre){
  if(simPending.length>=4&&!pre)return;
  if(!phoneHere){ // v5.45: an diesem Platz werden keine Notrufe angenommen
    if(!acceptingDesks().length){ // v6.58: niemand nimmt an → Kollegen-Platz (falls an)
-     if(simDeskOn()){const sc=pre||simMakeCall();if(sc){sc.ringAt=Date.now();simDeskTake(sc)}renderCallerBanner()}
+     if(simDeskOn()||ctdOn()){const sc=pre||simMakeCall();if(sc){sc.ringAt=Date.now();simDeskTake(sc)}renderCallerBanner()}
      return;
    }
    simRouteAway(pre||simMakeCall(),pre?"":"gen"); renderCallerBanner(); return;
@@ -20075,6 +20101,7 @@ function simCtlPlainHTML(){
   </div>
   <div class="tb-group tb-tools">
    ${tog(simDeskOn(),"#0f766e","Kollegen-Platz",simDeskOn()?"AN":"AUS","simDeskToggle()","Simulierter Kollege nimmt nicht angenommene Übungsanrufe an und disponiert sie.")}
+   ${ctdOn()&&!mon?tog(true,"#b45309","Rolle",ctdRole()==="ct"?"CALLTAKER":"DISPATCHER","ctdRoleToggle()","Calltaker-Dispatcher-System: Rolle dieses Platzes umschalten"):""}
    ${tog(phoneHere,"#1d4ed8","Notrufannahme",phoneHere?"AN":"AUS","phoneHereToggle()",`Notrufannahme an diesem Platz (${deskName()})`)}
    ${tog(simVoice,"#475569","Gespräch",simVoice?"SPRACHE":"TEXT","simToggleVoice()","Übungsanrufer per Text oder Sprache")}
   </div>`;
@@ -20088,6 +20115,7 @@ function tbMenuToggle(ev){
   ${it("Eigenen Notruf vorbereiten","simPrepDialog()")}
   ${it("Anruferprotokolle und Lernliste","render('protokolle')")}
   ${simVoice?it("Anrufer-Stimmen","simVoiceDialog()"):""}
+  ${IS_MONITOR?"":it(`Calltaker-Dispatcher-System: ${ctdOn()?"AN – ausschalten":"AUS – einschalten"}`,"ctdToggle()")}
   <hr><div class="tb-mh">Platz und Monitore</div>
   ${IS_MONITOR?it("Monitor-Verbindung trennen","lstJoinLeave()"):it("Weiteren Monitor hinzufügen (QR)","showMonitorQR()")}
   ${REGION&&REGION.corhelper&&!IS_MONITOR?it("Ersthelfer-Alarm (Corhelper, QR)","render('corhelper')"):""}
@@ -20151,8 +20179,10 @@ function deskHeartbeat(){
  db.desks=Array.isArray(db.desks)?db.desks:[];
  let me=db.desks.find(d=>d&&d.id===DEVICE_ID);
  const now=Date.now();
- if(!me){me={id:DEVICE_ID,name:deskName(),seen:now,accept:phoneHere};db.desks.push(me);save();return}
- if(me.name!==deskName()||me.accept!==phoneHere||now-(me.seen||0)>60000||arguments[0]){me.name=deskName();me.seen=now;me.accept=phoneHere;save()}
+ if(!window._ctdInit){window._ctdInit=1;try{if(ctdOn()&&ctdRole()==="disp"&&phoneHere){phoneHere=false;localStorage.setItem("lst-phone-here"+LS_SUFFIX,"0");setTimeout(()=>{try{renderSimCtl()}catch(e){}},0)}}catch(e){}} // v8.26: Dispatcher nimmt keine Notrufe an
+ const role=ctdOn()?ctdRole():"";
+ if(!me){me={id:DEVICE_ID,name:deskName(),seen:now,accept:phoneHere,role};db.desks.push(me);save();return}
+ if(me.name!==deskName()||me.accept!==phoneHere||me.role!==role||now-(me.seen||0)>60000||arguments[0]){me.name=deskName();me.seen=now;me.accept=phoneHere;me.role=role;save()}
 }
 // andere Plätze, die gerade Notrufe annehmen (wenig belegte zuerst)
 function acceptingDesks(){return activeDesks().filter(d=>d.id!==DEVICE_ID&&d.accept!==false)}
@@ -20301,6 +20331,40 @@ async function renderCorhelperApp(dburl,sid){
 const SIM_DESK_NAME="Kollegen-Platz (simuliert)";
 const SIM_DESK_RING_MS=40000; // Annahme: nach 40 s Klingeln nimmt der Kollege ab
 function simDeskOn(){return !!(db&&db.simDesk!==false)}
+// ═══ v8.26: Calltaker-Dispatcher-System (ein-/ausschaltbar, bei GOL standardmäßig an) ═════════════════════════
+// Calltaker nehmen Notrufe an und legen den Einsatz an, Dispatcher alarmieren. Rolle je Platz (oben umschaltbar).
+// Ist kein echter Dispatcher-Platz da, disponiert ein simulierter Dispatcher nach 20–45 s den Vorschlag des Calltakers;
+// ist kein echter Calltaker da, nimmt ein simulierter Calltaker die Notrufe an und übergibt den Einsatz zur Disposition.
+const CTD_SIM_NAME="Dispatcher (simuliert)",CTD_CT_NAME="Calltaker (simuliert)";
+function ctdOn(){try{if(!db)return false;if(db.ctd===true||db.ctd===false)return db.ctd;return !!SC_FLAGS.ctd}catch(e){return false}}
+function ctdRole(){try{return localStorage.getItem("lst-ctd-role"+LS_SUFFIX+"-"+currentScenarioId)==="ct"?"ct":"disp"}catch(e){return "disp"}}
+function ctdHumanDisp(){if(!ctdOn())return false;if(ctdRole()==="disp"&&MONITOR_ROLE!=="monitor")return true;try{return activeDesks().some(d=>d.id!==DEVICE_ID&&d.role==="disp")}catch(e){return false}}
+function ctdToggle(){db.ctd=!ctdOn();if(db.ctd&&ctdRole()==="disp"&&phoneHere)phoneHereToggle();save();renderSimCtl();toast(db.ctd?"Calltaker-Dispatcher-System AN – Rolle dieses Platzes: "+(ctdRole()==="ct"?"Calltaker":"Dispatcher"):"Calltaker-Dispatcher-System AUS – jeder Platz nimmt an und alarmiert")}
+function ctdRoleToggle(){const r=ctdRole()==="ct"?"disp":"ct";try{localStorage.setItem("lst-ctd-role"+LS_SUFFIX+"-"+currentScenarioId,r)}catch(e){}
+  if(r==="disp"&&phoneHere)phoneHereToggle();if(r==="ct"&&!phoneHere)phoneHereToggle();try{deskHeartbeat(true)}catch(e){}renderSimCtl();
+  toast(r==="ct"?"Rolle: Calltaker – du nimmst Notrufe an und übergibst den Einsatz an den Dispatcher":"Rolle: Dispatcher – Notrufe nimmt der Calltaker an, du alarmierst")}
+function ctdCtNow(){try{const c=db.currentCall;return ctdOn()&&ctdRole()==="ct"&&c&&!c.alarmTime&&!c.kt}catch(e){return false}}
+function ctdHandover(c){c.ctdOpen=true;c.ctdAt=Date.now();(c.history=c.history||[]).push({q:"Übergabe an Dispatcher",a:`${deskName()} (Calltaker) – ${new Date().toLocaleTimeString("de-DE")}${(c.proposedUnitIds||[]).length?` · Vorschlag: ${(c.proposedUnitIds||[]).map(id=>{const u=db.units.find(x=>x.id===id);return u?(u.opta||u.name):id}).join(", ")}`:""}`});
+  if(!ctdHumanDisp()){db.ctdQueue=Array.isArray(db.ctdQueue)?db.ctdQueue:[];db.ctdQueue.push({id:String(c.id),owner:DEVICE_ID,due:Date.now()+rnd(20,45)*1000})}
+  save();if(db.cloud?.enabled)setTimeout(()=>{try{pushCallCloud(c)}catch(e){}},0);
+  toast(ctdHumanDisp()?"Einsatz an den Dispatcher übergeben – weiterer Notruf möglich":"Einsatz an den Dispatcher (simuliert) übergeben – er alarmiert gleich");render("leitstelle")}
+function ctdSimDispatch(c){
+ if(!c||c.endTime||c.alarmTime)return false;const keep=db.currentCall;db.currentCall=c;let nbList=[];
+ try{if(!(c.proposedUnitIds||[]).length){try{evaluate()}catch(e){}}
+   c.alarmedUnits=c.alarmedUnits||[];
+   for(const uid of (c.proposedUnitIds||[])){const u=db.units.find(x=>x.id===uid);if(!u||!["1","2"].includes(String(u.status)))continue;if(!unitPhoneLive(u))setUnitStatus(u,"3");c.alarmedUnits.push(uid)}
+   nbList=(c.neighborProposal||[]).map(nid=>(db.neighborUnits||[]).find(n=>String(n.id)===String(nid))).filter(Boolean);c.neighborProposal=[];
+   c.alarmTime=new Date().toISOString();c.ctdOpen=false;
+   c.history.push({q:"Alarmierung",a:`${CTD_SIM_NAME}: ${c.alarmedUnits.map(x=>{const u=db.units.find(y=>y.id===x);return u?(u.opta||u.name):x}).join(", ")||"kein freies Fahrzeug"} – ${new Date().toLocaleTimeString("de-DE")}`});
+ }finally{db.currentCall=keep}
+ c.simDesk=true;c.deskName=c.deskName||CTD_SIM_NAME;try{simDeskFill(c,nbList)}catch(e){}
+ if(db.cloud?.enabled)setTimeout(()=>{try{pushCallCloud(c)}catch(e){}},0);
+ toast(`${CTD_SIM_NAME} hat alarmiert: ${c.keyword||"Einsatz"} – ${c.location||""}`);return true}
+function ctdTick(){const q=Array.isArray(db.ctdQueue)?db.ctdQueue:[];if(!q.length)return false;const now=Date.now();
+ const due=q.filter(x=>now>=x.due&&(!x.owner||x.owner===DEVICE_ID)&&(!ctdHumanDisp()||now-x.due>180000));if(!due.length)return false;
+ db.ctdQueue=q.filter(x=>!due.includes(x));
+ for(const it of due){const c=allOpenCalls().find(k=>String(k.id)===it.id);if(c&&c.ctdOpen&&!c.alarmTime)try{ctdSimDispatch(c)}catch(e){console.warn("ctd",e)}}
+ return true}
 function simDeskToggle(){db.simDesk=!simDeskOn();save();renderSimCtl();toast(simDeskOn()?`👥 ${SIM_DESK_NAME} AN – nicht angenommene Übungsanrufe werden dort abgefragt und disponiert`:`👥 ${SIM_DESK_NAME} AUS`)}
 function simDeskTake(sim){
  if(!sim)return false;
@@ -20314,6 +20378,7 @@ function simDeskTake(sim){
 }
 function simDeskTick(){
  if(isTerminalLink||MONITOR_ROLE==="monitor")return;
+ try{if(ctdTick()){save();if(["leitstelle","karte"].includes(currentPage))bgRender(currentPage)}}catch(e){}
  // nur ein Gerät arbeitet den Kollegen-Platz ab (der Platz, der den Anruf hatte – Warteschlange liegt im gemeinsamen Stand)
  let chg=false; for(const c of (db.activeCalls||[]))if(c.simDesk&&((c.simDeskWait||[]).length||(c.simDeskNbTypes||[]).length)&&!c.endTime&&(!c.sim||!c.sim.owner||c.sim.owner===DEVICE_ID)){try{if(simDeskRetry(c))chg=true}catch(e){}}
  if(chg){save();if(["leitstelle","karte"].includes(currentPage))bgRender(currentPage)}
@@ -20336,6 +20401,7 @@ function simDeskFinish(it){
  const c=simDeskBuild(s,it.takenAt,now);
  if(!c){toast("👥 Kollegen-Platz: Anruf abgearbeitet – kein Einsatz nötig");return}
  if(db.cloud?.enabled)setTimeout(()=>{try{pushCallCloud(c)}catch(e){}},0);
+ if(c.ctdOpen){toast(`${CTD_CT_NAME}: neuer Einsatz zur Disposition – ${c.keyword||"Einsatz"}, ${c.location}`);return}
  toast(c.alarmedUnits.length?`👥 Kollegen-Platz hat alarmiert: ${c.keyword||"Einsatz"} – ${c.location}`:`👥 Kollegen-Platz: ${c.keyword||"Einsatz"} – ${c.location} – wartet auf freies Fahrzeug`);
 }
 // v6.59: 116 117 – der Kollege entscheidet wie im Übungs-Soll des Falls (erste passende Option):
@@ -20417,6 +20483,11 @@ function simDeskBuild(s,t0,now,via,r0){
    if(r0)c.rOverride="R0";
  }
  const keepC=db.currentCall; db.currentCall=c; let nbList=[];
+ if(ctdOn()&&ctdHumanDisp()&&!s.kt){ // v8.26: simulierter Calltaker – Einsatz zur Disposition übergeben, nicht selbst alarmieren
+   try{evaluate()}catch(e){}finally{db.currentCall=keepC}
+   c.alarmedUnits=[];c.ctdOpen=true;c.ctdAt=Date.now();c.deskName=CTD_CT_NAME;c.history.forEach(h=>{if(h&&typeof h.a==="string")h.a=h.a.replace(SIM_DESK_NAME,CTD_CT_NAME)});
+   c.history.push({q:"Übergabe an Dispatcher",a:`${CTD_CT_NAME} – ${new Date().toLocaleTimeString("de-DE")}`});
+   db.activeCalls=db.activeCalls||[];db.activeCalls.push(c);return c}
  try{evaluate();
    c.alarmedUnits=[];
    for(const uid of (c.proposedUnitIds||[])){const u=db.units.find(x=>x.id===uid);if(!u||!["1","2"].includes(String(u.status)))continue;setUnitStatus(u,"3");c.alarmedUnits.push(uid)}
@@ -20542,7 +20613,7 @@ function xferTick(){
    sp.overflowed=true; simPending.splice(simPending.indexOf(sp),1); if(simRouteAway(sp))toast("📞 Anruf nicht angenommen – an anderen Platz weitergeleitet"); renderCallerBanner();
  }
  // v6.58: kein (weiterer) echter Platz nimmt an → simulierter Kollegen-Platz übernimmt
- if(typeof simPending!=="undefined"&&simDeskOn())for(const sp of simPending.slice()){
+ if(typeof simPending!=="undefined"&&(simDeskOn()||ctdOn()))for(const sp of simPending.slice()){
    const ring=Date.now()-(sp.ringAt||Date.now());
    if(ring>SIM_DESK_RING_MS&&(!acceptingDesks().length||sp.overflowed)){ // schon weitergeleitet und wieder nicht angenommen → Kollege
      simPending.splice(simPending.indexOf(sp),1); simDeskTake(sp); renderCallerBanner();

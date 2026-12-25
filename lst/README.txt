@@ -1607,6 +1607,16 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.26:
+- Calltaker-Dispatcher-System, im Menü ein- und ausschaltbar. Bei GOL ist es standardmäßig an, in allen anderen Szenarien aus.
+  - Jeder Platz hat oben eine Rolle (CALLTAKER oder DISPATCHER), die sich umschalten lässt.
+  - Der Calltaker nimmt Notrufe an und fragt ab. Statt „Jetzt alarmieren“ heißt der Knopf „An Dispatcher übergeben“.
+  - Der Dispatcher nimmt keine Notrufe an. Übergebene Einsätze stehen bei ihm mit „Zu disponieren“, er alarmiert wie gewohnt.
+  - Ist kein Dispatcher-Platz besetzt, alarmiert ein simulierter Dispatcher den Vorschlag nach 20–45 Sekunden.
+  - Ist kein Calltaker besetzt, nimmt ein simulierter Calltaker die Notrufe an und übergibt sie zur Disposition.
+- Eigene Szenarien: Es lassen sich Landkreise auswählen, mehrere sind möglich. Die ausgewählten Landkreise kommen mit allen eingepflegten Wachen, Fahrzeugen, Orten, Gewässern und Streifen ins Szenario, mit je einem Bereich oben zum Umschalten. Eigene Wachen kommen zusätzlich dazu.
+- Das Szenario „RLS Niedersachsen-Nord“ heißt jetzt „RLS Niedersachsen“.
+
 Version 8.25:
 - Zurücksetzen: Danach stehen wirklich alle Fahrzeuge auf Status 2 an ihrer Wache. Das gilt für „Alle angelegten Einsätze löschen“, „Alle Fahrzeuge auf Status 2“ und „Alles vier zurücksetzen“.
   - Bisher blieben Reste eines Einsatzes am Fahrzeug, zum Beispiel Route, Einsatzstelle, Transport oder Nachalarm. Die werden jetzt entfernt.
