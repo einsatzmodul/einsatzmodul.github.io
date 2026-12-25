@@ -1607,6 +1607,18 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.33:
+- Dispatcher-Arbeitsliste (Calltaker-Dispatcher-System, Rolle Dispatcher): Übergebene Einsätze stehen oben auf dem Startbildschirm unter „Zu disponieren“.
+  - Die Reihenfolge geht nach Dringlichkeit (R2 vor R1 vor R0), bei gleicher Dringlichkeit nach Wartezeit. Angezeigt werden Stichwort, Ort, Wartezeit und die vorgeschlagenen Fahrzeuge.
+  - „Vorschlag alarmieren“ alarmiert mit einem Tipp. „Prüfen und ändern“ öffnet das Alarmierungsfenster.
+  - Ist ein vorgeschlagenes Fahrzeug inzwischen gebunden, steht es durchgestrichen da. Beim Alarmieren gibt es dann einen neuen Vorschlag zum Prüfen, statt das gebundene Fahrzeug zu alarmieren.
+  - Vom Calltaker übergebene Einsätze brauchen beim Dispatcher keine vollständige XABCDE-Abfrage mehr.
+  - In der Einsatzliste steht „Calltaker (sim.)“ statt „Kollegen-Platz“. Bei eingeschaltetem System fällt der Schalter „Kollegen-Platz“ weg.
+- Schnellere Abfrage:
+  - Der simulierte Calltaker braucht jetzt 25–60 Sekunden, bei Krankentransporten 25–50.
+  - Der Kollegen-Platz braucht 45–110 Sekunden statt bisher 70–170.
+  - Nicht angenommene Anrufe übernimmt der Kollege nach 25 statt 40 Sekunden Klingeln.
+
 Version 8.32:
 - Gelöschte eingebaute Szenarien gelten jetzt für alle Geräte. Die Liste wird zusammen mit den eigenen Szenarien in der Datenbank gespeichert, der neueste Stand gewinnt.
 - „Gelöschte Szenarien wiederherstellen“ gilt ebenfalls für alle Geräte.
