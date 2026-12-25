@@ -504,7 +504,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
 <header id="topbar">
  <div class="tb-left">
   <span class="tb-brand"><span class="tb-logo">🚑</span><span class="tb-name">Leitstelle<b>.sim</b></span></span>
-  <span id="versionTag" class="tb-ver">v8.30</span>
+  <span id="versionTag" class="tb-ver">v8.31</span>
   <span id="syncState"></span>
   <a id="deskTag" href="#" onclick="renameDesk();return false" title="Name dieses Platzes (für „offen an …“) – antippen zum Ändern"></a>
  </div>
@@ -2237,6 +2237,11 @@ function csCopyDistricts(id){const S=SCENARIOS[id];if(!S||S.custom||S.isolated)r
 function csCopyFrom(id){const S=SCENARIOS[id],d=csCopyDistricts(id)||[];csDraft={id:Date.now().toString(36),label:String(S.label).replace(/\s*\(.*\)\s*$/,"")+" (eigene Fassung)",district:"",code:"",center:S.center||(id==="bremen"?[53.0793,8.8017]:[53.3965,8.1364]),zoom:id==="bremen"?12:10,wachen:[],hospitals:[],districts:d};
  if(!d.length){csDraft.baseFrom=S.label;csDraft.baseUnits=JSON.parse(JSON.stringify(S.defaults.units||[]));csDraft.baseIvena=JSON.parse(JSON.stringify(S.defaults.ivena||[]))} // v8.30
  csEditor()}
+// v8.31: eingebaute Szenarien löschen (aus der Liste entfernen, Spielstand löschen) – wiederherstellbar
+function scHidden(){try{return JSON.parse(localStorage.getItem("lst-hidden-scenarios")||"[]")}catch(e){return []}}
+function scHide(id){const S=SCENARIOS[id];if(!S||!confirm(`Szenario „${String(S.label).replace(/\s*\(.*\)\s*$/,"")}“ löschen?\n\nDer Spielstand dieses Szenarios auf diesem Gerät wird gelöscht. Das Szenario selbst lässt sich über „Gelöschte Szenarien wiederherstellen“ zurückholen.`))return;
+ const h=scHidden();if(!h.includes(id))h.push(id);try{localStorage.setItem("lst-hidden-scenarios",JSON.stringify(h));if(S.storageKey)localStorage.removeItem(S.storageKey);if(localStorage.getItem("dlrg-jet-scenario")===id)localStorage.removeItem("dlrg-jet-scenario")}catch(e){}location.reload()}
+function scUnhideAll(){try{localStorage.removeItem("lst-hidden-scenarios")}catch(e){}location.reload()}
 function csNew(){csDraft={id:Date.now().toString(36),label:"Neues Szenario",district:"",code:"",center:[53.3965,8.1364],zoom:11,wachen:[],hospitals:[]};csEditor()}
 function csEdit(id){const c=csLoad().find(x=>x.id===id);if(!c)return;csDraft=JSON.parse(JSON.stringify(c));csEditor()}
 async function csDelete(id){
@@ -2358,7 +2363,8 @@ if(!isTerminalLink && !IS_MONITOR && (!currentScenarioId||!SCENARIOS[currentScen
  document.getElementById("app").innerHTML=`<div class="card" style="max-width:560px;margin:40px auto">
   <h2>Szenario wählen</h2>
   <p class="muted">Wähle, mit welchem Übungsszenario die Leitstelle starten soll. Jedes Szenario speichert seinen Fortschritt getrennt und kann jederzeit über den Link oben links gewechselt werden.</p>
-  ${Object.entries(SCENARIOS).filter(([,s])=>!s.custom).map(([id,s])=>`<div class="row" style="gap:6px;margin-top:10px;flex-wrap:nowrap"><button class="primary" style="flex:1;text-align:left;padding:16px" onclick="chooseScenario('${id}')">${s.label}</button>${csCopyDistricts(id)?`<button title="Als eigenes Szenario kopieren und bearbeiten" onclick="csCopyFrom('${id}')">Bearbeiten</button>`:""}</div>`).join("")}
+  ${Object.entries(SCENARIOS).filter(([id,s])=>!s.custom&&!scHidden().includes(id)).map(([id,s])=>`<div class="row" style="gap:6px;margin-top:10px;flex-wrap:nowrap"><button class="primary" style="flex:1;text-align:left;padding:16px" onclick="chooseScenario('${id}')">${s.label}</button>${csCopyDistricts(id)?`<button title="Als eigenes Szenario kopieren und bearbeiten" onclick="csCopyFrom('${id}')">Bearbeiten</button>`:""}<button title="Szenario löschen" onclick="scHide('${id}')">Löschen</button></div>`).join("")}
+  ${scHidden().filter(id=>SCENARIOS[id]).length?`<button style="width:100%;margin-top:10px;padding:10px" onclick="scUnhideAll()">Gelöschte Szenarien wiederherstellen (${scHidden().filter(id=>SCENARIOS[id]).length})</button>`:""}
   <h3 style="margin:18px 0 6px">⭐ Eigene Szenarien</h3>
   ${csLoad().map(cs=>`<div class="row" style="gap:6px;margin-top:8px;flex-wrap:nowrap"><button class="primary" style="flex:1;text-align:left;padding:12px" onclick="chooseScenario('custom-${cs.id}')">${csEsc(cs.label)}<small style="display:block;font-weight:500;opacity:.85">${csEsc([(cs.districts||[]).join(", "),cs.district].filter(Boolean).join(" · "))}${(cs.districts||[]).length?` · ${REGION_NN.stations.filter(w=>(cs.districts||[]).includes(w[2])).length} Wachen aus Landkreisen`:""}${(cs.baseUnits||[]).length?` · ${cs.baseUnits.length} übernommene Fahrzeuge`:""} · ${csCount(cs)} eigene Fahrzeuge · ${(cs.wachen||[]).length} eigene Wachen · ${(cs.hospitals||[]).length} Kliniken</small></button><button title="Bearbeiten" onclick="csEdit('${cs.id}')">Bearbeiten</button><button title="Löschen" onclick="csDelete('${cs.id}')">Löschen</button></div>`).join("")||`<p class="muted" style="font-size:13px">Noch keine.</p>`}
   <button style="width:100%;margin-top:10px;padding:12px" onclick="csNew()">＋ Neues Szenario anlegen</button>

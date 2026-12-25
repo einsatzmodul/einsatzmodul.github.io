@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.31:
+- Auch die eingebauten Szenarien lassen sich in der Szenario-Auswahl löschen (Knopf „Löschen“). Dabei verschwindet das Szenario aus der Liste, und sein Spielstand auf diesem Gerät wird gelöscht.
+- Über „Gelöschte Szenarien wiederherstellen“ kommen gelöschte eingebaute Szenarien zurück, dann mit frischem Spielstand.
+- Eigene Szenarien ließen sich schon vorher löschen. Sie sind dabei endgültig weg.
+
 Version 8.30:
 - Übung Bremen und Übung 2 haben in der Szenario-Auswahl jetzt auch einen Knopf „Bearbeiten“. Er legt eine eigene Fassung an, die alle Fahrzeuge und Kliniken des Szenarios übernimmt.
   - Dazu kann man eigene Wachen, Kliniken und Landkreise ergänzen.
