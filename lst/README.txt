@@ -1607,6 +1607,17 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.36:
+- Abfrage deutlich schneller. Nach jeder Antwort erscheint die nächste Frage schneller, in den großen Szenarien etwa vier- bis sechsmal so schnell wie vorher. Gemessen am Rechner: RLS Niedersachsen 150 ms → 35 ms, GOL 115 ms → 16 ms. Auf dem iPad ist der Unterschied entsprechend größer.
+  - Ursache 1: Beim Sortieren der Fahrzeuge nach Eintreffzeit wurde für jeden einzelnen Vergleich die Eintreffzeit neu berechnet und ein neuer Textvergleicher angelegt. Bei 1.000–2.000 Fahrzeugen kostete das am meisten Zeit. Jetzt wird beides nur einmal berechnet.
+  - Ursache 2: Nach jeder Antwort wurde zuerst gespeichert, mit Komprimierung des ganzen Stands, und erst dann die nächste Frage gezeigt. Jetzt kommt zuerst die Frage, gespeichert wird direkt danach.
+- Notaufnahme getrennt nach liegend und sitzend:
+  - Im Fachrichtungs-Fenster gibt es jetzt zwei Felder, „Liegend (Liegeplätze)“ und „Sitzend“. Die Vorgabe teilt die bisherige Kapazität auf, etwa 60 % liegend. Das Klinikum Wilhelmshaven hat 4 liegend und 2 sitzend.
+  - Rettungsdienst-Patienten kommen meist liegend: bei Dringlichkeit SK1/SK2 oder Schockraum immer, sonst zu 60 %. Selbsteinweiser kommen zu 80 % sitzend und bleiben kürzer.
+  - Abmeldung (rot), wenn alle Liegeplätze belegt sind; wieder frei ab zwei freien Liegeplätzen. Gelb ab 80 % der Liegeplätze oder wenn alle Sitzplätze belegt sind.
+  - In der IVENA-Übersicht steht „NA L belegt/Plätze · S belegt/Plätze“.
+  - Bisherige Einträge werden übernommen.
+
 Version 8.35:
 - Calltaker-Dispatcher-System: Der Schalter „Kollegen-Platz“ ist wieder da. In v8.33 war er bei eingeschaltetem System ausgeblendet.
   - Ist er an, helfen ein simulierter Calltaker und ein simulierter Dispatcher aus.

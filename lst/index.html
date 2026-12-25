@@ -504,7 +504,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
 <header id="topbar">
  <div class="tb-left">
   <span class="tb-brand"><span class="tb-logo">🚑</span><span class="tb-name">Leitstelle<b>.sim</b></span></span>
-  <span id="versionTag" class="tb-ver">v8.35</span>
+  <span id="versionTag" class="tb-ver">v8.36</span>
   <span id="syncState"></span>
   <a id="deskTag" href="#" onclick="renameDesk();return false" title="Name dieses Platzes (für „offen an …“) – antippen zum Ändern"></a>
  </div>
@@ -4466,9 +4466,14 @@ function incidentPoint(){
  }
  return null;
 }
+let _incAreaMemo={k:"",v:null};
 function incidentArea(){
  const p=incidentPoint();
  if(!p)return null;
+ const k=p[0]+","+p[1];if(_incAreaMemo.k===k)return _incAreaMemo.v; // v8.36: zwischenspeichern
+ return (_incAreaMemo={k,v:incidentArea0(p)}).v;
+}
+function incidentArea0(p){
  return Object.entries(AREA_CENTERS).sort((a,b)=>
    haversine(p[0],p[1],a[1][0],a[1][1])-haversine(p[0],p[1],b[1][0],b[1][1])
  )[0][0];
@@ -5083,14 +5088,19 @@ function estimatedEtaMinutes(u){
    if(target&&home){const p=rcLegPenalty(home,target,u);if(p.min)return Math.round(e+p.min)}}catch(x){}
  return e;
 }
+let _etaMemo={t:0,c:null,m:new Map()}; // v8.36: Eintreffzeiten für 3 s merken (eine Abfrage-Seite rechnet sie sonst viele Male)
 function nearestFirst(arr){
+ // v8.36: Eintreffzeit je Fahrzeug nur einmal berechnen (vorher bei jedem Vergleich – bei 2.000 Fahrzeugen sehr langsam)
+ const now=Date.now();if(now-_etaMemo.t>3000||_etaMemo.c!==db.currentCall){_etaMemo={t:now,c:db.currentCall,m:new Map()}}
+ let ip="";try{const c=db.currentCall;ip=c?`${c.lat},${c.lng},${c.location||""},${c.locationIsWater?1:0}`:""}catch(x){}
+ const ETA=new Map();for(const u of arr){const k=`${u.id}|${u.status}|${u.lat}|${u.lng}|${ip}`;let e=_etaMemo.m.get(k);if(e===undefined){e=null;try{e=estimatedEtaMinutes(u)}catch(x){}e=e??9999;_etaMemo.m.set(k,e)}ETA.set(u,e)}
  return [...arr].sort((a,b)=>{
    // v6.20: First in – first out: stehen mehrere Fahrzeuge gleichen Typs auf derselben Wache (Status 2),
    // fährt immer das, das am längsten frei ist – auch wenn die Eintreffzeit minimal abweicht
    if(a.type===b.type&&a.location&&a.location===b.location&&String(a.status)==="2"&&String(b.status)==="2"){
      const fa=a.freeSince||Infinity, fb=b.freeSince||Infinity; if(fa!==fb)return fa-fb;
    }
-   const ea=estimatedEtaMinutes(a)??9999, eb=estimatedEtaMinutes(b)??9999;
+   const ea=ETA.get(a), eb=ETA.get(b);
    if(ea!==eb)return ea-eb;
    // FIFO: gleiche Wache/Entfernung → wer am längsten frei ist, fährt zuerst
    const fa=a.freeSince||Infinity, fb=b.freeSince||Infinity;
@@ -5099,9 +5109,10 @@ function nearestFirst(arr){
    const sa=a.status==="1"?0:a.status==="2"?1:2;
    const sb=b.status==="1"?0:b.status==="2"?1:2;
    if(sa!==sb)return sa-sb;
-   return String(a.name).localeCompare(String(b.name),"de",{numeric:true});
+   return NF_COLL.compare(String(a.name),String(b.name)); // v8.36: ein Collator statt localeCompare je Vergleich
  });
 }
+const NF_COLL=new Intl.Collator("de",{numeric:true});
 
 // Insel Wangerooge: bodengebundene Fahrzeuge kommen nicht vom Festland auf die Insel und
 // umgekehrt. Luftrettung und DLRG (Boote) sind davon ausgenommen.
@@ -8156,8 +8167,7 @@ async function answer(k,v,auto=false){
  if(c.prevAnswers&&!auto)delete c.prevAnswers[k];
  c.history.push({id:k,q:q?q[1]:k,a:shown,auto:!!auto,...(qsMaskTag?{mask:qsMaskTag}:{})});
  evaluate();
- save();
- if(!qsMaskBusy)notruf();
+ if(!qsMaskBusy){notruf();setTimeout(save,30)}else save(); // v8.36: erst die nächste Frage zeigen, dann speichern
 }
 // Setzt die letzte(n) Antwort(en) zurück: übersprungene/automatisch gesetzte Antworten (z. B.
 // durch die Reanimations-Kurzabfrage oder "nicht zutreffend") werden dabei mit zurückgenommen,
@@ -15243,24 +15253,35 @@ setInterval(ivenaAutoTick,60000);
 const ED_CAP_PRESET={"Klinikum Wilhelmshaven":6};
 function edCapDefault(h){if(!h||h.hbo)return 0;if(ED_CAP_PRESET[h.name]!=null)return ED_CAP_PRESET[h.name];const F=(h.fachrichtungen||[]).length;
  if(F<=1)return 0;return F>=10?22:F>=7?14:F>=4?9:6}
-function edCap(h){return h&&h.edCap!=null?Number(h.edCap)||0:edCapDefault(h)}
-function edOcc(h){const now=Date.now();return (h&&h.edPts||[]).filter(t=>t>now).length}
+// v8.36: Plätze getrennt nach liegend (Liegeplätze/Behandlungsräume) und sitzend (Wartebereich/Fast-Track).
+// Abmeldung (rot), wenn alle Liegeplätze belegt sind; gelb ab 80 % der Liegeplätze oder wenn sitzend voll ist.
+function edCapL(h){if(!h)return 0;if(h.edCapL!=null)return Math.max(0,Number(h.edCapL)||0);const t=h.edCap!=null?Number(h.edCap)||0:edCapDefault(h);return Math.round(t*0.6)}
+function edCapS(h){if(!h)return 0;if(h.edCapS!=null)return Math.max(0,Number(h.edCapS)||0);const t=h.edCap!=null?Number(h.edCap)||0:edCapDefault(h);return t-Math.round(t*0.6)}
+function edCap(h){return edCapL(h)+edCapS(h)}
+function edLive(arr){const now=Date.now();return (arr||[]).filter(t=>t>now)}
+function edOccL(h){return edLive(h&&h.edPtsL).length}
+function edOccS(h){return edLive(h&&h.edPtsS).length}
+function edOcc(h){return edOccL(h)+edOccS(h)}
+function edMigrate(h){if(h&&Array.isArray(h.edPts)&&h.edPts.length&&!h.edPtsL){const a=h.edPts;h.edPtsL=a.filter((_,i)=>i%5<3);h.edPtsS=a.filter((_,i)=>i%5>=3)}if(h&&h.edPts)delete h.edPts}
 function edTick(){
  if(IS_MONITOR||typeof db==="undefined"||!db||!Array.isArray(db.ivena))return;
  const now=Date.now(),hr=new Date().getHours(),day=hr>=8&&hr<22;let ch=false,msgs=[];
  const byId=new Map(db.ivena.map(h=>[String(h.id),h]));
- // Rettungsdienst-Patienten kommen an (IVENA-Anmeldung mit erreichter Eintreffzeit)
+ db.ivena.forEach(edMigrate);
+ // Rettungsdienst-Patienten kommen an (IVENA-Anmeldung mit erreichter Eintreffzeit): SK1/SK2 bzw. Schockraum liegend, sonst meist liegend
  for(const a of (db.ivenaAssignments||[])){if(a.deleted||a.edIn)continue;const t=new Date(a.eta||a.createdAt||0).getTime();if(!t||t>now)continue;a.edIn=1;ch=true;
-   if(now-t>6*3600000)continue;const h=byId.get(String(a.hospitalId));if(!h||!edCap(h))continue;h.edPts=(h.edPts||[]).filter(x=>x>now);h.edPts.push(t+rnd(90,300)*60000)}
- for(const h of db.ivena){const cap=edCap(h);if(!cap){if(h.edPts&&h.edPts.length){h.edPts=[];ch=true}continue}
-   const before=(h.edPts||[]).length;h.edPts=(h.edPts||[]).filter(x=>x>now);if(h.edPts.length!==before)ch=true;
-   if(!h.edInit){h.edInit=1;const n=Math.round(cap*rnd(0.3,0.6));for(let i=0;i<n;i++)h.edPts.push(now+rnd(10,280)*60000);ch=true}
-   // Selbsteinweiser/Hausarzt-Einweisungen: pro Minute
-   const perH=cap*(day?0.16:0.06);if(h.edPts.length<cap+2&&Math.random()<perH/60){h.edPts.push(now+rnd(90,270)*60000);ch=true}
-   const occ=h.edPts.length,st=String(h.status||"grün").toLowerCase(),auto=h.edAutoSt==null?st==="grün":st===h.edAutoSt;
+   if(now-t>6*3600000)continue;const h=byId.get(String(a.hospitalId));if(!h||!edCap(h))continue;
+   const sk=String(a.pzc||"")[3],lie=a.schockraum||sk==="1"||sk==="2"||Math.random()<0.6;
+   const k=lie||!edCapS(h)?"edPtsL":"edPtsS";h[k]=edLive(h[k]);h[k].push(t+rnd(90,300)*60000)}
+ for(const h of db.ivena){const cL=edCapL(h),cS=edCapS(h),cap=cL+cS;if(!cap){if((h.edPtsL||[]).length||(h.edPtsS||[]).length){h.edPtsL=[];h.edPtsS=[];ch=true}continue}
+   const bl=(h.edPtsL||[]).length+(h.edPtsS||[]).length;h.edPtsL=edLive(h.edPtsL);h.edPtsS=edLive(h.edPtsS);if(h.edPtsL.length+h.edPtsS.length!==bl)ch=true;
+   if(!h.edInit2){h.edInit2=1;if(!h.edPtsL.length&&!h.edPtsS.length){for(let i=0,n=Math.round(cL*rnd(0.3,0.6));i<n;i++)h.edPtsL.push(now+rnd(10,280)*60000);for(let i=0,n=Math.round(cS*rnd(0.2,0.6));i<n;i++)h.edPtsS.push(now+rnd(10,200)*60000)}ch=true}
+   // Selbsteinweiser/Hausarzt-Einweisungen: meist sitzend (80 %), kürzer bei sitzend
+   const perH=cap*(day?0.16:0.06);if(Math.random()<perH/60){if(Math.random()<0.8&&cS){if(h.edPtsS.length<cS+3)h.edPtsS.push(now+rnd(60,210)*60000)}else if(h.edPtsL.length<cL+1)h.edPtsL.push(now+rnd(90,270)*60000);ch=true}
+   const oL=h.edPtsL.length,oS=h.edPtsS.length,st=String(h.status||"grün").toLowerCase(),auto=h.edAutoSt==null?st==="grün":st===h.edAutoSt;
    if(!auto)continue;
-   let want=st;if(occ>=cap)want="rot";else if(st==="rot"&&occ>cap-2)want="rot";else if(occ>=Math.ceil(cap*0.8))want="gelb";else want="grün";
-   if(want!==st){h.status=want;h.edAutoSt=want;h.note=want==="rot"?"Notaufnahme voll – automatisch abgemeldet":want==="gelb"?"Notaufnahme stark ausgelastet":"";ch=true;
+   let want;if(cL&&oL>=cL)want="rot";else if(st==="rot"&&cL&&oL>cL-2)want="rot";else if((cL&&oL>=Math.ceil(cL*0.8))||(cS&&oS>=cS))want="gelb";else want="grün";
+   if(want!==st){h.status=want;h.edAutoSt=want;h.note=want==="rot"?"Notaufnahme voll (Liegeplätze) – automatisch abgemeldet":want==="gelb"?"Notaufnahme stark ausgelastet":"";ch=true;
      if(want==="rot")msgs.push(`${h.name}: Notaufnahme voll – abgemeldet`);else if(st==="rot")msgs.push(`${h.name}: Notaufnahme wieder aufnahmebereit`)}
    else if(h.edAutoSt==null)h.edAutoSt=st}
  if(ch){save();try{pushIvenaCloud()}catch(e){}if(currentPage==="ivena")bgRender("ivena")}
@@ -15290,7 +15311,7 @@ function ktVerlTick(){
    if(r<0.2){ // Rückverlegung ins heimatnahe Haus
      const a=pick(own.filter(h=>(h.fachrichtungen||[]).length>=8)),b=a&&pick(own.filter(h=>h!==a&&dist(a,h)>8&&dist(a,h)<90&&!ivenaClosedInfo(h,"Innere Medizin")));
      if(a&&b)plan={a,b,urgent:0,why:"Rückverlegung ins heimatnahe Krankenhaus, Patient ist stabil.",mode:"liegend"}}
-   else if(r<0.32){const a=pick(own.filter(h=>edOcc(h)>=edCap(h))),b=a&&H.filter(h=>h!==a&&edOcc(h)<edCap(h)*0.7&&hospitalHasFach(h,"Innere Medizin")&&!ivenaClosedInfo(h,"Innere Medizin")).sort((p,q)=>dist(a,p)-dist(a,q))[0];
+   else if(r<0.32){const a=pick(own.filter(h=>edCapL(h)&&edOccL(h)>=edCapL(h))),b=a&&H.filter(h=>h!==a&&edOccL(h)<edCapL(h)*0.7&&hospitalHasFach(h,"Innere Medizin")&&!ivenaClosedInfo(h,"Innere Medizin")).sort((p,q)=>dist(a,p)-dist(a,q))[0];
      if(a&&b&&dist(a,b)<70)plan={a,b,urgent:0,why:"Unsere Notaufnahme ist voll, wir verlegen einen stabilen Patienten zur stationären Aufnahme.",mode:"liegend"}}
    else{const [f,u,why]=pick(KT_VERL_WHY);const a=pick(own.filter(h=>!hospitalHasFach(h,f)));const b=a&&H.filter(h=>h!==a&&hospitalHasFach(h,f)&&!ivenaClosedInfo(h,f)).sort((p,q)=>dist(a,p)-dist(a,q))[0];
      if(a&&b&&dist(a,b)<150)plan={a,b,urgent:u,why,mode:u?"liegend, mit Monitor – bitte RTW mit Notarzt":"liegend"}}}
@@ -16051,9 +16072,10 @@ function ivenaFachEditorHTML(){
   <p class="muted" style="font-size:13px;margin:10px 0">Antippen zum An- oder Abwählen. Patienten werden nur in Kliniken gebracht, die die passende Fachrichtung haben.</p>
   <div class="fach-grid">${IVENA_FACHRICHTUNGEN.map(ivenaFachTile).join("")}</div>
   <div class="row" style="gap:6px;margin-top:10px"><button style="font-size:13px;padding:5px 10px" onclick="ivenaFachAll(true)">Alle wählen</button><button style="font-size:13px;padding:5px 10px" onclick="ivenaFachAll(false)">Keine</button></div>
-  <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:10px"><label>Kapazität der Notaufnahme (Behandlungsplätze, 0 = nicht simulieren)</label>
-   <input id="edCapIn" type="number" min="0" max="80" value="${edCap(h)}" style="max-width:120px">
-   <div class="muted" style="font-size:12px;margin-top:4px">Belegt gerade: ${edOcc(h)}. Patienten bleiben 1,5–5 Stunden in der Notaufnahme und werden dann entlassen oder auf Station verlegt. Sind alle Plätze belegt, meldet sich die Klinik automatisch ab (rot), bis wieder zwei Plätze frei sind. Vorgabe ohne Eintrag: ${edCapDefault(h)}.</div></div>
+  <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:10px"><label>Kapazität der Notaufnahme (0 = nicht simulieren)</label>
+   <div class="row" style="gap:14px;flex-wrap:wrap"><div><small>Liegend (Liegeplätze)</small><br><input id="edCapLIn" type="number" min="0" max="60" value="${edCapL(h)}" style="max-width:110px"></div>
+    <div><small>Sitzend</small><br><input id="edCapSIn" type="number" min="0" max="60" value="${edCapS(h)}" style="max-width:110px"></div></div>
+   <div class="muted" style="font-size:12px;margin-top:4px">Belegt gerade: liegend ${edOccL(h)}, sitzend ${edOccS(h)}. Patienten bleiben 1–5 Stunden und werden dann entlassen oder auf Station verlegt. Rettungsdienst-Patienten kommen meist liegend, Selbsteinweiser meist sitzend. Sind alle Liegeplätze belegt, meldet sich die Klinik automatisch ab (rot), bis wieder zwei frei sind; gelb ab 80 % der Liegeplätze oder wenn sitzend voll ist. Vorgabe ohne Eintrag: ${Math.round(edCapDefault(h)*0.6)} liegend, ${edCapDefault(h)-Math.round(edCapDefault(h)*0.6)} sitzend.</div></div>
   <div class="row" style="gap:8px;margin-top:16px;border-top:1px solid var(--line);padding-top:12px">
    <button class="primary" onclick="saveIvenaFachrichtungen('${esc(String(h.id))}')">💾 Speichern</button>
    <button onclick="ivenaFachEdit=null;render(currentPage)">Abbrechen</button>
@@ -16062,7 +16084,8 @@ function ivenaFachEditorHTML(){
 }
 function saveIvenaFachrichtungen(hid){
  const h=db.ivena.find(x=>String(x.id)===String(hid));if(!h||!ivenaFachEdit)return;
- {const el=document.getElementById("edCapIn");if(el&&el.value!==""){const v=Math.max(0,Math.min(80,Math.round(Number(el.value)||0)));if(v!==edCapDefault(h)||h.edCap!=null)h.edCap=v;if(v===0)h.edPts=[]}} // v8.29
+ {const eL=document.getElementById("edCapLIn"),eS=document.getElementById("edCapSIn");if(eL&&eS&&eL.value!==""&&eS.value!==""){const L=Math.max(0,Math.min(60,Math.round(Number(eL.value)||0))),S=Math.max(0,Math.min(60,Math.round(Number(eS.value)||0)));
+   if(L!==edCapL(h)||S!==edCapS(h)||h.edCapL!=null){h.edCapL=L;h.edCapS=S;delete h.edCap}if(!L)h.edPtsL=[];if(!S)h.edPtsS=[]}} // v8.36
  h.fachrichtungen=IVENA_FACHRICHTUNGEN.filter(f=>ivenaFachEdit.sel.has(f)).concat((h.fachrichtungen||[]).filter(f=>!IVENA_FACHRICHTUNGEN.includes(f)&&ivenaFachEdit.sel.has(f)));
  ivenaFachEdit=null; save();pushIvenaCloud();toast("Fachrichtungen gespeichert");render(currentPage);
 }
@@ -16172,7 +16195,7 @@ function ivenaMatrixHTML(rows){
      if(cl){const until=new Date(cl.until).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});return `<td title="${esc(fachLabel(f))}: abgemeldet bis ${until}${manual?" – antippen zum Freigeben":""}" ${manual?`onclick="ivenaReopen('${h.id}','${cl.id}')"`:""} style="background:#dc2626;color:#fff;text-align:center;font-size:10px;font-weight:800;border:1px solid #fff;${manual?"cursor:pointer":""}">${until}</td>`;}
      return `<td title="${esc(fachLabel(f))}: frei${manual?" – antippen zum Abmelden":""}" ${manual?`onclick="openIvenaClosure('${h.id}',${fq})"`:""} style="background:#16a34a;border:1px solid #fff;${manual?"cursor:pointer":""}"></td>`;
    }).join("");
-   return `<tr style="height:28px"><td class="ivm-name" onclick="openIvenaFachrichtungen(${JSON.stringify(String(h.id)).replace(/"/g,"&quot;")})" style="cursor:pointer;padding:2px 6px;font-size:12px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:sticky;left:0;background:#fff;z-index:1" title="${esc(h.name)}${h.place?` (${esc(h.place)})`:""} – antippen: 🏷️ Fachrichtungen bearbeiten"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${dot};margin-right:4px"></span><b>${esc(h.name)}</b> <small class="muted">${esc(h.place||"")}</small>${edCap(h)?` <small style="font-weight:700;color:${edOcc(h)>=edCap(h)?"#dc2626":edOcc(h)>=edCap(h)*0.8?"#b45309":"#64748b"}" title="Notaufnahme: belegte Plätze / Kapazität">NA ${edOcc(h)}/${edCap(h)}</small>`:""}</td>${cells}<td style="text-align:center;font-weight:800;font-size:12px;padding:0">${incoming||""}</td></tr>`;
+   return `<tr style="height:28px"><td class="ivm-name" onclick="openIvenaFachrichtungen(${JSON.stringify(String(h.id)).replace(/"/g,"&quot;")})" style="cursor:pointer;padding:2px 6px;font-size:12px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:sticky;left:0;background:#fff;z-index:1" title="${esc(h.name)}${h.place?` (${esc(h.place)})`:""} – antippen: 🏷️ Fachrichtungen bearbeiten"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${dot};margin-right:4px"></span><b>${esc(h.name)}</b> <small class="muted">${esc(h.place||"")}</small>${edCap(h)?` <small style="font-weight:700;color:${edCapL(h)&&edOccL(h)>=edCapL(h)?"#dc2626":(edCapL(h)&&edOccL(h)>=edCapL(h)*0.8)||(edCapS(h)&&edOccS(h)>=edCapS(h))?"#b45309":"#64748b"}" title="Notaufnahme belegt/Kapazität – L liegend, S sitzend">NA L ${edOccL(h)}/${edCapL(h)} · S ${edOccS(h)}/${edCapS(h)}</small>`:""}</td>${cells}<td style="text-align:center;font-weight:800;font-size:12px;padding:0">${incoming||""}</td></tr>`;
  }).join("");
  return `<div style="overflow:auto;margin-top:6px"><table class="keep-table ivm" style="border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed">
   <colgroup><col style="width:34%">${IVENA_FACHRICHTUNGEN.map(()=>"<col>").join("")}<col style="width:34px"></colgroup>
