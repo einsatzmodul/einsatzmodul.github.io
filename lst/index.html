@@ -504,7 +504,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
 <header id="topbar">
  <div class="tb-left">
   <span class="tb-brand"><span class="tb-logo">🚑</span><span class="tb-name">Leitstelle<b>.sim</b></span></span>
-  <span id="versionTag" class="tb-ver">v8.31</span>
+  <span id="versionTag" class="tb-ver">v8.32</span>
   <span id="syncState"></span>
   <a id="deskTag" href="#" onclick="renameDesk();return false" title="Name dieses Platzes (für „offen an …“) – antippen zum Ändern"></a>
  </div>
@@ -2177,13 +2177,13 @@ function csSave(list){try{localStorage.setItem(CS_KEY,JSON.stringify(list));loca
 function csCloudURL(){let u="https://dlrg-lst-default-rtdb.europe-west1.firebasedatabase.app";try{const c=JSON.parse(localStorage.getItem("dlrg-jet-cloud-shared")||"null");if(c&&c.databaseURL)u=String(c.databaseURL)}catch(e){}u=u.trim().replace(/\/+$/,"").replace(/\.json$/,"");return /^https:\/\//.test(u)?`${u}/sessions/LST-SIM-STANDARD/customScenarios.json`:null}
 async function csPush(){
  const u=csCloudURL(); if(!u)return false;
- try{const r=await fetch(u,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({stamp:localStorage.getItem(CS_KEY+"-stamp")||new Date().toISOString(),json:JSON.stringify(csLoad())})});return r.ok}catch(e){return false}
+ try{const r=await fetch(u,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({stamp:localStorage.getItem(CS_KEY+"-stamp")||new Date().toISOString(),json:JSON.stringify(csLoad()),hidden:localStorage.getItem("lst-hidden-scenarios")||"[]"})});return r.ok}catch(e){return false}
 }
 async function csPull(){
  const u=csCloudURL(); if(!u)return false;
  try{const r=await fetch(u,{cache:"no-store"});if(!r.ok)return false;const v=await r.json();if(!v||!v.stamp||!v.json)return false;
    const local=localStorage.getItem(CS_KEY+"-stamp")||"";
-   if(v.stamp>local){localStorage.setItem(CS_KEY,v.json);localStorage.setItem(CS_KEY+"-stamp",v.stamp);return true}
+   if(v.stamp>local){localStorage.setItem(CS_KEY,v.json);localStorage.setItem(CS_KEY+"-stamp",v.stamp);if(typeof v.hidden==="string")localStorage.setItem("lst-hidden-scenarios",v.hidden);return true} // v8.32: gelöschte Szenarien für alle
    if(local>v.stamp)csPush();
  }catch(e){}
  return false;
@@ -2239,9 +2239,11 @@ function csCopyFrom(id){const S=SCENARIOS[id],d=csCopyDistricts(id)||[];csDraft=
  csEditor()}
 // v8.31: eingebaute Szenarien löschen (aus der Liste entfernen, Spielstand löschen) – wiederherstellbar
 function scHidden(){try{return JSON.parse(localStorage.getItem("lst-hidden-scenarios")||"[]")}catch(e){return []}}
-function scHide(id){const S=SCENARIOS[id];if(!S||!confirm(`Szenario „${String(S.label).replace(/\s*\(.*\)\s*$/,"")}“ löschen?\n\nDer Spielstand dieses Szenarios auf diesem Gerät wird gelöscht. Das Szenario selbst lässt sich über „Gelöschte Szenarien wiederherstellen“ zurückholen.`))return;
- const h=scHidden();if(!h.includes(id))h.push(id);try{localStorage.setItem("lst-hidden-scenarios",JSON.stringify(h));if(S.storageKey)localStorage.removeItem(S.storageKey);if(localStorage.getItem("dlrg-jet-scenario")===id)localStorage.removeItem("dlrg-jet-scenario")}catch(e){}location.reload()}
-function scUnhideAll(){try{localStorage.removeItem("lst-hidden-scenarios")}catch(e){}location.reload()}
+function scHide(id){const S=SCENARIOS[id];if(!S||!confirm(`Szenario „${String(S.label).replace(/\s*\(.*\)\s*$/,"")}“ löschen?\n\nEs verschwindet auf allen Geräten aus der Liste, der Spielstand auf diesem Gerät wird gelöscht. Über „Gelöschte Szenarien wiederherstellen“ lässt es sich zurückholen.`))return;
+ const h=scHidden();if(!h.includes(id))h.push(id);try{localStorage.setItem("lst-hidden-scenarios",JSON.stringify(h));localStorage.setItem(CS_KEY+"-stamp",new Date().toISOString());if(S.storageKey)localStorage.removeItem(S.storageKey);if(localStorage.getItem("dlrg-jet-scenario")===id)localStorage.removeItem("dlrg-jet-scenario")}catch(e){}scHideSync()}
+function scUnhideAll(){try{localStorage.setItem("lst-hidden-scenarios","[]");localStorage.setItem(CS_KEY+"-stamp",new Date().toISOString())}catch(e){}scHideSync()}
+// v8.32: für alle Geräte – zusammen mit den eigenen Szenarien in der Datenbank (neuester Stand gewinnt)
+async function scHideSync(){let ok=false;try{ok=await csPush()}catch(e){}if(!ok)alert("Auf diesem Gerät geändert – in der Datenbank konnte nicht gespeichert werden (keine Internetverbindung?). Wird beim nächsten Speichern nachgeholt.");location.reload()}
 function csNew(){csDraft={id:Date.now().toString(36),label:"Neues Szenario",district:"",code:"",center:[53.3965,8.1364],zoom:11,wachen:[],hospitals:[]};csEditor()}
 function csEdit(id){const c=csLoad().find(x=>x.id===id);if(!c)return;csDraft=JSON.parse(JSON.stringify(c));csEditor()}
 async function csDelete(id){

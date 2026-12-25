@@ -1607,6 +1607,12 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.32:
+- Gelöschte eingebaute Szenarien gelten jetzt für alle Geräte. Die Liste wird zusammen mit den eigenen Szenarien in der Datenbank gespeichert, der neueste Stand gewinnt.
+- „Gelöschte Szenarien wiederherstellen“ gilt ebenfalls für alle Geräte.
+- Andere Geräte übernehmen die Änderung beim nächsten Öffnen der Szenario-Auswahl oder spätestens beim nächsten Start der App.
+- Der Spielstand wird weiterhin nur auf dem Gerät gelöscht, auf dem man löscht.
+
 Version 8.31:
 - Auch die eingebauten Szenarien lassen sich in der Szenario-Auswahl löschen (Knopf „Löschen“). Dabei verschwindet das Szenario aus der Liste, und sein Spielstand auf diesem Gerät wird gelöscht.
 - Über „Gelöschte Szenarien wiederherstellen“ kommen gelöschte eingebaute Szenarien zurück, dann mit frischem Spielstand.
