@@ -1615,7 +1615,7 @@ Version 8.37:
   - THW-Ortsverbände Bremen-Mitte und Bremen-Nord.
   - 36 Stadtteile als Einsatzorte, Gewässer (Weser, Werdersee, Unisee, Häfen) und Streifenwagen. Die Streifenwagen sind wie in den anderen Szenarien erfunden.
 - Die Fahrzeugtypen sind aus der Kennzahl im Funkrufnamen abgeleitet (43 HLF, 44 LF, 33 DLK, 19 MTF, 72 KdoW usw.) und als „abgeleitet“ gekennzeichnet. Fahrzeuge mit unklarer Kennzahl sind weggelassen, ebenso Werkfeuerwehren (Airbus, Daimler, Stahlwerke).
-- Noch unvollständig: Einige Seiten der Fahrzeugliste auf BOS-Fahrzeuge.info ließen sich wegen Serverfehlern nicht lesen. Es fehlen deshalb noch die FF Schönebeck, Vegesack und Blumenthal, Teile von Burgdamm und Farge sowie DRK, ASB, MHD und DLRG Bremen. Bremerhaven kommt als Nächstes.
+- Noch unvollständig: Einige Seiten der Fahrzeugliste auf BOS-Fahrzeuge.info ließen sich wegen Serverfehlern nicht lesen. Es fehlen deshalb noch die FF Borgfeld, Schönebeck, Vegesack und Blumenthal, Teile von Burgdamm und Farge sowie DRK, ASB, MHD und DLRG Bremen. Bremerhaven kommt als Nächstes.
 - Neu für alle Szenarien: Wachen, deren Standort nur ungefähr bekannt ist (Markierung „Standort ungefähr“), sucht die App beim ersten Start einmal über ihre Adresse auf der Karte (OpenStreetMap). Das Ergebnis wird übernommen, wenn es höchstens 15 km vom ungefähren Punkt entfernt liegt, und im Gerät gemerkt. Die Fahrzeuge sind dann als „Standort per Adresssuche ermittelt“ gekennzeichnet.
 
 Version 8.36:
