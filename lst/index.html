@@ -504,7 +504,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
 <header id="topbar">
  <div class="tb-left">
   <span class="tb-brand"><span class="tb-logo">🚑</span><span class="tb-name">Leitstelle<b>.sim</b></span></span>
-  <span id="versionTag" class="tb-ver">v8.27</span>
+  <span id="versionTag" class="tb-ver">v8.28</span>
   <span id="syncState"></span>
   <a id="deskTag" href="#" onclick="renameDesk();return false" title="Name dieses Platzes (für „offen an …“) – antippen zum Ändern"></a>
  </div>
@@ -5192,10 +5192,23 @@ const HIORG_ORGS=["DRK","JUH","MHD","ASB"];
 function hiorgRegelRd(u){
  if(!u||!HIORG_ORGS.includes(u.org)||!["RTW","KTW","NKTW","NEF","ITW","NAW"].includes(u.type))return false;
  if(u.regelRd===true)return true; if(u.regelRd===false)return false;
+ if(hiorgBgDistrict(u))return false; // v8.28: in diesem Landkreis fahren die HiOrgs nur Hintergrund
  return !/SEG|Katastrophenschutz|KatS|Hintergrund|Reserve|Sanitätsdienst/i.test(`${u.skills||""}`)&&!/^Kater\b/.test(String(u.opta||""))&&!/[\/ -]85[-\/]/.test(String(u.opta||"")); // 85er = SEG-RTW (so in den Funkplänen)
 }
 function orgMatch(u,org){return !org||u.org===org||(org==="HiOrg"&&HIORG_ORGS.includes(u.org))||(org==="Rettungsdienst"&&hiorgRegelRd(u))||(org==="DLRG"&&u.wasserrettung)}
-function drkBackground(u){return u&&u.org==="DRK"&&["RTW","KTW","NKTW","NEF"].includes(u.type)&&!AVAIL_MANV&&!hiorgRegelRd(u)}
+function drkBackground(u){return u&&HIORG_ORGS.includes(u.org)&&["RTW","KTW","NKTW","NEF","ITW","NAW"].includes(u.type)&&!AVAIL_MANV&&!hiorgRegelRd(u)} // v8.28: alle HiOrgs, nicht nur DRK
+// v8.28: Je Landkreis einstellbar, ob die Hilfsorganisationen im Regelrettungsdienst fahren oder nur Hintergrund
+// (SEG, MANV, Spitzenabdeckung – nur auf ausdrückliche Auswahl oder wenn kein Regel-RD-Fahrzeug frei ist).
+// Standard: Friesland nur Hintergrund (Rettungsdienst dort vom Landkreis); sonst wie bisher nach Funkrufname/Fähigkeiten.
+const HIORG_BG_DEFAULT=["Friesland"];
+function hiorgBgDistrict(u){let d="";try{d=unitDistrict(u)||u.district||""}catch(e){d=u.district||""}if(!d)return false;
+ const m=(typeof db!=="undefined"&&db&&db.hiorgBg)||{};if(m[d]===true||m[d]===false)return m[d];return HIORG_BG_DEFAULT.includes(d)}
+function hiorgBgDialog(){const ds=[...new Set((typeof ownDistricts==="function"?ownDistricts():[]).filter(Boolean))];const m=db.hiorgBg||{};
+ const on=d=>m[d]===true||(m[d]!==false&&HIORG_BG_DEFAULT.includes(d));
+ showModal(`<h2 style="margin:0 0 6px">Hilfsorganisationen im Rettungsdienst</h2><div class="muted" style="font-size:13px;margin-bottom:8px">Angehakt: RTW, KTW und NEF von DRK, JUH, MHD und ASB fahren in diesem Landkreis nur Hintergrund. Sie kommen dann nicht in den normalen Vorschlag, nur beim MANV, als Ersatz, wenn kein Regel-Fahrzeug frei ist, oder wenn du sie selbst auswählst. Nicht angehakt: Sie fahren im Regelrettungsdienst mit, außer Fahrzeugen, die als SEG oder Hintergrund gekennzeichnet sind.</div>
+  ${ds.map(d=>`<label style="display:flex;gap:8px;align-items:center;padding:5px 0"><input type="checkbox" class="hiBg" value="${esc(d)}" ${on(d)?"checked":""}> ${esc(d)}: nur Hintergrund</label>`).join("")||"<p>Keine Landkreise.</p>"}
+  <div class="row" style="gap:8px;justify-content:flex-end;margin-top:10px"><button onclick="closeModal()">Abbrechen</button><button class="primary" onclick="hiorgBgSave()">Speichern</button></div>`)}
+function hiorgBgSave(){db.hiorgBg=db.hiorgBg||{};document.querySelectorAll(".hiBg").forEach(i=>{db.hiorgBg[i.value]=!!i.checked});save();closeModal();toast("Gespeichert: Hilfsorganisationen im Rettungsdienst")}
 let AVAIL_MANV=false; // v5.34: beim MANV gehören auch die DRK-Hintergrund-Rettungsmittel in den Vorschlag
 // ─── v6.36: AEF – Einsatzfahrzeug mit Gemeindenotfallsanitäter (G-NFS) ───────────────────────────
 // • R0 (niederschwellig): AEF allein statt NKTW/RTW, wenn es mindestens genauso schnell da ist.
@@ -5252,7 +5265,10 @@ function availableUnits(type,org=null){
  const orgOk=u=>orgMatch(u,org);
  const prim=areaBlend(nearestFirst(db.units.filter(u=>(!u.neighborLoan||u.cover)&&(!type||u.type===type)&&orgOk(u)&&(org==="DRK"||org==="HiOrg"||!drkBackground(u))&&["1","2"].includes(u.status)&&islandReachable(u))));
  if(prim.length)return prim;
- return areaBlend(nearestFirst(db.units.filter(u=>(!u.neighborLoan||u.cover)&&(!type||u.type===type)&&orgOk(u)&&(org==="DRK"||org==="HiOrg"||!drkBackground(u))&&u.status==="8"&&islandReachable(u))));
+ const s8=areaBlend(nearestFirst(db.units.filter(u=>(!u.neighborLoan||u.cover)&&(!type||u.type===type)&&orgOk(u)&&(org==="DRK"||org==="HiOrg"||!drkBackground(u))&&u.status==="8"&&islandReachable(u))));
+ if(s8.length||!(org==null||org==="Rettungsdienst"))return s8;
+ // v8.28: kein Regel-Fahrzeug frei → Hintergrund-Fahrzeuge der HiOrgs als Ersatz (wie eine Spitzenabdeckung)
+ return areaBlend(nearestFirst(db.units.filter(u=>(!u.neighborLoan||u.cover)&&(!type||u.type===type)&&drkBackground(u)&&!/SEG|Katastrophenschutz|KatS|Reserve/i.test(u.skills||"")&&["1","2"].includes(u.status)&&islandReachable(u))));
 }
 function chooseOne(type,org=null){return availableUnits(type,org)[0]||null}
 
@@ -20120,6 +20136,7 @@ function tbMenuToggle(ev){
   ${it("Anruferprotokolle und Lernliste","render('protokolle')")}
   ${simVoice?it("Anrufer-Stimmen","simVoiceDialog()"):""}
   ${(!IS_MONITOR&&SCENARIOS[currentScenarioId]&&SCENARIOS[currentScenarioId].custom)?it("Dieses Szenario bearbeiten",`csEdit('${String(currentScenarioId).replace(/^custom-/,"")}')`):""}
+  ${IS_MONITOR?"":it("Hilfsorganisationen im Rettungsdienst (je Landkreis)","hiorgBgDialog()")}
   ${IS_MONITOR?"":it(`Calltaker-Dispatcher-System: ${ctdOn()?"AN – ausschalten":"AUS – einschalten"}`,"ctdToggle()")}
   <hr><div class="tb-mh">Platz und Monitore</div>
   ${IS_MONITOR?it("Monitor-Verbindung trennen","lstJoinLeave()"):it("Weiteren Monitor hinzufügen (QR)","showMonitorQR()")}

@@ -1607,6 +1607,13 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.28:
+- Hilfsorganisationen im Rettungsdienst je Landkreis (Menü → „Hilfsorganisationen im Rettungsdienst (je Landkreis)“):
+  - Je Landkreis lässt sich einstellen, ob RTW, KTW und NEF von DRK, JUH, MHD und ASB im Regelrettungsdienst fahren oder nur Hintergrund.
+  - Hintergrund heißt: Diese Fahrzeuge kommen nicht in den normalen Vorschlag, sondern nur beim MANV, als Ersatz, wenn kein Regel-Fahrzeug frei ist, oder wenn man sie selbst auswählt.
+  - Standard: In Friesland fahren die HiOrgs nur Hintergrund, so dass die drei DRK-RTW dort nicht mehr normal vorgeschlagen werden. In den anderen Landkreisen bleibt alles wie bisher.
+- Fehler behoben: Hintergrund-Fahrzeuge von JUH, MHD und ASB wurden bisher trotzdem vorgeschlagen. Ausgenommen waren nur die vom DRK.
+
 Version 8.27:
 - Szenarien bearbeiten:
   - Bei den eigenen Szenarien stehen „Bearbeiten“ und „Löschen“ jetzt als Text auf den Knöpfen. Vorher waren die Knöpfe ohne Symbole leer.
