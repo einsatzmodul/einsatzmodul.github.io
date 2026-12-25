@@ -1607,6 +1607,15 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.38:
+- Bremen: angenommene Daten abgerufen und durch Angaben von BOS-Fahrzeuge.info ersetzt (Wachen- und Fahrzeugseiten).
+- RTW jetzt an ihren echten Wachen statt reihum verteilt: FuRW 2, 4, 5, 6, 7, RW Ost (JUH/BF, Züricher Straße), DRK Rettungszentrum Neustadt (Osterstraße), DRK RW Arsten, inkl. NTW von DRK.
+- NEF an eigenen Standorten (Mitte, Ost, Süd, West, Nord an den Kliniken). 40/82-01 und 50/82-01 belegt, 30/82-01 aus älterer Fahrzeugseite, 20/82-01 und 60/82-01 nach Schema abgeleitet und so gekennzeichnet.
+- Korrektur: Kennzahl 72 ist bei der Feuerwehr Bremen MZF, nicht KdoW.
+- Echte Adressen für FuRW 1 bis 7 und viele FF-Wachen. Alle 19 FF jetzt drin (neu: Borgfeld, Schönebeck, Vegesack, Blumenthal, Farge, Burgdamm, Lesumbrok u. a.).
+- Neu: GW-Rett, GRTW, I-RTW, TLF 4000, GW-Umweltschutz, Rettungsboote, DLRG Bremen-Nord (Am Rabenfeld), Abrollbehälter mit echten Funkrufnamen (69-xx).
+- Weiterhin offen: einige FF-Adressen fehlen (dort Ortsmitte plus Adresssuche); Fahrzeuglisten der FF teils unvollständig; MHD und ASB OV Ost ohne Fahrzeugliste, daher nicht aufgenommen.
+
 Version 8.37:
 - Neues Szenario „FRLSt Bremen – Feuerwehr- und Rettungsleitstelle Bremen (Stadt, im Aufbau)“. Es ersetzt die bisherige „Übung Bremen“ mit ihren erfundenen Fahrzeugen. Das Szenario hat einen eigenen Spielstand.
   - Berufsfeuerwehr: Feuer- und Rettungswachen 1–7 mit HLF, DLK, KdoW, ELW, WLF, TLF, RW, Feuerwehrkran, Messfahrzeug und GRTW, dazu 13 Abrollbehälter.
