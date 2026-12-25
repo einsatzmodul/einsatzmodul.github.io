@@ -504,7 +504,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
 <header id="topbar">
  <div class="tb-left">
   <span class="tb-brand"><span class="tb-logo">🚑</span><span class="tb-name">Leitstelle<b>.sim</b></span></span>
-  <span id="versionTag" class="tb-ver">v8.34</span>
+  <span id="versionTag" class="tb-ver">v8.35</span>
   <span id="syncState"></span>
   <a id="deskTag" href="#" onclick="renameDesk();return false" title="Name dieses Platzes (für „offen an …“) – antippen zum Ändern"></a>
  </div>
@@ -20211,7 +20211,7 @@ function simCtlPlainHTML(){
    ${tog(vehManual(),"#ea580c","Fahrzeuge",vehManual()?"MANUELL":"AUTO",realEx()?"toast('Bei Realübung arbeiten die Fahrzeuge immer manuell')":"vehManualToggle()","Fahrzeuge arbeiten selbst (AUTO) oder nur durch dich/die Handys (MANUELL).")}
   </div>
   <div class="tb-group tb-tools">
-   ${ctdOn()?"":tog(simDeskOn(),"#0f766e","Kollegen-Platz",simDeskOn()?"AN":"AUS","simDeskToggle()","Simulierter Kollege nimmt nicht angenommene Übungsanrufe an und disponiert sie.")}
+   ${tog(simDeskOn(),"#0f766e","Kollegen-Platz",simDeskOn()?"AN":"AUS","simDeskToggle()",ctdOn()?"Simulierter Calltaker und Dispatcher helfen aus: nehmen Anrufe an, die keiner annimmt, und disponieren für dich, wenn mehrere Einsätze offen sind.":"Simulierter Kollege nimmt nicht angenommene Übungsanrufe an und disponiert sie.")}
    ${ctdOn()&&!mon?tog(true,"#b45309","Rolle",ctdRole()==="ct"?"CALLTAKER":"DISPATCHER","ctdRoleToggle()","Calltaker-Dispatcher-System: Rolle dieses Platzes umschalten"):""}
    ${tog(phoneHere,"#1d4ed8","Notrufannahme",phoneHere?"AN":"AUS","phoneHereToggle()",`Notrufannahme an diesem Platz (${deskName()})`)}
    ${tog(simVoice,"#475569","Gespräch",simVoice?"SPRACHE":"TEXT","simToggleVoice()","Übungsanrufer per Text oder Sprache")}
@@ -20492,7 +20492,13 @@ function ctdSimDispatch(c){
  c.simDesk=true;c.deskName=c.deskName||CTD_SIM_NAME;try{simDeskFill(c,nbList)}catch(e){}
  if(db.cloud?.enabled)setTimeout(()=>{try{pushCallCloud(c)}catch(e){}},0);
  toast(`${CTD_SIM_NAME} hat alarmiert: ${c.keyword||"Einsatz"} – ${c.location||""}`);return true}
-function ctdTick(){const q=Array.isArray(db.ctdQueue)?db.ctdQueue:[];if(!q.length)return false;const now=Date.now();
+function ctdTick(){
+ // v8.35: Kollegen-Platz an → der simulierte Dispatcher hilft aus, wenn bei dir mehrere Einsätze offen sind
+ // (ältester wartet ≥ 45 s und mindestens zwei offen) oder einer schon 2 min wartet
+ if(ctdOn()&&simDeskOn()&&ctdRole()==="disp"&&MONITOR_ROLE!=="monitor"){const L=ctdQueueList().filter(c=>c!==db.currentCall).sort((a,b)=>(a.ctdAt||0)-(b.ctdAt||0)),now=Date.now();
+   const c=L.find(c=>{const w=now-(c.ctdAt||now);return (ctdQueueList().length>=2&&w>=45000)||w>=120000});
+   if(c){try{ctdSimDispatch(c);(c.history=c.history||[]).push({q:"Hinweis",a:`${CTD_SIM_NAME} hat übernommen – bei dir waren ${L.length} Einsätze offen`})}catch(e){console.warn(e)}save();if(["leitstelle","karte"].includes(currentPage))bgRender(currentPage)}}
+ const q=Array.isArray(db.ctdQueue)?db.ctdQueue:[];if(!q.length)return false;const now=Date.now();
  const due=q.filter(x=>now>=x.due&&(!x.owner||x.owner===DEVICE_ID)&&(!ctdHumanDisp()||now-x.due>180000));if(!due.length)return false;
  db.ctdQueue=q.filter(x=>!due.includes(x));
  for(const it of due){const c=allOpenCalls().find(k=>String(k.id)===it.id);if(c&&c.ctdOpen&&!c.alarmTime)try{ctdSimDispatch(c)}catch(e){console.warn("ctd",e)}}

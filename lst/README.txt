@@ -1607,6 +1607,13 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.35:
+- Calltaker-Dispatcher-System: Der Schalter „Kollegen-Platz“ ist wieder da. In v8.33 war er bei eingeschaltetem System ausgeblendet.
+  - Ist er an, helfen ein simulierter Calltaker und ein simulierter Dispatcher aus.
+  - Der Calltaker nimmt Anrufe an, die keiner annimmt.
+  - Der Dispatcher übernimmt Einsätze aus deiner Liste „Zu disponieren“, wenn mindestens zwei offen sind und der älteste seit 45 Sekunden wartet. Einen einzelnen Einsatz übernimmt er nach 2 Minuten. Im Verlauf steht dann ein Hinweis.
+  - Ist der Schalter aus, bleibt alles bei dir. Ohne besetzten Dispatcher-Platz disponiert aber weiterhin der simulierte Dispatcher, damit die Einsätze des Calltakers nicht liegen bleiben.
+
 Version 8.34:
 - Der Kollegen-Platz und der simulierte Dispatcher disponieren ihre Einsätze jetzt bis zum Ende:
   - Nachforderungen der Besatzungen (Lagemeldung oder SDS, z. B. „Bitte NEF nachfordern“, „noch 2 RTW nachalarmieren“, Polizei, SRTW, KTH, Drehleiter) werden nachalarmiert. Ist kein eigenes Fahrzeug frei, wird nach 90 Sekunden der Nachbarkreis angefragt.
