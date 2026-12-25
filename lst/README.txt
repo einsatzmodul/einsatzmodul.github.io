@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.39:
+- Neues Szenario „Leitstelle Unterweser-Elbe – Stadt Bremerhaven (im Aufbau)“. Bremerhaven wird laut BOS-Fahrzeuge.info von der Leitstelle Unterweser-Elbe (Cuxhaven, Bremerhaven, Osterholz) disponiert, daher eigenes Szenario statt Teil von Bremen.
+- Daten von BOS-Fahrzeuge.info: BF Bremerhaven (Zur Hexenbrücke 12) mit 2 NEF und 9 RTW (01/83-01 bis -09), HLF, DLK, TLF, ELW, WLF, CBRN-ErkKw, DEKON-P, GW-Höhenrettung, Abrollbehälter; FF Weddewarden, Lehe, Wulsdorf (neue Wache Bohmsiel 17); DRK KV Bremerhaven (Fritz-Erler-Straße 10) mit SEG-Fahrzeugen; JUH/MHD-KatS-Fahrzeuge an der BF-Wache; THW OV Bremerhaven (Batteriestraße 100).
+- Offen: Standorte ungefähr (werden per Adresssuche verfeinert); die geplante Feuer- und Rettungswache Nord ist nicht drin; DLRG Bezirk Bremerhaven fehlt (Funkrufnamen auf der Quellseite widersprüchlich); Landkreis Cuxhaven und Osterholz fehlen noch.
+
 Version 8.38:
 - Bremen: angenommene Daten abgerufen und durch Angaben von BOS-Fahrzeuge.info ersetzt (Wachen- und Fahrzeugseiten).
 - RTW jetzt an ihren echten Wachen statt reihum verteilt: FuRW 2, 4, 5, 6, 7, RW Ost (JUH/BF, Züricher Straße), DRK Rettungszentrum Neustadt (Osterstraße), DRK RW Arsten, inkl. NTW von DRK.
