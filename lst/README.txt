@@ -1607,6 +1607,13 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.27:
+- Szenarien bearbeiten:
+  - Bei den eigenen Szenarien stehen „Bearbeiten“ und „Löschen“ jetzt als Text auf den Knöpfen. Vorher waren die Knöpfe ohne Symbole leer.
+  - Im laufenden eigenen Szenario gibt es im Menü „Dieses Szenario bearbeiten“.
+  - Die eingebauten Szenarien Fri/WHV, Ostfriesland, RLS Niedersachsen und GOL haben einen Knopf „Bearbeiten“. Er legt eine eigene Fassung mit denselben Landkreisen an, die man frei ändern kann. Das Original bleibt unverändert.
+  - In der Szenario-Liste stehen bei eigenen Szenarien die gewählten Landkreise und die Zahl ihrer Wachen.
+
 Version 8.26:
 - Calltaker-Dispatcher-System, im Menü ein- und ausschaltbar. Bei GOL ist es standardmäßig an, in allen anderen Szenarien aus.
   - Jeder Platz hat oben eine Rolle (CALLTAKER oder DISPATCHER), die sich umschalten lässt.

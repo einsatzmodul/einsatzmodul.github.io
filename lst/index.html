@@ -504,7 +504,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
 <header id="topbar">
  <div class="tb-left">
   <span class="tb-brand"><span class="tb-logo">🚑</span><span class="tb-name">Leitstelle<b>.sim</b></span></span>
-  <span id="versionTag" class="tb-ver">v8.26</span>
+  <span id="versionTag" class="tb-ver">v8.27</span>
   <span id="syncState"></span>
   <a id="deskTag" href="#" onclick="renameDesk();return false" title="Name dieses Platzes (für „offen an …“) – antippen zum Ändern"></a>
  </div>
@@ -2226,6 +2226,10 @@ csLoad().forEach(cs=>{let R=null;try{R=csRegion(cs)}catch(e){console.warn("Szena
 (()=>{const sc=new URLSearchParams(location.search).get("scenario");if(sc&&/^custom-/.test(sc)&&!SCENARIOS[sc])SCENARIOS[sc]={label:"Eigenes Szenario",storageKey:"dlrg-jet-"+sc,defaults:{units:[],aao:DEFAULTS_FRI_WHV.aao,ivena:[],neighborUnits:[]}}})();
 const csEsc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 let csDraft=null, csMap=null, csMode="", csMarkers=[];
+// v8.27: eingebaute Szenarien als eigenes Szenario kopieren und bearbeiten (Landkreise vorausgewählt)
+function csCopyDistricts(id){const S=SCENARIOS[id];if(!S||S.custom||S.isolated)return null;const b=S.base||id;
+ if(b==="fri-whv")return ["Friesland","Wilhelmshaven"];if(S.region&&S.region.areas)return [...new Set([...S.region.areas.map(a=>a.district),...(S.region.includeFri?["Friesland"]:[])])].filter(d=>csDistrictList().includes(d));return null}
+function csCopyFrom(id){const S=SCENARIOS[id],d=csCopyDistricts(id)||[];csDraft={id:Date.now().toString(36),label:String(S.label).replace(/\s*\(.*\)\s*$/,"")+" (eigene Fassung)",district:"",code:"",center:S.center||[53.3965,8.1364],zoom:10,wachen:[],hospitals:[],districts:d};csEditor()}
 function csNew(){csDraft={id:Date.now().toString(36),label:"Neues Szenario",district:"",code:"",center:[53.3965,8.1364],zoom:11,wachen:[],hospitals:[]};csEditor()}
 function csEdit(id){const c=csLoad().find(x=>x.id===id);if(!c)return;csDraft=JSON.parse(JSON.stringify(c));csEditor()}
 async function csDelete(id){
@@ -2346,9 +2350,9 @@ if(!isTerminalLink && !IS_MONITOR && (!currentScenarioId||!SCENARIOS[currentScen
  document.getElementById("app").innerHTML=`<div class="card" style="max-width:560px;margin:40px auto">
   <h2>Szenario wählen</h2>
   <p class="muted">Wähle, mit welchem Übungsszenario die Leitstelle starten soll. Jedes Szenario speichert seinen Fortschritt getrennt und kann jederzeit über den Link oben links gewechselt werden.</p>
-  ${Object.entries(SCENARIOS).filter(([,s])=>!s.custom).map(([id,s])=>`<button class="primary" style="width:100%;margin-top:10px;text-align:left;padding:16px" onclick="chooseScenario('${id}')">${s.label}</button>`).join("")}
+  ${Object.entries(SCENARIOS).filter(([,s])=>!s.custom).map(([id,s])=>`<div class="row" style="gap:6px;margin-top:10px;flex-wrap:nowrap"><button class="primary" style="flex:1;text-align:left;padding:16px" onclick="chooseScenario('${id}')">${s.label}</button>${csCopyDistricts(id)?`<button title="Als eigenes Szenario kopieren und bearbeiten" onclick="csCopyFrom('${id}')">Bearbeiten</button>`:""}</div>`).join("")}
   <h3 style="margin:18px 0 6px">⭐ Eigene Szenarien</h3>
-  ${csLoad().map(cs=>`<div class="row" style="gap:6px;margin-top:8px;flex-wrap:nowrap"><button class="primary" style="flex:1;text-align:left;padding:12px" onclick="chooseScenario('custom-${cs.id}')">${csEsc(cs.label)}<small style="display:block;font-weight:500;opacity:.85">${csEsc(cs.district||"")} · ${csCount(cs)} Fahrzeuge · ${(cs.wachen||[]).length} Wachen · ${(cs.hospitals||[]).length} Kliniken</small></button><button title="Bearbeiten" onclick="csEdit('${cs.id}')">✏️</button><button title="Löschen" onclick="csDelete('${cs.id}')">🗑️</button></div>`).join("")||`<p class="muted" style="font-size:13px">Noch keine.</p>`}
+  ${csLoad().map(cs=>`<div class="row" style="gap:6px;margin-top:8px;flex-wrap:nowrap"><button class="primary" style="flex:1;text-align:left;padding:12px" onclick="chooseScenario('custom-${cs.id}')">${csEsc(cs.label)}<small style="display:block;font-weight:500;opacity:.85">${csEsc([(cs.districts||[]).join(", "),cs.district].filter(Boolean).join(" · "))}${(cs.districts||[]).length?` · ${REGION_NN.stations.filter(w=>(cs.districts||[]).includes(w[2])).length} Wachen aus Landkreisen`:""} · ${csCount(cs)} eigene Fahrzeuge · ${(cs.wachen||[]).length} eigene Wachen · ${(cs.hospitals||[]).length} Kliniken</small></button><button title="Bearbeiten" onclick="csEdit('${cs.id}')">Bearbeiten</button><button title="Löschen" onclick="csDelete('${cs.id}')">Löschen</button></div>`).join("")||`<p class="muted" style="font-size:13px">Noch keine.</p>`}
   <button style="width:100%;margin-top:10px;padding:12px" onclick="csNew()">＋ Neues Szenario anlegen</button>
   <p class="muted" style="font-size:12px;margin-top:8px">☁️ Eigene Szenarien werden in der Datenbank gespeichert und stehen auf allen Geräten zur Verfügung.</p>
   <button style="width:100%;margin-top:14px;padding:12px" onclick="lstJoinOpen()">🔗 Stattdessen als Monitor einer laufenden Leitstelle verbinden</button>
@@ -20115,6 +20119,7 @@ function tbMenuToggle(ev){
   ${it("Eigenen Notruf vorbereiten","simPrepDialog()")}
   ${it("Anruferprotokolle und Lernliste","render('protokolle')")}
   ${simVoice?it("Anrufer-Stimmen","simVoiceDialog()"):""}
+  ${(!IS_MONITOR&&SCENARIOS[currentScenarioId]&&SCENARIOS[currentScenarioId].custom)?it("Dieses Szenario bearbeiten",`csEdit('${String(currentScenarioId).replace(/^custom-/,"")}')`):""}
   ${IS_MONITOR?"":it(`Calltaker-Dispatcher-System: ${ctdOn()?"AN – ausschalten":"AUS – einschalten"}`,"ctdToggle()")}
   <hr><div class="tb-mh">Platz und Monitore</div>
   ${IS_MONITOR?it("Monitor-Verbindung trennen","lstJoinLeave()"):it("Weiteren Monitor hinzufügen (QR)","showMonitorQR()")}
