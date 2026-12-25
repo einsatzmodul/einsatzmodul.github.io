@@ -1607,6 +1607,12 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.44:
+- RLS Niedersachsen: alle übrigen 32 Rettungsdienstbereiche Niedersachsens ergänzt (Vechta, Emsland, Grafschaft Bentheim, LK und Stadt Osnabrück, Diepholz, Nienburg, Verden, Rotenburg, Stade, LK Harburg, Heidekreis, Celle, Lüneburg, Lüchow-Dannenberg, Uelzen, Gifhorn, Wolfsburg, Braunschweig, Helmstedt, Wolfenbüttel, Salzgitter, Peine, Hildesheim, Hameln-Pyrmont, Schaumburg, Holzminden, Northeim, Göttingen, Goslar, Region Hannover, Stadt Cuxhaven): 262 Rettungswachen und Notarztstandorte mit 443 RTW, 90 NEF, 194 KTW und 42 N-KTW.
+- Quelle für Wachen, Adressen, Fahrzeugzahlen und Betreiber: rettungsdienst-niedersachsen.de (Datenblätter je Bereich, Stand 10-12/2026). Funkrufnamen sind dort nicht angegeben; wo BOS-Fahrzeuge.info oder die Betreiber sie nennen (Vechta, Teile Emsland, Stadt Cuxhaven), sind sie übernommen, sonst aus Wache und Fahrzeug gebildet und so gekennzeichnet. Standorte ungefähr (Ortslage), Verfeinerung per Adresssuche.
+- 48 weitere Kliniken mit Notfallstufe laut G-BA-Stufen in IVENA; Fachrichtungen aus der Notfallstufe abgeleitet, nicht einzeln geprüft.
+- Feuerwehren außerhalb des Nordwestens fehlen noch.
+
 Version 8.43:
 - Hamburg: Löschboot „Branddirektor Westphal“ (Liegeplatz Neumühlen) und die RTW der Werkfeuerwehren Airbus, Flughafen, Aurubis und Holborn ergänzt (Werkfeuerwehr-RTW nur nachrangig). Die neuen Löschboote „Prag“ und „Dresden“ fehlen, weil ihr Liegeplatz nicht belegt ist.
 - Leitstelle Unterweser-Elbe: Landkreis Cuxhaven (ohne Stadt Cuxhaven, die eine eigene Leitstelle hat) und Landkreis Osterholz ergänzt, zunächst der Rettungsdienst: 10 Rettungswachen der Rettungsdienst Cuxland gGmbH mit 12 RTW, 3 KTW, 1 N-KTW, 5 NEF sowie 6 DRK-Standorte im Kreis Osterholz mit 8 RTW, 2 KTW und NEF am Kreiskrankenhaus.
