@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.43:
+- Hamburg: Löschboot „Branddirektor Westphal“ (Liegeplatz Neumühlen) und die RTW der Werkfeuerwehren Airbus, Flughafen, Aurubis und Holborn ergänzt (Werkfeuerwehr-RTW nur nachrangig). Die neuen Löschboote „Prag“ und „Dresden“ fehlen, weil ihr Liegeplatz nicht belegt ist.
+- Leitstelle Unterweser-Elbe: Landkreis Cuxhaven (ohne Stadt Cuxhaven, die eine eigene Leitstelle hat) und Landkreis Osterholz ergänzt, zunächst der Rettungsdienst: 10 Rettungswachen der Rettungsdienst Cuxland gGmbH mit 12 RTW, 3 KTW, 1 N-KTW, 5 NEF sowie 6 DRK-Standorte im Kreis Osterholz mit 8 RTW, 2 KTW und NEF am Kreiskrankenhaus.
+- Hinweise: Lintig und Stinstedt laufen noch mit den alten DRK-Rufnamen von vor dem Betreiberwechsel 2025; Cadenberge und die NEF Hemmoor/Neuhaus haben abgeleitete Rufnamen. Feuerwehren in CUX/OHZ folgen.
+
 Version 8.42:
 - Hamburg Runde 3: alle 85 Freiwilligen Feuerwehren auf dem Festland mit Gerätehaus-Adresse und Fahrzeugen laut den Dienststellenseiten auf feuerwehr-hamburg.de (Abruf 25.12.2026), zusammen 247 Fahrzeuge (HLF 20, LF-KatS, GW-Rüst, GKW, CBRN-Erkunder, GW-Fernmelde, Dekon, Klein(lösch)boote u. a.). Das Szenario hat jetzt 572 Einheiten.
 - Die Funkrufnamen der FF sind nicht belegt; die Namen sind aus Wehr und Fahrzeug gebildet (z. B. „FF Rissen HLF 20“) und so gekennzeichnet. Standorte sind ungefähr und werden per Adresssuche verfeinert.
