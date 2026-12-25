@@ -1607,6 +1607,13 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.41:
+- Hamburg Runde 2: Rettungswachen und NEF-Standorte. Neu: NEF an den Kliniken (UKE, AK Altona, AK Wandsbek, AK St. Georg, AK Barmbek, BG Klinikum, AK Harburg, AK Heidberg), BF-Außenstellen Niendorf, Hinschenfelde, Allermöhe sowie die Rettungswachen von ASB (Niendorf, Ochsenzoll, Rahlstedt, Bramfeld, Meiendorf, Volksdorf), DRK (Eidelstedt, Barmbek-Nord, Wilstorf, Eißendorf, Mümmelmannsberg, Boberg, Bahrenfeld, Altona), JUH (Heidberg, Wandsbek, Eilbek) und MHD (Steilshoop, Lemsahl-Mellingstedt, Langenhorn, Marienthal, Hohenfelde). Jetzt 124 RTW und 12 NEF.
+- Quellen: Wikipedia „Rettungsdienst in Hamburg“, Bürgerschafts-Drucksache 22/14696, Malteser-Wachenseite, BOS-Fahrzeuge.info. Wo die Quelle Koordinaten nennt, sind sie übernommen; sonst Ortsmitte bzw. Adresssuche. Die Zuordnung einiger RTW hat sich seit 2023 mehrfach geändert (Falck-Ausstieg, Wechsel BF zu HiOrg), daher ohne Gewähr.
+- Funkrufnamen-Schema bestätigt (z. B. „Florian Hamburg 24 RTW A“ auf BOS-Fahrzeuge.info); Hinweis bei den Fahrzeugen angepasst.
+- Korrektur: NEF A von F13 und F21 an die Kliniken verlegt; das Bundeswehr-NEF 33 NEF A steht an F33 Veddel (nicht am BwK).
+- ITW werden wie Sonder-RTW nur nachrangig alarmiert.
+
 Version 8.40:
 - Neues Szenario „Rettungsleitstelle Hamburg (im Aufbau)“, Runde 1: alle 17 Feuer- und Rettungswachen der BF plus Technik- und Umweltschutzwache F32 und die Außenstellen Othmarschen, Waltershof und Volkspark, mit Adressen und Fahrzeugen laut Wikipedia-Wachentabelle (Stand 12/2026), 212 Fahrzeuge und 33 Abrollbehälter. Funkrufnamen sind aus den Fahrzeugbezeichnungen gebildet (z. B. „Florian Hamburg 13 RTW A“) und so gekennzeichnet; die echten Rufnamen konnte ich nicht zuordnen. Noch fehlen in Hamburg: die übrigen Rettungswachen der BF, die RTW der HiOrgs, die Freiwilligen Feuerwehren und die Löschbootstationen.
 - Sonder-RTW (I-RTW, Verlegungs-RTW, taktische Reserve, SEG/KatS) werden nur noch alarmiert, wenn kein normales Fahrzeug frei ist.
