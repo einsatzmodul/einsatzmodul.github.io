@@ -1607,6 +1607,13 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.34:
+- Der Kollegen-Platz und der simulierte Dispatcher disponieren ihre Einsätze jetzt bis zum Ende:
+  - Nachforderungen der Besatzungen (Lagemeldung oder SDS, z. B. „Bitte NEF nachfordern“, „noch 2 RTW nachalarmieren“, Polizei, SRTW, KTH, Drehleiter) werden nachalarmiert. Ist kein eigenes Fahrzeug frei, wird nach 90 Sekunden der Nachbarkreis angefragt.
+  - Sprechwünsche der Fahrzeuge in seinen Einsätzen bestätigt er selbst.
+  - Sind alle Fahrzeuge wieder frei und ist nichts mehr offen (frühestens 3 Minuten nach der Alarmierung), schließt er den Einsatz ab. Der Einsatz steht dann bei den abgeschlossenen Einsätzen, mit Vermerk im Verlauf.
+- Einsätze, die man selbst geöffnet oder als Dispatcher alarmiert hat, bleiben bei einem selbst und werden nicht automatisch weiterbearbeitet.
+
 Version 8.33:
 - Dispatcher-Arbeitsliste (Calltaker-Dispatcher-System, Rolle Dispatcher): Übergebene Einsätze stehen oben auf dem Startbildschirm unter „Zu disponieren“.
   - Die Reihenfolge geht nach Dringlichkeit (R2 vor R1 vor R0), bei gleicher Dringlichkeit nach Wartezeit. Angezeigt werden Stichwort, Ort, Wartezeit und die vorgeschlagenen Fahrzeuge.

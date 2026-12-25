@@ -504,7 +504,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
 <header id="topbar">
  <div class="tb-left">
   <span class="tb-brand"><span class="tb-logo">🚑</span><span class="tb-name">Leitstelle<b>.sim</b></span></span>
-  <span id="versionTag" class="tb-ver">v8.33</span>
+  <span id="versionTag" class="tb-ver">v8.34</span>
   <span id="syncState"></span>
   <a id="deskTag" href="#" onclick="renameDesk();return false" title="Name dieses Platzes (für „offen an …“) – antippen zum Ändern"></a>
  </div>
@@ -8932,7 +8932,7 @@ function alarmProposal(){
  {const why=wxNoFlyWhy();if(why){const al=new Set((c.alarmedUnits||[]).map(a=>String(a.id||a.unitId||a)));const drop=(c.proposedUnitIds||[]).map(id=>db.units.find(u=>String(u.id)===String(id))).filter(u=>u&&isAirUnit(u)&&!al.has(String(u.id))&&["1","2"].includes(String(u.status)));
    if(drop.length){c.proposedUnitIds=c.proposedUnitIds.filter(id=>!drop.some(u=>String(u.id)===String(id)));toast(`🚁 Kein Flugwetter (${why}) – ${drop.map(u=>u.opta||u.name).join(", ")} nicht alarmiert`)}}} // v7.94
  if(ctdOn()&&ctdRole()==="ct"&&!c.alarmTime&&!c.kt){ctdHandover(c);return} // v8.26: Calltaker alarmiert nicht selbst
- if(c.ctdOpen){c.ctdOpen=false;try{db.ctdQueue=(db.ctdQueue||[]).filter(x=>x.id!==String(c.id))}catch(e){}}
+ if(c.ctdOpen){c.ctdOpen=false;c.humanDisp=true;try{db.ctdQueue=(db.ctdQueue||[]).filter(x=>x.id!==String(c.id))}catch(e){}}
  const now=new Date();
  c.alarmedUnits=c.alarmedUnits||[];
  // v5.27: Nachbar-LK-Fahrzeuge werden NICHT direkt alarmiert – die zuständige Leitstelle muss
@@ -20512,7 +20512,8 @@ function simDeskTick(){
  if(isTerminalLink||MONITOR_ROLE==="monitor")return;
  try{if(ctdTick()){save();if(["leitstelle","karte"].includes(currentPage))bgRender(currentPage)}}catch(e){}
  // nur ein Gerät arbeitet den Kollegen-Platz ab (der Platz, der den Anruf hatte – Warteschlange liegt im gemeinsamen Stand)
- let chg=false; for(const c of (db.activeCalls||[]))if(c.simDesk&&((c.simDeskWait||[]).length||(c.simDeskNbTypes||[]).length)&&!c.endTime&&(!c.sim||!c.sim.owner||c.sim.owner===DEVICE_ID)){try{if(simDeskRetry(c))chg=true}catch(e){}}
+ let chg=false; for(const c of (db.activeCalls||[]))if(c.simDesk&&!c.endTime&&!c.humanDisp&&(!c.sim||!c.sim.owner||c.sim.owner===DEVICE_ID)){try{if(simDeskFollow(c))chg=true}catch(e){console.warn("simDeskFollow",e)}if((c.simDeskWait||[]).length||(c.simDeskNbTypes||[]).length){try{if(simDeskRetry(c))chg=true}catch(e){}}}
+ try{if(simDeskAutoFinish())chg=true}catch(e){console.warn("simDeskAutoFinish",e)}
  if(chg){save();if(["leitstelle","karte"].includes(currentPage))bgRender(currentPage)}
  const q=Array.isArray(db.simDeskQueue)?db.simDeskQueue:[]; if(!q.length)return;
  const now=Date.now(), due=q.filter(x=>now>=x.due&&(!x.owner||x.owner===DEVICE_ID)&&!(x.sim&&x.sim.dupOf&&q.some(o=>o!==x&&o.sim&&String(o.sim.id)===String(x.sim.dupOf)))); if(!due.length)return; // v6.76: Zeuge wartet auf den Erstanruf
@@ -20649,6 +20650,30 @@ function simDeskFill(c,nbList){
  (nbList||[]).forEach(nu=>{try{nbOutRequest(c.id,NEIGHBOR_LEITSTELLE[nu.district],{unitId:nu.id,type:nu.type})}catch(e){}});
  simDeskRetry(c);
 }
+// v8.34: Der Kollege (bzw. der simulierte Dispatcher) disponiert seinen Einsatz bis zum Ende: Nachforderungen der
+// Besatzungen (SDS/Lagemeldung) werden nachalarmiert bzw. im Nachbarkreis angefragt, Sprechwünsche bestätigt, und sind
+// alle Fahrzeuge wieder frei, schließt er den Einsatz ab. Von Hand übernommene Einsätze (geöffnet/alarmiert) bleiben bei dir.
+const SIM_NAFO_TYPES=[[/\bNEF\b|Notarzt/i,"NEF"],[/\bS-?RTW\b|Schwerlast/i,"SRTW"],[/\bITW\b/i,"ITW"],[/\bRTW\b|Transportmittel/i,"RTW"],[/\bKTW\b/i,"KTW"],[/\bAEF\b/i,"AEF"],[/\bKTH\b/i,"KTH"],[/\bRTH\b/i,"RTH"],
+ [/Polizei/i,"FuStW"],[/\bHLF\b|technische Rettung|Feuerwehr nach/i,"HLF"],[/\bDLK\b|Drehleiter/i,"DLK"],[/\bRW\b|Rüstwagen/i,"RW"],[/GW-?(Bt|Betreuung)/i,"GW-Bt"]];
+function simNafoTypes(txt){const t=String(txt||"");if(/abbestell|nicht mehr benötigt|kein .* nötig/i.test(t))return [];const out=[];
+ for(const [re,ty] of SIM_NAFO_TYPES){if(!re.test(t))continue;if(ty==="RTW"&&/\bRTW\b/.test(t)&&out.includes("SRTW"))continue;let n=1;const m=t.match(new RegExp("(\\d+)\\s*(?:weitere\\s*|x\\s*|×\\s*)?"+(ty==="RTW"?"(?:RTW|Transportmittel)":ty)));if(m)n=Math.min(6,Math.max(1,Number(m[1])||1));
+   if(!(db.units||[]).some(u=>u.type===ty)&&!(db.neighborUnits||[]).some(u=>u.type===ty))continue;for(let i=0;i<n;i++)out.push(ty)}return out}
+function simDeskFollow(c){
+ if(c===db.currentCall||!c.alarmTime)return false;let ch=false;const add=[];
+ const nf=c.nafo||[];for(let i=c._sdNafo||0;i<nf.length;i++){const r=nf[i]&&(nf[i].reason||nf[i].text);if(nf[i]&&nf[i].unitId)continue;add.push(...simNafoTypes(r))}if((c._sdNafo||0)!==nf.length){c._sdNafo=nf.length;ch=true}
+ for(const m of (db.sdsIn||[])){if(m.dir==="out"||String(m.callId)!==String(c.id)||m._sd)continue;m._sd=1;ch=true;const ty=simNafoTypes(m.text);if(ty.length){add.push(...ty);m.read=true}}
+ if(add.length){const have=callUnits(c).filter(u=>!["1","2"].includes(String(u.status))).map(u=>u.type);const want=[];add.forEach(t=>{const i=have.indexOf(t);if(i>=0&&add.filter(x=>x===t).length<=1&&!/RTW|KTW/.test(t)){/* schon vor Ort */}else want.push(t)});
+   if(want.length){c.simDeskWait=[...(c.simDeskWait||[]),...want];c.simDeskWaitSince=Date.now();c.simDeskNbAsked=(c.simDeskNbAsked||[]).filter(t=>!want.includes(t));
+     (c.history=c.history||[]).push({q:"Nachforderung",a:`${c.deskName||SIM_DESK_NAME}: ${want.join(", ")} wird nachalarmiert – ${new Date().toLocaleTimeString("de-DE")}`});ch=true}}
+ for(const u of callUnits(c))if(String(u.status)==="5"){setUnitStatus(u,"1");(c.history=c.history||[]).push({q:"Sprechwunsch",a:`${c.deskName||SIM_DESK_NAME}: ${u.opta||u.name} bestätigt`});ch=true}
+ return ch}
+function simDeskAutoFinish(){
+ const now=Date.now(),done=(db.activeCalls||[]).filter(c=>c.simDesk&&!c.humanDisp&&!c.endTime&&c!==db.currentCall&&c.alarmTime&&(!c.sim||!c.sim.owner||c.sim.owner===DEVICE_ID)&&now-new Date(c.alarmTime).getTime()>180000
+   &&!(c.simDeskWait||[]).length&&!(c.simDeskNbTypes||[]).length&&!(c.nbReq||[]).some(r=>!r.done&&!r.declined&&!r.answered)&&(c.alarmedUnits||[]).length
+   &&(c.alarmedUnits||[]).every(id=>{const u=db.units.find(x=>String(x.id)===String(id));return !u||["1","2","6"].includes(String(u.status))}));
+ if(!done.length)return false;const kr=render,kt=toast;render=()=>{};toast=()=>{};
+ try{for(const c of done){(c.history=c.history||[]).push({q:"Einsatz abgeschlossen",a:`${c.deskName||SIM_DESK_NAME} – alle Fahrzeuge wieder frei – ${new Date().toLocaleTimeString("de-DE")}`});finishCall(c.id)}}finally{render=kr;toast=kt}
+ return true}
 function simDeskRetry(c){
  // Nachbar-Anfrage abgelehnt? → Typ wieder auf die Warteliste (eigenes freies Fahrzeug oder anderer Nachbar)
  c.simDeskWait=c.simDeskWait||[];
