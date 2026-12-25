@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.42:
+- Hamburg Runde 3: alle 85 Freiwilligen Feuerwehren auf dem Festland mit Gerätehaus-Adresse und Fahrzeugen laut den Dienststellenseiten auf feuerwehr-hamburg.de (Abruf 25.12.2026), zusammen 247 Fahrzeuge (HLF 20, LF-KatS, GW-Rüst, GKW, CBRN-Erkunder, GW-Fernmelde, Dekon, Klein(lösch)boote u. a.). Das Szenario hat jetzt 572 Einheiten.
+- Die Funkrufnamen der FF sind nicht belegt; die Namen sind aus Wehr und Fahrzeug gebildet (z. B. „FF Rissen HLF 20“) und so gekennzeichnet. Standorte sind ungefähr und werden per Adresssuche verfeinert.
+- FF Neuwerk (Insel vor Cuxhaven) bewusst weggelassen. Löschboote der BF und Werkfeuerwehren fehlen noch.
+
 Version 8.41:
 - Hamburg Runde 2: Rettungswachen und NEF-Standorte. Neu: NEF an den Kliniken (UKE, AK Altona, AK Wandsbek, AK St. Georg, AK Barmbek, BG Klinikum, AK Harburg, AK Heidberg), BF-Außenstellen Niendorf, Hinschenfelde, Allermöhe sowie die Rettungswachen von ASB (Niendorf, Ochsenzoll, Rahlstedt, Bramfeld, Meiendorf, Volksdorf), DRK (Eidelstedt, Barmbek-Nord, Wilstorf, Eißendorf, Mümmelmannsberg, Boberg, Bahrenfeld, Altona), JUH (Heidberg, Wandsbek, Eilbek) und MHD (Steilshoop, Lemsahl-Mellingstedt, Langenhorn, Marienthal, Hohenfelde). Jetzt 124 RTW und 12 NEF.
 - Quellen: Wikipedia „Rettungsdienst in Hamburg“, Bürgerschafts-Drucksache 22/14696, Malteser-Wachenseite, BOS-Fahrzeuge.info. Wo die Quelle Koordinaten nennt, sind sie übernommen; sonst Ortsmitte bzw. Adresssuche. Die Zuordnung einiger RTW hat sich seit 2023 mehrfach geändert (Falck-Ausstieg, Wechsel BF zu HiOrg), daher ohne Gewähr.
