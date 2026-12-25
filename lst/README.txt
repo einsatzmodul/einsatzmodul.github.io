@@ -1607,6 +1607,13 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.30:
+- Übung Bremen und Übung 2 haben in der Szenario-Auswahl jetzt auch einen Knopf „Bearbeiten“. Er legt eine eigene Fassung an, die alle Fahrzeuge und Kliniken des Szenarios übernimmt.
+  - Dazu kann man eigene Wachen, Kliniken und Landkreise ergänzen.
+  - Einzelne Fahrzeuge lassen sich danach im Szenario unter „Fahrzeuge“ ändern oder löschen.
+  - Die übernommenen Fahrzeuge lassen sich im Editor auch ganz entfernen.
+  - Das Original bleibt unverändert.
+
 Version 8.29:
 - Notaufnahme mit Kapazität:
   - Für jede Klinik lässt sich unter IVENA → Klinikname antippen (Fachrichtungen) die Kapazität der Notaufnahme in Behandlungsplätzen eingeben. 0 heißt: nicht simulieren.

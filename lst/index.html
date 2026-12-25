@@ -504,7 +504,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
 <header id="topbar">
  <div class="tb-left">
   <span class="tb-brand"><span class="tb-logo">🚑</span><span class="tb-name">Leitstelle<b>.sim</b></span></span>
-  <span id="versionTag" class="tb-ver">v8.29</span>
+  <span id="versionTag" class="tb-ver">v8.30</span>
   <span id="syncState"></span>
   <a id="deskTag" href="#" onclick="renameDesk();return false" title="Name dieses Platzes (für „offen an …“) – antippen zum Ändern"></a>
  </div>
@@ -2199,7 +2199,10 @@ function csBuildDefaults(cs){
    units.push({id:id++,name:opta,opta,type:v.type,org:w.org,location:w.name,homeLat:w.lat,homeLng:w.lng,status:"2",crew:["RTW","NEF","KTW","NKTW","RTB"].includes(v.type)?"2":["HLF","LF"].includes(v.type)?"9":"3",skills:CS_SKILLS[v.type]||"",verified:"Eigenes Szenario"});
  }
  const ivena=(cs.hospitals||[]).map((h,i)=>({id:i+1,name:h.name,place:cs.district||cs.label,area:cs.label,status:"grün",note:"",closures:[],fachrichtungen:(h.fach&&h.fach.length?h.fach:["Innere Medizin","Chirurgie"]),lat:h.lat,lng:h.lng}));
- return {units,aao:DEFAULTS_FRI_WHV.aao,ivena,neighborUnits:[]};
+ // v8.30: übernommene Fahrzeuge/Kliniken aus einem eingebauten Szenario (Übung Bremen, Übung 2)
+ const base=(cs.baseUnits||[]).map(u=>({...u}));const ids=new Set(base.map(u=>u.id));units.forEach(u=>{while(ids.has(u.id))u.id++;ids.add(u.id)});
+ const iv=ivena.length?ivena:(cs.baseIvena||[]).map(h=>({...h}));
+ return {units:[...base,...units],aao:DEFAULTS_FRI_WHV.aao,ivena:iv,neighborUnits:[]};
 }
 setTimeout(()=>{try{csPull()}catch(e){}},3000); // neuere Szenarien aus der Datenbank holen (gelten ab dem nächsten Öffnen)
 // v8.26: Eigene Szenarien mit ausgewählten Landkreisen – echte Wachen und Fahrzeuge aus den eingepflegten Daten
@@ -2228,8 +2231,12 @@ const csEsc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":
 let csDraft=null, csMap=null, csMode="", csMarkers=[];
 // v8.27: eingebaute Szenarien als eigenes Szenario kopieren und bearbeiten (Landkreise vorausgewählt)
 function csCopyDistricts(id){const S=SCENARIOS[id];if(!S||S.custom||S.isolated)return null;const b=S.base||id;
- if(b==="fri-whv")return ["Friesland","Wilhelmshaven"];if(S.region&&S.region.areas)return [...new Set([...S.region.areas.map(a=>a.district),...(S.region.includeFri?["Friesland"]:[])])].filter(d=>csDistrictList().includes(d));return null}
-function csCopyFrom(id){const S=SCENARIOS[id],d=csCopyDistricts(id)||[];csDraft={id:Date.now().toString(36),label:String(S.label).replace(/\s*\(.*\)\s*$/,"")+" (eigene Fassung)",district:"",code:"",center:S.center||[53.3965,8.1364],zoom:10,wachen:[],hospitals:[],districts:d};csEditor()}
+ if(b==="fri-whv")return ["Friesland","Wilhelmshaven"];if(S.region&&S.region.areas)return [...new Set([...S.region.areas.map(a=>a.district),...(S.region.includeFri?["Friesland"]:[])])].filter(d=>csDistrictList().includes(d));
+ if(S.defaults&&Array.isArray(S.defaults.units))return []; // v8.30: Übung Bremen, Übung 2 – Fahrzeuge werden übernommen
+ return null}
+function csCopyFrom(id){const S=SCENARIOS[id],d=csCopyDistricts(id)||[];csDraft={id:Date.now().toString(36),label:String(S.label).replace(/\s*\(.*\)\s*$/,"")+" (eigene Fassung)",district:"",code:"",center:S.center||(id==="bremen"?[53.0793,8.8017]:[53.3965,8.1364]),zoom:id==="bremen"?12:10,wachen:[],hospitals:[],districts:d};
+ if(!d.length){csDraft.baseFrom=S.label;csDraft.baseUnits=JSON.parse(JSON.stringify(S.defaults.units||[]));csDraft.baseIvena=JSON.parse(JSON.stringify(S.defaults.ivena||[]))} // v8.30
+ csEditor()}
 function csNew(){csDraft={id:Date.now().toString(36),label:"Neues Szenario",district:"",code:"",center:[53.3965,8.1364],zoom:11,wachen:[],hospitals:[]};csEditor()}
 function csEdit(id){const c=csLoad().find(x=>x.id===id);if(!c)return;csDraft=JSON.parse(JSON.stringify(c));csEditor()}
 async function csDelete(id){
@@ -2240,7 +2247,7 @@ async function csDelete(id){
 async function csStore(start){
  const d=csDraft; if(!d)return;
  d.label=String(d.label||"").trim()||"Eigenes Szenario";
- if(!d.wachen.length&&!(d.districts||[]).length&&!confirm("Noch keine Wache und kein Landkreis ausgewählt – trotzdem speichern?"))return;
+ if(!d.wachen.length&&!(d.districts||[]).length&&!(d.baseUnits||[]).length&&!confirm("Noch keine Wache und kein Landkreis ausgewählt – trotzdem speichern?"))return;
  if(csMap){const c=csMap.getCenter();d.center=[c.lat,c.lng];d.zoom=csMap.getZoom()}
  const list=csLoad().filter(x=>x.id!==d.id); list.push(d); csSave(list);
  const ok=await csPush(); if(!ok)alert("Lokal gespeichert – in der Datenbank konnte nicht gespeichert werden (keine Internetverbindung?). Wird beim nächsten Öffnen nachgeholt.");
@@ -2259,6 +2266,7 @@ function csEditor(){
    <div><label>Landkreis / Gebiet</label><input value="${csEsc(d.district)}" placeholder="z. B. Landkreis Cuxhaven" oninput="csDraft.district=this.value"></div>
    <div><label>Kurzzeichen (Funkrufgruppen)</label><input value="${csEsc(d.code)}" placeholder="z. B. CUX" maxlength="5" oninput="csDraft.code=this.value.toUpperCase()"></div>
   </div>
+  ${(d.baseUnits||[]).length?`<div class="card" style="margin-top:10px;padding:8px 12px;background:#f8fafc"><b>Übernommen aus „${csEsc(d.baseFrom||"Szenario")}“:</b> ${d.baseUnits.length} Fahrzeuge, ${(d.baseIvena||[]).length} Kliniken. Sie bleiben im Szenario. Einzelne Fahrzeuge lassen sich danach im Szenario unter „Fahrzeuge“ ändern oder löschen. <button style="font-size:12px;padding:2px 8px" onclick="if(confirm('Übernommene Fahrzeuge und Kliniken entfernen?')){csDraft.baseUnits=[];csDraft.baseIvena=[];csEditor()}">Entfernen</button></div>`:""}
   <div style="margin-top:10px"><label>Landkreise mit echten Wachen und Fahrzeugen (mehrere möglich)</label>
    <div class="muted" style="font-size:12px;margin-bottom:4px">Die ausgewählten Landkreise kommen mit allen eingepflegten Wachen, Fahrzeugen, Orten und Streifen ins Szenario. Je Landkreis gibt es oben einen Bereich zum Umschalten. Eigene Wachen weiter unten kommen zusätzlich dazu.</div>
    <div style="display:flex;flex-wrap:wrap;gap:4px 12px">${csDistrictList().map(x=>`<label style="display:flex;gap:5px;align-items:center;font-weight:400"><input type="checkbox" ${(d.districts||[]).includes(x)?"checked":""} onchange="csDraft.districts=csDraft.districts||[];if(this.checked){if(!csDraft.districts.includes('${csEsc(x)}'))csDraft.districts.push('${csEsc(x)}')}else csDraft.districts=csDraft.districts.filter(v=>v!=='${csEsc(x)}')">${csEsc(x)} <small class="muted">(${REGION_NN.stations.filter(w=>w[2]===x).length?REGION_NN.stations.filter(w=>w[2]===x).length+" Wachen":"wie Fri/WHV"})</small></label>`).join("")}</div></div>
@@ -2352,7 +2360,7 @@ if(!isTerminalLink && !IS_MONITOR && (!currentScenarioId||!SCENARIOS[currentScen
   <p class="muted">Wähle, mit welchem Übungsszenario die Leitstelle starten soll. Jedes Szenario speichert seinen Fortschritt getrennt und kann jederzeit über den Link oben links gewechselt werden.</p>
   ${Object.entries(SCENARIOS).filter(([,s])=>!s.custom).map(([id,s])=>`<div class="row" style="gap:6px;margin-top:10px;flex-wrap:nowrap"><button class="primary" style="flex:1;text-align:left;padding:16px" onclick="chooseScenario('${id}')">${s.label}</button>${csCopyDistricts(id)?`<button title="Als eigenes Szenario kopieren und bearbeiten" onclick="csCopyFrom('${id}')">Bearbeiten</button>`:""}</div>`).join("")}
   <h3 style="margin:18px 0 6px">⭐ Eigene Szenarien</h3>
-  ${csLoad().map(cs=>`<div class="row" style="gap:6px;margin-top:8px;flex-wrap:nowrap"><button class="primary" style="flex:1;text-align:left;padding:12px" onclick="chooseScenario('custom-${cs.id}')">${csEsc(cs.label)}<small style="display:block;font-weight:500;opacity:.85">${csEsc([(cs.districts||[]).join(", "),cs.district].filter(Boolean).join(" · "))}${(cs.districts||[]).length?` · ${REGION_NN.stations.filter(w=>(cs.districts||[]).includes(w[2])).length} Wachen aus Landkreisen`:""} · ${csCount(cs)} eigene Fahrzeuge · ${(cs.wachen||[]).length} eigene Wachen · ${(cs.hospitals||[]).length} Kliniken</small></button><button title="Bearbeiten" onclick="csEdit('${cs.id}')">Bearbeiten</button><button title="Löschen" onclick="csDelete('${cs.id}')">Löschen</button></div>`).join("")||`<p class="muted" style="font-size:13px">Noch keine.</p>`}
+  ${csLoad().map(cs=>`<div class="row" style="gap:6px;margin-top:8px;flex-wrap:nowrap"><button class="primary" style="flex:1;text-align:left;padding:12px" onclick="chooseScenario('custom-${cs.id}')">${csEsc(cs.label)}<small style="display:block;font-weight:500;opacity:.85">${csEsc([(cs.districts||[]).join(", "),cs.district].filter(Boolean).join(" · "))}${(cs.districts||[]).length?` · ${REGION_NN.stations.filter(w=>(cs.districts||[]).includes(w[2])).length} Wachen aus Landkreisen`:""}${(cs.baseUnits||[]).length?` · ${cs.baseUnits.length} übernommene Fahrzeuge`:""} · ${csCount(cs)} eigene Fahrzeuge · ${(cs.wachen||[]).length} eigene Wachen · ${(cs.hospitals||[]).length} Kliniken</small></button><button title="Bearbeiten" onclick="csEdit('${cs.id}')">Bearbeiten</button><button title="Löschen" onclick="csDelete('${cs.id}')">Löschen</button></div>`).join("")||`<p class="muted" style="font-size:13px">Noch keine.</p>`}
   <button style="width:100%;margin-top:10px;padding:12px" onclick="csNew()">＋ Neues Szenario anlegen</button>
   <p class="muted" style="font-size:12px;margin-top:8px">☁️ Eigene Szenarien werden in der Datenbank gespeichert und stehen auf allen Geräten zur Verfügung.</p>
   <button style="width:100%;margin-top:14px;padding:12px" onclick="lstJoinOpen()">🔗 Stattdessen als Monitor einer laufenden Leitstelle verbinden</button>
