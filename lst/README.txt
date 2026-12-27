@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.47:
+- Feuerwehr Niedersachsen außerhalb des Nordwestens: 115 FF-Standorte (Schwerpunkt-/Stützpunktwehren) mit 361 Einsatzfahrzeugen in Celle, Lüneburg, Stade, Gifhorn, Uelzen, Verden, Nienburg, Rotenburg, Emsland, Grafschaft Bentheim, Vechta, Diepholz, Harburg, Heidekreis, Peine, Wolfenbüttel, Goslar, Helmstedt, Northeim, Göttingen-Land, Holzminden, Schaumburg, LK Hildesheim und Lüchow-Dannenberg.
+- LK Osterholz (Szenario Bremerhaven): 5 FF-Standorte der Stadt Osterholz-Scharmbeck.
+- Quelle: BOS-Fahrzeuge.info, Wachenseiten (Abruf 27.12.2026). Nur Einsatzfahrzeuge, ohne KdoW/MTW. Listen je Wache teils unvollständig. Koordinaten ungefähr, werden über die Adresse nachgeschärft.
+
 Version 8.46:
 - Weitere Feuerwachen mit belegten Fahrzeugen (BOS-Fahrzeuge.info): Hannover FRW 2, 3 und 5, BF Wolfsburg, BF Salzgitter FuRW 2, BF Hildesheim (inkl. 2. Zug als Stadteinsatzreserve, nur nachrangig), Feuer- und Rettungswache Hameln, OF Hameln, BF Cuxhaven.
 - Korrektur aus v8.44: Hameln hat keine Berufsfeuerwehr, sondern eine Freiwillige Feuerwehr mit hauptberuflicher Wachbereitschaft; Wache entsprechend umbenannt.
