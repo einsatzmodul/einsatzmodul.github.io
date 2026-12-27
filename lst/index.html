@@ -504,7 +504,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
 <header id="topbar">
  <div class="tb-left">
   <span class="tb-brand"><span class="tb-logo">🚑</span><span class="tb-name">Leitstelle<b>.sim</b></span></span>
-  <span id="versionTag" class="tb-ver">v8.47</span>
+  <span id="versionTag" class="tb-ver">v8.48</span>
   <span id="syncState"></span>
   <a id="deskTag" href="#" onclick="renameDesk();return false" title="Name dieses Platzes (für „offen an …“) – antippen zum Ändern"></a>
  </div>
@@ -3307,6 +3307,7 @@ function initMap(){
   }).addTo(leafletMap);
 
   renderIncidentMarkersOnMap();
+  try{renderHeliRangesOnMap()}catch(e){console.warn(e)} // v8.48
   renderStationMarkersOnMap();
   renderHospitalMarkersOnMap();
   renderVehiclePositionsOnMap();
@@ -3430,6 +3431,25 @@ function stationMapPoint(org,location,units){
  const h=units.find(u=>numOk(u.homeLat)&&numOk(u.homeLng));
  if(h)return {pt:[Number(h.homeLat),Number(h.homeLng)],exact:true,approx:units.some(u=>u.approxGeo)||/ungef/i.test(String(h.verified||""))};
  return null;
+}
+// v8.48: Einsatzradius der Luftrettungsstandorte als leichte Kreise (Richtwert, nicht standortgenau)
+const HELI_RANGE_KM={RTH:60,ITH:60,KTH:60,HOH:60,SAR:60};
+function renderHeliRangesOnMap(){
+ if(!leafletMap||typeof L==="undefined")return;
+ const g=mapLayer("heliRange"); g.clearLayers();
+ if(db.ui&&db.ui.hideHeliRange)return;
+ const seen={};
+ (db.units||[]).forEach(u=>{
+   if(u.org!=="Luftrettung"||!HELI_RANGE_KM[u.type])return;
+   let ll=null; try{const p=stationMapPoint(u.org,u.location,[u]);if(p&&p.pt)ll=[Number(p.pt[0]),Number(p.pt[1])]}catch(e){}
+   if(!ll&&Number.isFinite(Number(u.homeLat)))ll=[Number(u.homeLat),Number(u.homeLng)];
+   if(!ll||!Number.isFinite(ll[0])||!Number.isFinite(ll[1]))return;
+   const k=ll[0].toFixed(3)+","+ll[1].toFixed(3); (seen[k]=seen[k]||{ll,us:[]}).us.push(u);
+ });
+ Object.values(seen).forEach(s=>{
+   const km=Math.max(...s.us.map(u=>HELI_RANGE_KM[u.type]));
+   L.circle(s.ll,{radius:km*1000,color:"#dc2626",weight:1,opacity:.35,dashArray:"4 6",fillColor:"#dc2626",fillOpacity:.025,interactive:false}).addTo(g);
+ });
 }
 function renderStationMarkersOnMap(){
  if(!leafletMap||typeof L==="undefined")return;

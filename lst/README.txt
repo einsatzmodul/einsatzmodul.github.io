@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.48:
+- Karte: Um jeden Luftrettungsstandort (RTH, ITH, KTH) wird der Einsatzradius als leichter, gestrichelter Kreis gezeigt. Radius einheitlich 60 km als Richtwert (Primäreinsatz etwa 15 Flugminuten), kein offizieller Wert je Standort.
+
 Version 8.47:
 - Feuerwehr Niedersachsen außerhalb des Nordwestens: 115 FF-Standorte (Schwerpunkt-/Stützpunktwehren) mit 361 Einsatzfahrzeugen in Celle, Lüneburg, Stade, Gifhorn, Uelzen, Verden, Nienburg, Rotenburg, Emsland, Grafschaft Bentheim, Vechta, Diepholz, Harburg, Heidekreis, Peine, Wolfenbüttel, Goslar, Helmstedt, Northeim, Göttingen-Land, Holzminden, Schaumburg, LK Hildesheim und Lüchow-Dannenberg.
 - LK Osterholz (Szenario Bremerhaven): 5 FF-Standorte der Stadt Osterholz-Scharmbeck.
