@@ -504,7 +504,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
 <header id="topbar">
  <div class="tb-left">
   <span class="tb-brand"><span class="tb-logo">🚑</span><span class="tb-name">Leitstelle<b>.sim</b></span></span>
-  <span id="versionTag" class="tb-ver">v8.49</span>
+  <span id="versionTag" class="tb-ver">v8.50</span>
   <span id="syncState"></span>
   <a id="deskTag" href="#" onclick="renameDesk();return false" title="Name dieses Platzes (für „offen an …“) – antippen zum Ändern"></a>
  </div>
@@ -959,6 +959,16 @@ const DEFAULTS_FRI_WHV={
   // Winde, 2 Piloten; Northern 10 rund um die Uhr, Hoist 4 täglich 08–20 Uhr, Besatzung RS). Rufnamen öffentlich nicht belegt.
   {id:507,name:"Northern 10",opta:"Northern 10",type:"RTH",org:"Luftrettung",location:"Norden-Norddeich",winch:true,pilots:"2",status:"2",crew:"",skills:"Offshore-Rettungshubschrauber, Rettungswinde",verified:"Nutzerangabe",schedule:"24h"},
   {id:508,name:"Northern Hoist 4",opta:"Northern Hoist 4",type:"HOH",org:"Luftrettung",location:"Norden-Norddeich",winch:true,pilots:"2",status:"2",crew:"",qual:"RS",skills:"Hoist-Hubschrauber (Windenbetrieb), Rettungswinde",verified:"Nutzerangabe"},
+  // v8.50: weitere Luftrettungsstandorte Niedersachsen, Hamburg und Rheine (ADAC/DRF-Pressemitteilungen, helis.com, MHH; Abruf 27.12.2026).
+  // Christoph 4/29 sind Zivilschutzhubschrauber des Bundes. Betriebszeit Tag (Sonnenaufgang bis Sonnenuntergang) laut Quellen, im Simulator nicht hinterlegt.
+  {id:509,name:"Christoph 4",opta:"Christoph 4",type:"RTH",org:"Luftrettung",location:"Hannover (MHH)",winch:false,pilots:"1",status:"2",crew:"3",skills:"Notarzt, Luftrettung, Zivilschutzhubschrauber (BMI), HEMS-TC Johanniter, Tagbetrieb",verified:"MHH / doccheck"},
+  {id:510,name:"Christoph 19",opta:"Christoph 19",type:"RTH",org:"Luftrettung",location:"Uelzen (Helios Klinikum)",winch:false,pilots:"1",status:"2",crew:"3",skills:"Notarzt, Luftrettung, Tagbetrieb",verified:"ADAC Luftrettung"},
+  {id:511,name:"Christoph 30",opta:"Christoph 30",type:"RTH",org:"Luftrettung",location:"Wolfenbüttel (Städtisches Klinikum)",winch:false,pilots:"1",status:"2",crew:"3",skills:"Notarzt, Luftrettung, Tagbetrieb",verified:"ADAC Luftrettung"},
+  {id:512,name:"Christoph 44",opta:"Christoph 44",type:"RTH",org:"Luftrettung",location:"Göttingen (Universitätsmedizin)",winch:false,pilots:"1",status:"2",crew:"3",skills:"Notarzt, Luftrettung, Intensivtransport",verified:"DRF Luftrettung"},
+  {id:513,name:"Christoph 29",opta:"Christoph 29",type:"RTH",org:"Luftrettung",location:"Hamburg (Bundeswehrkrankenhaus)",winch:false,pilots:"1",status:"2",crew:"3",skills:"Notarzt (Bundeswehr), Luftrettung, Zivilschutzhubschrauber (BMI), Flugbetrieb Bundespolizei",verified:"helis.com / Pressemitteilung 50 Jahre"},
+  {id:514,name:"Christoph Hansa",opta:"Christoph Hansa",type:"RTH",org:"Luftrettung",location:"Hamburg (BG Klinikum Boberg)",winch:true,pilots:"2",status:"2",crew:"3",skills:"Notarzt, Luftrettung, Intensivtransport, Rettungswinde, Rufname auch Christoph 50",verified:"ADAC Luftrettung / helis.com"},
+  {id:515,name:"Christoph Europa 2",opta:"Christoph Europa 2",type:"RTH",org:"Luftrettung",location:"Rheine (Luftrettungszentrum)",winch:false,pilots:"1",status:"2",crew:"3",skills:"Notarzt, Luftrettung, Tagbetrieb, Einsatzgebiet u. a. Emsland, Grafschaft Bentheim, Osnabrück",verified:"ADAC Luftrettung / helis.com"},
+  {id:516,name:"Christoph Westfalen",opta:"Christoph Westfalen",type:"ITH",org:"Luftrettung",location:"Greven (Flughafen Münster/Osnabrück)",winch:false,pilots:"1",status:"2",crew:"",skills:"Intensivtransport, 24-Stunden-Betrieb",verified:"ADAC Luftrettung",schedule:"24h"},
 
   // v6.67: Streifenwagen (Übung) – Kennungen FIKTIV, Standort = Ortsmitte (ungefähr), Anzahl je Ort angenommen.
   // Standard-Funkgruppe Polizei (P …) = auf der Karte nicht sichtbar; in eine Feuerwehr-Gruppe gesetzt = sichtbar.
@@ -2904,7 +2914,7 @@ function heliSyncFromOtherScenarios(){try{
  const DROP=["lat","lng","crew","callId","status1Since","status2Due","statusSince","neighborLoan","cover","coverCallId","coverFor","coverFrom","alarmAt","naviTarget","volunteerDelayMin","onBreak"];
  let n=0;
  // v7.42: neue Standard-Hubschrauber (z. B. Christoph Weser) zuerst, dann die anderen Szenarien
- const srcs=[{units:heliUnitsAll().filter(u=>["Christoph Weser","Northern 10","Northern Hoist 4"].includes(u.name)),stationsCustom:[]}]; // nur neu hinzugekommene Standardmaschinen
+ const srcs=[{units:heliUnitsAll().filter(u=>["Christoph Weser","Northern 10","Northern Hoist 4","Christoph 4","Christoph 19","Christoph 30","Christoph 44","Christoph 29","Christoph Hansa","Christoph Europa 2","Christoph Westfalen"].includes(u.name)),stationsCustom:[]}]; // nur neu hinzugekommene Standardmaschinen
  for(const sc of Object.values(SCENARIOS)){const k=sc&&sc.storageKey; if(!k||k===KEY||sc.isolated)continue;
    try{const r=lsGet(k); const o=r?JSON.parse(r):null; if(o)srcs.push(o)}catch(e){}}
  for(const o of srcs){
@@ -4491,6 +4501,14 @@ const STATION_OVERRIDE={
  "Rettungsdienst__Wangerooge":[53.7888,7.9105], // RW Wangerooge, Siedlerstraße 43a – NÄHERUNG (ca. 260 m SW der DRK Villa Kunterbunt lt. mapcarta) // Lifeliner 4, Groningen Airport Eelde (ANWB Medical Air Assistance)
  "Luftrettung__Bremen (Flughafen)":[53.049083,8.7875], // v7.42: Christoph Weser, Wikipedia 53° 2′ 56,7″ N, 8° 47′ 15″ O
  "Luftrettung__Bremen (Klinikum Links der Weser)":[53.035852,8.817424] // Christoph 6, Landeplatz am Klinikum Links der Weser
+ ,"Luftrettung__Hannover (MHH)":[52.384956,9.806556] // v8.50: helis.com
+ ,"Luftrettung__Uelzen (Helios Klinikum)":[52.9733,10.5327] // aroundus.com
+ ,"Luftrettung__Wolfenbüttel (Städtisches Klinikum)":[52.153,10.548] // Alter Weg 80, Koordinate ungefähr
+ ,"Luftrettung__Göttingen (Universitätsmedizin)":[51.55168,9.94334] // aroundus.com
+ ,"Luftrettung__Hamburg (Bundeswehrkrankenhaus)":[53.581,10.074] // Lesserstraße 180, Koordinate ungefähr
+ ,"Luftrettung__Hamburg (BG Klinikum Boberg)":[53.507992,10.173372] // helis.com
+ ,"Luftrettung__Rheine (Luftrettungszentrum)":[52.277125,7.431572] // helis.com 52°16'37.65" N 7°25'53.66" E
+ ,"Luftrettung__Greven (Flughafen Münster/Osnabrück)":[52.130,7.690] // AirportPark FMO, Koordinate ungefähr
 };
 // Präzise Koordinaten für einzelne Kliniken (überschreibt die grobe Orts-Koordinate aus
 // AREA_CENTERS für genau diese Klinik).

@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.50:
+- Luftrettung ergänzt (in allen Szenarien, auch in bestehenden Speicherständen): Christoph 4 (Hannover, MHH), Christoph 19 (Uelzen), Christoph 30 (Wolfenbüttel), Christoph 44 (Göttingen), Christoph 29 (Hamburg, Bundeswehrkrankenhaus), Christoph Hansa (Hamburg-Boberg, mit Winde), Christoph Europa 2 (Rheine) und ITH Christoph Westfalen (Greven, 24 h).
+- Damit zeigt die Karte 14 Einsatzradius-Kreise. Der Richtwert 60 km entspricht der Angabe der DRF-Stationskarte (etwa 15 Minuten Flugzeit).
+- Quellen: ADAC- und DRF-Pressemitteilungen, MHH, helis.com. Koordinaten Wolfenbüttel, Bundeswehrkrankenhaus Hamburg und Greven ungefähr. Tagbetrieb (Sonnenaufgang bis Sonnenuntergang) ist im Text vermerkt, aber noch nicht als Dienstzeit hinterlegt.
+
 Version 8.49:
 - Regionaltypische Notrufe (18 neue Fälle), nur im passenden Leitstellenbereich: Jadebusen (abgetriebener Segler vor Dangast, Wattwanderer Richtung Arngast), Schillig (Kiter), Butjadingen (Kind im Watt), Cuxhaven (Wattwanderer Richtung Neuwerk), Elbe (Sog durch Containerschiff bei Grünendeich, Badeunfall Övelgönne), Steinhuder Meer (gekenterte Segler), Dümmer (Surfer), Harz (erschöpfte Wanderin am Goetheweg bei Torfhaus, verletzter Kletterer im Okertal, Ski- und Bikepark-Unfälle am Wurmberg), Ith (Kletterin), Lüneburger Heide (Kollaps am Totengrund, Achterbahn im Heide Park), Meyer Werft Papenburg (Absturz im Schiffsrumpf).
 - Saisonal: Watt, Segeln, Klettern und Bikepark nur in der Saison, Skiunfall nur im Winter.
