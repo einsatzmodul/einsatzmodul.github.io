@@ -1607,6 +1607,13 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.49:
+- Regionaltypische Notrufe (18 neue Fälle), nur im passenden Leitstellenbereich: Jadebusen (abgetriebener Segler vor Dangast, Wattwanderer Richtung Arngast), Schillig (Kiter), Butjadingen (Kind im Watt), Cuxhaven (Wattwanderer Richtung Neuwerk), Elbe (Sog durch Containerschiff bei Grünendeich, Badeunfall Övelgönne), Steinhuder Meer (gekenterte Segler), Dümmer (Surfer), Harz (erschöpfte Wanderin am Goetheweg bei Torfhaus, verletzter Kletterer im Okertal, Ski- und Bikepark-Unfälle am Wurmberg), Ith (Kletterin), Lüneburger Heide (Kollaps am Totengrund, Achterbahn im Heide Park), Meyer Werft Papenburg (Absturz im Schiffsrumpf).
+- Saisonal: Watt, Segeln, Klettern und Bikepark nur in der Saison, Skiunfall nur im Winter.
+- Die allgemeinen Fälle Wattwanderer und abgetriebener Kiter kommen nur noch in Küstenbereichen vor.
+- Einsatzradius-Kreise der Luftrettung kräftiger dargestellt.
+- Ortskoordinaten der neuen Fälle sind ungefähr.
+
 Version 8.48:
 - Karte: Um jeden Luftrettungsstandort (RTH, ITH, KTH) wird der Einsatzradius als leichter, gestrichelter Kreis gezeigt. Radius einheitlich 60 km als Richtwert (Primäreinsatz etwa 15 Flugminuten), kein offizieller Wert je Standort.
 

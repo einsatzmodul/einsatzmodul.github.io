@@ -504,7 +504,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
 <header id="topbar">
  <div class="tb-left">
   <span class="tb-brand"><span class="tb-logo">🚑</span><span class="tb-name">Leitstelle<b>.sim</b></span></span>
-  <span id="versionTag" class="tb-ver">v8.48</span>
+  <span id="versionTag" class="tb-ver">v8.49</span>
   <span id="syncState"></span>
   <a id="deskTag" href="#" onclick="renameDesk();return false" title="Name dieses Platzes (für „offen an …“) – antippen zum Ändern"></a>
  </div>
@@ -3448,7 +3448,7 @@ function renderHeliRangesOnMap(){
  });
  Object.values(seen).forEach(s=>{
    const km=Math.max(...s.us.map(u=>HELI_RANGE_KM[u.type]));
-   L.circle(s.ll,{radius:km*1000,color:"#dc2626",weight:1,opacity:.35,dashArray:"4 6",fillColor:"#dc2626",fillOpacity:.025,interactive:false}).addTo(g);
+   L.circle(s.ll,{radius:km*1000,color:"#dc2626",weight:2.5,opacity:.7,dashArray:"8 6",fillColor:"#dc2626",fillOpacity:.05,interactive:false}).addTo(g);
  });
 }
 function renderStationMarkersOnMap(){
@@ -18058,13 +18058,13 @@ const SIM_CASES_V663=[
    f:{event:"Medizinischer Notfall",count:"1",x:"Nein",a:"Frei",b:"Normal",c:"Auffällig",d:"Wach / orientiert",e:"kurze Bewusstlosigkeit nach Sauna, jetzt wach, Schwindel, blass",psy:"Nein",danger:"nein"},
    onset:"Vor drei Minuten.",hist:"Er sagt, er nimmt Blutdrucktabletten.",extra:["Er liegt jetzt mit den Beinen hoch.","Unser Bademeister ist bei ihm."]}}},
  // ── Sommer / warm ──
- {id:"watt_flut",w:0.8,num:"112",loc:"water",months:[4,5,6,7,8,9,10],peak:[7,8],mk:()=>{const p=simPerson(),age=rint(30,65);return {rel:"zwei Wattwanderer",caller:p,patient:p,age,isSelf:true,panic:true,
+ {id:"watt_flut",rg:["fri","whv","wtm","aur","emd","ler","bra","cuxs"],w:0.8,num:"112",loc:"water",months:[4,5,6,7,8,9,10],peak:[7,8],mk:()=>{const p=simPerson(),age=rint(30,65);return {rel:"zwei Wattwanderer",caller:p,patient:p,age,isSelf:true,panic:true,
    open:["Hallo, wir sind im Watt und das Wasser kommt, wir kommen nicht mehr zurück!"],
    event:"Wir sind zu zweit ohne Führer ins Watt gelaufen. Jetzt läuft die Flut auf, vor uns ist ein Priel, das Wasser geht uns schon bis zu den Knien. Wir sehen den Deich, aber das ist weit.",
    f:{event:"Person im Wasser",count:"2",water:"Ja",waterState:"Lebenszeichen",x:"",a:"",b:"",c:"",d:"",e:"",danger:"ja"},
    onset:"Seit zehn Minuten steigt das Wasser.",hist:"",danger:"Das Wasser steigt immer schneller, und es wird diesig.",
    extra:["Mein Handyakku ist bei 15 Prozent.","Wir winken mit einer roten Jacke.","Das Wasser ist jetzt schon an den Oberschenkeln!"]}}},
- {id:"kite_abgetrieben",w:0.6,num:"112",loc:"water",months:[4,5,6,7,8,9,10],mk:()=>{const p=simPerson("m"),age=rint(18,45);return {rel:"ein Kitesurfer",caller:simPerson(),patient:p,age,passerby:true,
+ {id:"kite_abgetrieben",rg:["fri","whv","wtm","aur","emd","bra","cuxs"],w:0.6,num:"112",loc:"water",months:[4,5,6,7,8,9,10],mk:()=>{const p=simPerson("m"),age=rint(18,45);return {rel:"ein Kitesurfer",caller:simPerson(),patient:p,age,passerby:true,
    open:["Hallo, hier ist ein Kitesurfer weit rausgetrieben, der kommt nicht mehr zurück!"],
    event:"Der Kite ist ins Wasser gefallen und geht nicht mehr hoch. Der Surfer hängt an seinem Board und treibt mit dem ablandigen Wind immer weiter raus.",
    f:{event:"Person im Wasser",count:"1",water:"Ja",waterState:"Lebenszeichen",x:"",a:"",b:"",c:"",d:"",e:"",danger:"ja"},
@@ -18296,6 +18296,120 @@ const KV_SIM_CASES_V663=[
    kv:{soll:["hausbesuch"],why:"alt, bettlägerig, stabil – Hausbesuch (auf Austrocknung achten)."}}}}
 ].map(x=>({...x,num:"116117",get w(){return x.wf()}}));
 SIM_CASES.push(...SIM_CASES_V663,...KV_SIM_CASES_V663);
+// v8.49: regionaltypische Einsätze. rg = Leitstellenbereiche, in denen der Fall vorkommt. Koordinaten ungefähr (Ortsangabe, keine Vermessung).
+const SIM_CASES_REGIO=[
+ // ── Küste: Jadebusen, Nordsee, Wesermarsch, Cuxhaven ──
+ {id:"rg_jade_segler",rg:["fri","whv"],w:0.9,num:"112",loc:"water",months:[4,5,6,7,8,9,10],peak:[6,7,8],fixedLoc:{kind:"water",text:"im Jadebusen vor Dangast, etwa einen Kilometer vom Strand",addr:"Strand Dangast, Varel",town:"Varel",lat:53.462,lng:8.128,water:true,facility:"Jadebusen vor Dangast"},mk:()=>{const p=simPerson("m"),age=rint(35,70);return {rel:"mein Mann",caller:simPerson("w"),patient:p,age,panic:true,
+   open:["Hallo, mein Mann ist mit der Jolle im Jadebusen, der treibt raus und kommt nicht mehr zurück!","Wir stehen am Strand in Dangast, da draußen treibt ein Segelboot ab, das kommt nicht mehr gegen an!"],
+   event:"Er ist mit einer kleinen Segeljolle von Dangast aus raus. Der Wind hat aufgefrischt, das Boot ist einmal fast gekentert, jetzt hat er das Segel runter und treibt mit dem ablaufenden Wasser Richtung Fahrwasser.",
+   f:{event:"Person im Wasser",count:"1",water:"Ja",waterState:"Lebenszeichen",x:"",a:"",b:"",c:"",d:"",e:"",danger:"ja"},
+   onset:"Seit einer halben Stunde, es wird immer weiter.",hist:"Er segelt schon lange, aber allein und das Boot ist klein.",danger:"Es läuft ab, und der Wind kommt von Süden. Weiter draußen wird es richtig kabbelig.",
+   extra:["Er hat eine Schwimmweste an, glaube ich.","Ich seh das Segel jetzt gar nicht mehr, nur noch den Rumpf.","Er hat sein Handy in einem Beutel dabei, aber er geht nicht ran."]}}},
+ {id:"rg_jade_watt",rg:["fri","whv"],w:0.6,num:"112",loc:"water",months:[5,6,7,8,9],peak:[7,8],fixedLoc:{kind:"water",text:"im Watt vor Dangast, Richtung Arngast",addr:"Strand Dangast, Varel",town:"Varel",lat:53.455,lng:8.140,water:true,facility:"Watt vor Dangast"},mk:()=>{const p=simPerson(),age=rint(25,60);return {rel:"wir zwei",caller:p,patient:p,age,isSelf:true,panic:true,
+   open:["Hallo, wir sind von Dangast aus ins Watt gelaufen, und jetzt kommt das Wasser!"],
+   event:"Wir sind zu zweit Richtung Leuchtturm Arngast gelaufen. Jetzt füllen sich die Priele, wir stehen auf einer Sandbank und um uns herum ist überall Wasser.",
+   f:{event:"Person im Wasser",count:"2",water:"Ja",waterState:"Lebenszeichen",x:"",a:"",b:"",c:"",d:"",e:"",danger:"ja"},
+   onset:"Seit zehn Minuten steigt es.",hist:"Wir sind nicht von hier, wir dachten, wir schaffen das.",danger:"Das Wasser ist schon knietief und es strömt stark.",
+   extra:["Wir sehen den Kurhaus-Strand noch.","Meine Freundin hat einen Krampf im Bein.","Akku hab ich noch 20 Prozent."]}}},
+ {id:"rg_schillig_kite",rg:["fri"],w:0.6,num:"112",loc:"water",months:[4,5,6,7,8,9,10],fixedLoc:{kind:"water",text:"vor dem Strand in Schillig, im Kitebereich",addr:"Strand Schillig, Wangerland",town:"Wangerland",lat:53.708,lng:8.030,water:true,facility:"Strand Schillig"},mk:()=>{const p=simPerson("m"),age=rint(18,45);return {rel:"ein Kiter",caller:simPerson(),patient:p,age,passerby:true,
+   open:["Hallo, hier am Strand in Schillig ist ein Kitesurfer weit draußen, der kommt nicht mehr zurück!"],
+   event:"Der Schirm ist ins Wasser gefallen und startet nicht mehr. Er hängt am Board und treibt mit der Strömung Richtung Minsener Oog.",
+   f:{event:"Person im Wasser",count:"1",water:"Ja",waterState:"Lebenszeichen",x:"",a:"",b:"",c:"",d:"",e:"",danger:"ja"},
+   onset:"Seit einer Viertelstunde.",hist:"",danger:"Da läuft eine starke Strömung, und es ist ablandiger Wind.",
+   extra:["Ich seh ihn nur noch ab und zu zwischen den Wellen.","Die anderen Kiter sind schon alle an Land.","Er hat einen Neoprenanzug an."]}}},
+ {id:"rg_butjadingen_watt",rg:["bra"],w:0.5,num:"112",loc:"water",months:[5,6,7,8,9],peak:[7,8],fixedLoc:{kind:"water",text:"im Watt vor Tossens, Butjadingen",addr:"Strand Tossens, Butjadingen",town:"Butjadingen",lat:53.582,lng:8.240,water:true,facility:"Watt vor Tossens"},mk:()=>{const p=simPerson(),age=rint(8,14);return {rel:"mein Sohn",caller:simPerson(),patient:p,age,panic:true,
+   open:["Hallo, unser Sohn ist im Watt vor Tossens zu weit rausgelaufen, das Wasser kommt!"],
+   event:"Er ist mit Freunden beim Krebse suchen zu weit raus. Die anderen sind zurück, er steht hinter einem Priel und traut sich nicht durch, das Wasser steigt.",
+   f:{event:"Person im Wasser",count:"1",water:"Ja",waterState:"Lebenszeichen",x:"",a:"",b:"",c:"",d:"",e:"",danger:"ja"},
+   onset:"Gerade eben.",hist:"Er kann schwimmen, aber nicht gut.",danger:"Der Priel ist schon richtig breit, da strömt es.",
+   extra:["Ich seh ihn noch, er winkt.","Mein Mann will da jetzt rein!","Er hat nur Badesachen an."]}}},
+ {id:"rg_cux_neuwerk",rg:["cuxs","cux"],w:0.7,num:"112",loc:"water",months:[5,6,7,8,9],peak:[7,8],fixedLoc:{kind:"water",text:"im Watt zwischen Sahlenburg und Neuwerk, an der Wattwagen-Route",addr:"Strand Sahlenburg, Cuxhaven",town:"Cuxhaven",lat:53.885,lng:8.540,water:true,facility:"Watt vor Sahlenburg"},mk:()=>{const p=simPerson(),age=rint(30,65);return {rel:"wir",caller:p,patient:p,age,isSelf:true,panic:true,
+   open:["Hallo, wir sind auf dem Weg nach Neuwerk und schaffen es nicht mehr, die Flut kommt!"],
+   event:"Wir sind zu dritt ohne Führung von Sahlenburg Richtung Neuwerk los, viel zu spät. Jetzt stehen wir ungefähr in der Mitte, vor uns läuft der große Priel voll.",
+   f:{event:"Person im Wasser",count:"3",water:"Ja",waterState:"Lebenszeichen",x:"",a:"",b:"",c:"",d:"",e:"",danger:"ja"},
+   onset:"Seit einer Viertelstunde.",hist:"",danger:"Das Wasser geht schon bis zum Bauch, und es zieht nach Osten.",
+   extra:["Wir sehen die Pricken, aber die Wattwagen sind schon weg.","Einer von uns ist schon total unterkühlt.","Wir halten uns jetzt an einer Rettungsbake fest."]}}},
+ // ── Elbe ──
+ {id:"rg_elbe_sog",rg:["std"],w:0.5,num:"112",loc:"water",months:[5,6,7,8,9],peak:[7,8],fixedLoc:{kind:"water",text:"am Elbstrand bei Grünendeich, Lühe-Anleger",addr:"Lühe-Anleger, Grünendeich",town:"Grünendeich",lat:53.572,lng:9.632,water:true,facility:"Elbstrand Grünendeich"},mk:()=>{const p=simPerson(),age=rint(6,13);return {rel:"ein Kind",caller:simPerson("w"),patient:p,age,panic:true,
+   open:["Hilfe, hier am Elbstrand hat eine Welle von einem großen Schiff ein Kind mitgerissen!"],
+   event:"Ein Containerschiff ist vorbeigefahren, erst ging das Wasser ganz weit zurück, dann kam die Welle. Das Kind ist umgefallen und wird jetzt rausgezogen.",
+   f:{event:"Person im Wasser",count:"1",water:"Ja",waterState:"Lebenszeichen",x:"",a:"",b:"",c:"",d:"",e:"",danger:"ja"},
+   onset:"Gerade eben.",hist:"",danger:"Die Strömung in der Elbe ist sehr stark.",
+   extra:["Ein Mann ist hinterhergeschwommen.","Ich seh den Kopf noch!","Jetzt sind beide hinter den Buhnen."]}}},
+ {id:"rg_hh_oevelgoenne",rg:["hh"],w:0.5,num:"112",loc:"water",months:[5,6,7,8,9],peak:[7,8],fixedLoc:{kind:"water",text:"am Elbstrand Övelgönne",addr:"Övelgönne, Hamburg",town:"Hamburg",lat:53.5435,lng:9.913,water:true,facility:"Elbstrand Övelgönne"},mk:()=>{const p=simPerson("m"),age=rint(18,35);return {rel:"ein Mann",caller:simPerson(),patient:p,age,passerby:true,panic:true,
+   open:["Hallo, am Strand in Övelgönne ist einer zum Schwimmen in die Elbe und jetzt ist er weg!"],
+   event:"Der ist mit Freunden rein, ziemlich weit raus, dann hat ihn die Strömung erwischt. Eben war er noch zu sehen, jetzt nicht mehr.",
+   f:{event:"Person im Wasser",count:"1",water:"Ja",waterState:"Vermisst",x:"",a:"",b:"",c:"",d:"",e:"",danger:"ja"},
+   onset:"Vor zwei Minuten.",hist:"Die haben getrunken, glaub ich.",danger:"Da fahren auch die Hafenfähren.",
+   extra:["Seine Freunde laufen am Ufer Richtung Neumühlen.","Er hatte eine rote Badehose an.","Ein Boot von der Fähre guckt auch schon."]}}},
+ // ── Binnenseen ──
+ {id:"rg_steinhude_segler",rg:["han"],w:0.6,num:"112",loc:"water",months:[4,5,6,7,8,9,10],peak:[6,7,8],fixedLoc:{kind:"water",text:"auf dem Steinhuder Meer, zwischen Steinhude und Mardorf",addr:"Steinhuder Meer, Wunstorf",town:"Wunstorf",lat:52.472,lng:9.330,water:true,facility:"Steinhuder Meer"},mk:()=>{const p=simPerson("m"),age=rint(14,60);return {rel:"zwei Segler",caller:simPerson(),patient:p,age,passerby:true,
+   open:["Hallo, auf dem Steinhuder Meer ist gerade ein Segelboot gekentert, zwei Leute im Wasser!"],
+   event:"Eine Bö hat das Boot umgeworfen. Einer hält sich am Rumpf fest, den anderen sehe ich nicht richtig, der ist ein Stück weg.",
+   f:{event:"Person im Wasser",count:"2",water:"Ja",waterState:"Lebenszeichen",x:"",a:"",b:"",c:"",d:"",e:"",danger:"ja"},
+   onset:"Gerade eben.",hist:"",danger:"Das Wasser ist jetzt noch kalt, und es kommen weitere Böen.",
+   extra:["Ein Motorboot fährt schon hin.","Jetzt sehe ich beide am Boot.","Einer hat keine Schwimmweste an."]}}},
+ {id:"rg_duemmer_kite",rg:["dh","vec"],w:0.5,num:"112",loc:"water",months:[4,5,6,7,8,9,10],fixedLoc:{kind:"water",text:"auf dem Dümmer vor Lembruch",addr:"Strand Lembruch, Dümmer",town:"Lembruch",lat:52.522,lng:8.340,water:true,facility:"Dümmer vor Lembruch"},mk:()=>{const p=simPerson("m"),age=rint(16,50);return {rel:"ein Surfer",caller:simPerson(),patient:p,age,passerby:true,
+   open:["Hallo, auf dem Dümmer ist ein Surfer gestürzt und kommt nicht mehr aufs Brett!"],
+   event:"Er ist bei dem starken Wind gestürzt und hängt jetzt am Brett, er kriegt das Segel nicht mehr hoch. Er winkt die ganze Zeit.",
+   f:{event:"Person im Wasser",count:"1",water:"Ja",waterState:"Lebenszeichen",x:"",a:"",b:"",c:"",d:"",e:"",danger:"ja"},
+   onset:"Seit zehn Minuten.",hist:"",danger:"Es ist sehr windig, und er treibt Richtung Schilf.",
+   extra:["Der See ist flach, aber stehen kann er da nicht mehr.","Er sieht ziemlich erschöpft aus."]}}},
+ // ── Harz ──
+ {id:"rg_harz_torfhaus",rg:["gs"],w:0.8,num:"112",loc:"road",fixedLoc:{kind:"road",text:"am Goetheweg, etwa zwei Kilometer hinter Torfhaus Richtung Brocken",addr:"Torfhaus, Altenau",town:"Torfhaus",lat:51.806,lng:10.555,facility:"Goetheweg bei Torfhaus"},mk:()=>{const p=simPerson(),age=rint(55,80);return {rel:"meine Frau",caller:simPerson("m"),patient:p,age,
+   open:["Hallo, wir sind am Goetheweg hinter Torfhaus, meine Frau kann nicht mehr weiter."],
+   event:"Wir wollten zum Brocken. Sie ist völlig erschöpft, zittert am ganzen Körper und ist ganz blass. Sie hat sich auf einen Stein gesetzt und will nicht mehr aufstehen.",
+   f:{event:"Medizinischer Notfall",count:"1",x:"Nein",a:"Frei",b:"Normal",c:"Blass, kaltschweißig",d:"Wach, verlangsamt",e:"Erschöpfung, Unterkühlung",psy:"Nein",danger:"nein"},
+   onset:"Seit einer halben Stunde wird es schlimmer.",hist:"Sie hat Bluthochdruck und nimmt Tabletten. Getrunken hat sie heute wenig.",danger:"Es ist neblig und nass, und es wird bald dunkel. Mit dem Auto kommt man hier nicht hin.",
+   extra:["Wir sind auf dem Bohlenweg im Moor.","Andere Wanderer haben ihr eine Jacke gegeben.","Kommt da ein Fahrzeug durch? Hier ist nur der Wanderweg."]}}},
+ {id:"rg_harz_okertal",rg:["gs"],w:0.6,num:"112",loc:"road",months:[4,5,6,7,8,9,10],fixedLoc:{kind:"road",text:"an den Kletterfelsen im Okertal, oberhalb der B 498",addr:"Okertal, Goslar-Oker",town:"Goslar",lat:51.868,lng:10.468,facility:"Kletterfelsen Okertal"},mk:()=>{const p=simPerson(),age=rint(18,50);return {rel:"mein Kletterpartner",caller:simPerson(),patient:p,age,panic:true,
+   open:["Hallo, im Okertal ist mein Kletterpartner abgestürzt, er hängt im Seil!"],
+   event:"Er ist im Vorstieg gestürzt, eine Sicherung ist rausgerissen. Er ist gegen den Fels geschlagen und hängt jetzt etwa 20 Meter hoch, ich kann ihn nicht ablassen, er bewegt sich kaum.",
+   f:{event:"Technische Hilfeleistung",count:"1",trapped:"1",x:"Nein",a:"Frei",b:"Normal",c:"Unauffällig",d:"Benommen",e:"Kopfanprall, Schmerzen im Rücken",psy:"Nein",danger:"ja"},
+   trappedText:"Er hängt in der Wand, ich krieg ihn nicht runter.",
+   onset:"Vor fünf Minuten.",hist:"Er hat einen Helm auf.",danger:"Die Wand ist steil, von unten kommt man nicht ran. Man braucht Höhenretter oder einen Hubschrauber mit Winde.",
+   extra:["Er antwortet jetzt wieder, aber ganz leise.","Unten an der Straße steht unser Auto, ein weißer Kombi.","Er sagt, er spürt die Beine."]}}},
+ {id:"rg_harz_wurmberg_ski",rg:["gs"],w:0.8,num:"112",loc:"road",months:[12,1,2,3],fixedLoc:{kind:"road",text:"an der Skipiste am Wurmberg in Braunlage",addr:"Wurmberg, Braunlage",town:"Braunlage",lat:51.752,lng:10.613,facility:"Wurmberg-Piste"},mk:()=>{const p=simPerson(),age=rint(10,60);return {rel:"meine Tochter",caller:simPerson(),patient:p,age,
+   open:["Hallo, wir sind auf der Piste am Wurmberg, meine Tochter ist gestürzt und kann nicht aufstehen."],
+   event:"Sie ist auf einer vereisten Stelle weggerutscht und mit einem anderen Skifahrer zusammengestoßen. Das Knie ist verdreht, sie hat starke Schmerzen.",
+   f:{event:"Medizinischer Notfall",count:"1",x:"Nein",a:"Frei",b:"Normal",c:"Unauffällig",d:"Wach / orientiert",e:"Knieverletzung, Sturz",psy:"Nein",danger:"nein"},
+   onset:"Vor zehn Minuten.",hist:"Nichts.",danger:"Wir liegen mitten auf der Piste, die Pistenrettung ist noch nicht da.",
+   extra:["Die Pistenraupe hat angehalten.","Ihr ist jetzt kalt.","Wir sind etwa auf halber Höhe, unterhalb der Mittelstation."]}}},
+ {id:"rg_harz_wurmberg_mtb",rg:["gs"],w:0.6,num:"112",loc:"road",months:[5,6,7,8,9,10],fixedLoc:{kind:"road",text:"im Bikepark am Wurmberg in Braunlage",addr:"Wurmberg, Braunlage",town:"Braunlage",lat:51.748,lng:10.610,facility:"Bikepark Wurmberg"},mk:()=>{const p=simPerson("m"),age=rint(15,45);return {rel:"mein Freund",caller:simPerson("m"),patient:p,age,panic:true,
+   open:["Hallo, im Bikepark am Wurmberg ist mein Kumpel schwer gestürzt!"],
+   event:"Er ist an einem Sprung über den Lenker gegangen und auf Schulter und Kopf gelandet. Er liegt neben der Strecke und sagt, ihm ist schwindelig und die Schulter tut höllisch weh.",
+   f:{event:"Medizinischer Notfall",count:"1",x:"Nein",a:"Frei",b:"Normal",c:"Unauffällig",d:"Wach, kurz bewusstlos",e:"Sturz Fahrrad, Schulter, Kopf",psy:"Nein",danger:"nein"},
+   onset:"Gerade eben.",hist:"Er hatte einen Fullface-Helm auf.",danger:"Die Strecke ist steil, aber die Liftleute sperren gerade oben ab.",
+   extra:["Er war ganz kurz weg, glaube ich.","Der Helm hat einen Riss.","Bis zur Talstation ist es ein ganzes Stück."]}}},
+ // ── Weserbergland, Heide, Ems ──
+ {id:"rg_ith_kletterer",rg:["hol","hm"],w:0.5,num:"112",loc:"road",months:[4,5,6,7,8,9,10],fixedLoc:{kind:"road",text:"an den Kletterfelsen am Ith bei Holzen",addr:"Ith, Holzen",town:"Holzen",lat:51.950,lng:9.600,facility:"Ith-Klippen"},mk:()=>{const p=simPerson(),age=rint(18,55);return {rel:"meine Kletterpartnerin",caller:simPerson(),patient:p,age,
+   open:["Hallo, wir sind am Ith an den Klippen, meine Partnerin ist beim Klettern gestürzt."],
+   event:"Sie ist kurz über dem Boden aus der Wand gefallen und mit dem Fuß auf einem Felsblock aufgekommen. Der Knöchel steht schief, sie kann nicht auftreten.",
+   f:{event:"Medizinischer Notfall",count:"1",x:"Nein",a:"Frei",b:"Normal",c:"Unauffällig",d:"Wach / orientiert",e:"Sprunggelenk, Fehlstellung",psy:"Nein",danger:"nein"},
+   onset:"Vor zehn Minuten.",hist:"Nichts.",danger:"Wir sind am Wandfuß, der Weg hierher ist steil und steinig. Zur Straße sind es etwa 500 Meter.",
+   extra:["Ich kann zum Parkplatz runterlaufen und euch einweisen.","Ihr ist schlecht vor Schmerzen."]}}},
+ {id:"rg_heide_wilsede",rg:["hk"],w:0.5,num:"112",loc:"road",months:[7,8,9],peak:[8],fixedLoc:{kind:"road",text:"in der Heide am Totengrund bei Wilsede",addr:"Totengrund, Bispingen",town:"Bispingen",lat:53.153,lng:9.950,facility:"Totengrund"},mk:()=>{const p=simPerson(),age=rint(65,85);return {rel:"mein Mann",caller:simPerson("w"),patient:p,age,
+   open:["Hallo, wir sind zum Totengrund gewandert, mein Mann ist zusammengebrochen."],
+   event:"Es ist sehr heiß, wir sind schon seit Mittag unterwegs. Er ist plötzlich ganz blass geworden und umgekippt. Jetzt liegt er im Schatten und ist wieder ansprechbar, aber ganz verwirrt.",
+   f:{event:"Medizinischer Notfall",count:"1",x:"Nein",a:"Frei",b:"Normal",c:"Blass, schwitzig",d:"Wach, verwirrt",e:"Kollaps, Hitze",psy:"Nein",danger:"nein"},
+   onset:"Vor fünf Minuten.",hist:"Er hat es am Herzen und nimmt Wassertabletten.",danger:"Hier dürfen keine Autos fahren, nur die Kutschen. Bis Wilsede ist es ein Stück.",
+   extra:["Ein Kutscher hält gerade an.","Wasser haben wir keins mehr.","Er fragt immer wieder, wo wir sind."]}}},
+ {id:"rg_heidepark",rg:["hk"],w:0.4,num:"112",loc:"road",months:[4,5,6,7,8,9,10],fixedLoc:{kind:"road",text:"im Heide Park Soltau, an einer Achterbahn",addr:"Heide Park, Soltau",town:"Soltau",lat:53.0245,lng:9.878,facility:"Heide Park Soltau"},mk:()=>{const p=simPerson(),age=rint(12,50);return {rel:"Fahrgäste",caller:simPerson(),patient:p,age,staff:true,
+   open:["Heide Park Soltau, Parkleitstelle. Wir haben eine Achterbahn mit Fahrgästen im Lift stehen."],
+   event:"Der Zug ist im Lifthügel stehen geblieben, etwa 30 Meter hoch, 24 Fahrgäste. Eine Frau im Zug hat Atemnot und Panik. Unser Technikteam kommt nicht an sie heran.",
+   f:{event:"Technische Hilfeleistung",count:"24",trapped:"24",x:"Nein",a:"Frei",b:"Atemnot",c:"Unauffällig",d:"Wach / orientiert",e:"Panikattacke, Atemnot",psy:"Ja",danger:"ja"},
+   trappedText:"Die sitzen alle im Zug fest, über die Wartungstreppe geht es nur zu Fuß und gesichert.",
+   onset:"Seit zehn Minuten.",hist:"",danger:"Die Wartungstreppe ist schmal, man muss sich sichern.",
+   extra:["Unsere Sanitäter sind unten am Lift.","Wir schicken jemanden ans Tor Nord zum Einweisen."]}}},
+ {id:"rg_meyerwerft",rg:["ems"],w:0.4,num:"112",loc:"road",fixedLoc:{kind:"road",text:"auf der Meyer Werft in Papenburg, im Baudock",addr:"Meyer Werft, Papenburg",town:"Papenburg",lat:53.090,lng:7.374,facility:"Meyer Werft"},mk:()=>{const p=simPerson("m"),age=rint(20,60);return {rel:"ein Kollege",caller:simPerson("m"),patient:p,age,staff:true,panic:true,
+   open:["Meyer Werft, Werkschutz. Ein Arbeiter ist im Schiffsrumpf abgestürzt."],
+   event:"Ein Schweißer ist im Neubau von einem Gerüst durch eine Deckluke etwa vier Meter tief gestürzt. Er liegt auf dem Deck darunter, ist ansprechbar, kann die Beine aber nicht richtig bewegen.",
+   f:{event:"Medizinischer Notfall",count:"1",x:"Nein",a:"Frei",b:"Normal",c:"Unauffällig",d:"Wach / orientiert",e:"Sturz ca. 4 m, Rücken",psy:"Nein",danger:"ja"},
+   onset:"Gerade eben.",hist:"Nichts.",danger:"Er liegt tief im Schiff, der Weg dahin geht über Treppen und Luken. Raus geht es nur mit Trage und Kran.",
+   extra:["Unser Werkschutz holt euch am Tor ab.","Der Werksarzt ist schon unterwegs.","Wir haben eine Schleifkorbtrage hier."]}}}
+];
+SIM_CASES.push(...SIM_CASES_REGIO);
+function simRgOk(c){if(!c.rg)return true;if(CUSTOM_SC)return false;const keys=REGION?REGION.areas.map(a=>a.k):["fri","whv"],a=dispatchArea();return c.rg.some(k=>keys.includes(k)&&(a==="beide"||a===k))}
 // v7.64: Einsätze nur im Szenario Hohendorf (Modellbahn): Bahn, Berge, Sägewerk, Hafen, Bundeswehr
 const HOH_SIM_CASES=[
  {id:"hoh_pu_zug",only:"hoh",w:1.2,num:"112",loc:"road",fixedLoc:hohLoc("bahnhof"),mk:()=>{const p=simPerson("m"),age=rint(18,70);return {rel:"ein Mann",caller:simPerson(),patient:p,age,passerby:true,panic:true,
@@ -18456,7 +18570,7 @@ const HOH_SIM_CASES=[
 SIM_CASES.push(...HOH_SIM_CASES);
 // v7.64: Fälle mit only:"…" nur in diesem Szenario; im fiktiven Schwarzwald-Szenario keine Küsten-/Friesland-Fälle
 const HOH_EXCL=/^(whv_|watt_|kite_)|^(tier_schaf|sonnenstich_kind|boat|inkubator_varel|srtw_home)$/;
-function simCaseRegionOk(c){if(c.only)return !!(REGION&&REGION.id===c.only);if(REGION&&REGION.fictional&&HOH_EXCL.test(c.id))return false;return true}
+function simCaseRegionOk(c){if(c.rg&&!simRgOk(c))return false;if(c.only)return !!(REGION&&REGION.id===c.only);if(REGION&&REGION.fictional&&HOH_EXCL.test(c.id))return false;return true}
 // Jahreszeiten auch für bestehende Fälle (Annahmen)
 const SIM_SEASON={swimmer:{months:[5,6,7,8,9],peak:[7,8]},boat:{months:[4,5,6,7,8,9,10],peak:[6,7,8]},tier_hund_eis:{months:[11,12,1,2,3]},hitzschlag:{months:[5,6,7,8,9],peak:[7,8]},
  ph_sting:{months:[5,6,7,8,9,10],peak:[7,8]},anaph:{peak:[7,8,9]},paed_krupp:{peak:[10,11,12,1,2,3]},mani_noro:{peak:[11,12,1,2,3]},co_schwer:{peak:[11,12,1,2,3]},
@@ -18473,7 +18587,7 @@ function simMakeCall0(){
  // Mit KI: bevorzugt ein von der KI frisch erfundener Fall (im Hintergrund vorbereitet)
  if(simAiReady()&&simAiCases.length&&!simMakeCall.noAi){const s=simAiCases.shift();s.created=Date.now();if(s.loc.geo)simGeocode(s);setTimeout(simAiFill,500);return s}
  // Krankentransporte (19222) rufen nicht automatisch an – nur Notrufe 112
- const areaOk=c=>!c.fixedLoc||(REGION?(()=>{const k=areaOfText(`${c.fixedLoc.town||""} ${c.fixedLoc.text||""}`);return !!k&&(dispatchArea()==="beide"||k===dispatchArea())})():dispatchArea()==="beide"||areaOfText(`${c.fixedLoc.town||""} ${c.fixedLoc.text||""}`)===dispatchArea()); // v5.75/v5.77
+ const areaOk=c=>c.rg?simRgOk(c):!c.fixedLoc||(REGION?(()=>{const k=areaOfText(`${c.fixedLoc.town||""} ${c.fixedLoc.text||""}`);return !!k&&(dispatchArea()==="beide"||k===dispatchArea())})():dispatchArea()==="beide"||areaOfText(`${c.fixedLoc.town||""} ${c.fixedLoc.text||""}`)===dispatchArea()); // v5.75/v5.77
  // v6.63: Jahreszeit – z. B. kein Schwimmer in der Nordsee im Winter, kein Eis-Einbruch im Sommer
  const now0=new Date(), cw=c=>c.w*simSeasonW(c,now0)*(c.only?10:1); // v7.64: Umgebungs-Fälle (Hohendorf) deutlich häufiger
  const pool=SIM_CASES.filter(c=>!c.kt&&cw(c)>0&&simCaseRegionOk(c)&&!((SC_FLAGS.noKv||(REGION&&!(db.units||[]).some(u=>u.type==="ÄBD"&&(dispatchArea()==="beide"||REGION_DIST[u.district]===dispatchArea()))))&&c.num==="116117")&&!(CUSTOM_SC&&c.loc==="water")&&areaOk(c)); // eigenes Szenario: keine Wasser-Fälle (keine Gewässerdaten)
