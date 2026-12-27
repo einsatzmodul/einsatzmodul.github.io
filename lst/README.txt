@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.51:
+- Feuerwehr Niedersachsen: 24 weitere FF-Standorte (jetzt 139 mit 435 Fahrzeugen), u. a. Melle und Bramsche (LK Osnabrück), Neustadt am Rübenberge, Burgdorf, Garbsen, Lehrte und Laatzen (Region Hannover) sowie Ortsfeuerwehren in Wolfsburg und Braunschweig.
+- Bremen: Rettungswachen 93 (Hemelinger Hafendamm), 95 (ASB Ritterhude), 96 (DRK Borcherdingstraße), 97 (Heidbleek) und die Malteser-Rettungswache Huchting mit Regel-RTW und Intensivverlegungs-RTW. Die Wachen sind durch die Stadt Bremen belegt; Fahrzeuganzahl und Rufnamen nicht (je 1 RTW angenommen, Rufname aus der Wachennummer abgeleitet).
+- Quelle FF: BOS-Fahrzeuge.info, Wachenseiten (Abruf 27.12.2026), ohne KdoW/MTW. Koordinaten ungefähr.
+
 Version 8.50:
 - Luftrettung ergänzt (in allen Szenarien, auch in bestehenden Speicherständen): Christoph 4 (Hannover, MHH), Christoph 19 (Uelzen), Christoph 30 (Wolfenbüttel), Christoph 44 (Göttingen), Christoph 29 (Hamburg, Bundeswehrkrankenhaus), Christoph Hansa (Hamburg-Boberg, mit Winde), Christoph Europa 2 (Rheine) und ITH Christoph Westfalen (Greven, 24 h).
 - Damit zeigt die Karte 14 Einsatzradius-Kreise. Der Richtwert 60 km entspricht der Angabe der DRF-Stationskarte (etwa 15 Minuten Flugzeit).
