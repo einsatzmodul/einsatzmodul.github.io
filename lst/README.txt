@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.57:
+- Weitere Feuerwehren: Adendorf-Erbstorf und Bleckede (LK Lüneburg), Wittingen, Knesebeck, Radenbeck und Sassenburg-Grußendorf (LK Gifhorn), Elze, Bad Salzdetfurth und Bockenem (LK Hildesheim), Edemissen und Ilsede (LK Peine). RLS Niedersachsen jetzt 198 FF-Standorte.
+- Quelle BOS-Fahrzeuge.info (Abruf 27.12.2026), ohne KdoW/MTW, Koordinaten ungefähr.
+
 Version 8.56:
 - Weitere Feuerwehren: Wunstorf (5 Ortsfeuerwehren), Langenhagen, Isernhagen-Altwarmbüchen, Wedemark-Elze (Region Hannover), Visselhövede (4) und Scheeßel-Hetzwege (LK Rotenburg), Drochtersen (3), Horneburg und Jork-Ladekop (LK Stade).
 - Szenario Bremerhaven: Beverstedt (3) und Hagen im Bremischen (3) im LK Cuxhaven.
