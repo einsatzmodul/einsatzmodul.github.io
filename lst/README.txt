@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.56:
+- Weitere Feuerwehren: Wunstorf (5 Ortsfeuerwehren), Langenhagen, Isernhagen-Altwarmbüchen, Wedemark-Elze (Region Hannover), Visselhövede (4) und Scheeßel-Hetzwege (LK Rotenburg), Drochtersen (3), Horneburg und Jork-Ladekop (LK Stade).
+- Szenario Bremerhaven: Beverstedt (3) und Hagen im Bremischen (3) im LK Cuxhaven.
+- Quelle BOS-Fahrzeuge.info (Abruf 27.12.2026), ohne KdoW/MTW, Koordinaten ungefähr.
+
 Version 8.55:
 - Weitere Feuerwehren: Seevetal (Fleestedt, Hittfeld, Maschen, Lindhorst) und Tostedt (LK Harburg), Bergen und Eversen (LK Celle), Hann. Münden und Duderstadt (LK Göttingen). RLS Niedersachsen jetzt 164 FF-Standorte mit 501 Fahrzeugen.
 - Szenario Bremerhaven: LK Osterholz mit Lilienthal (4 Ortsfeuerwehren), Worpswede (4) und Schwanewede (2); LK Cuxhaven mit Loxstedt (5). Zusammen 29 FF-Standorte.
