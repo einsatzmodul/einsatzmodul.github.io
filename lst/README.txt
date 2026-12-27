@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.46:
+- Weitere Feuerwachen mit belegten Fahrzeugen (BOS-Fahrzeuge.info): Hannover FRW 2, 3 und 5, BF Wolfsburg, BF Salzgitter FuRW 2, BF Hildesheim (inkl. 2. Zug als Stadteinsatzreserve, nur nachrangig), Feuer- und Rettungswache Hameln, OF Hameln, BF Cuxhaven.
+- Korrektur aus v8.44: Hameln hat keine Berufsfeuerwehr, sondern eine Freiwillige Feuerwehr mit hauptberuflicher Wachbereitschaft; Wache entsprechend umbenannt.
+- Noch ohne Feuerwehrfahrzeuge: Salzgitter FuRW 1 (aktuelle Löschfahrzeuge nicht belegt), Braunschweig Feuerwache Süd, Göttingen Feuerwache Klinikum.
+
 Version 8.45:
 - Erste Feuerwehr-Fahrzeuge außerhalb des Nordwestens: Löschzüge der Berufsfeuerwehren Osnabrück (FW 1 und 2), Göttingen (FW 1), Braunschweig (Hauptfeuerwache) und Hannover (FRW 1 und 4), nur die auf BOS-Fahrzeuge.info belegten Fahrzeuge; die Listen sind unvollständig und so gekennzeichnet.
 
