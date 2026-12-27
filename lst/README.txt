@@ -1607,6 +1607,12 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.52:
+- Dienstzeit "Sonnenaufgang bis Sonnenuntergang": wird täglich für den Standort berechnet (Genauigkeit etwa 2 Minuten) und optional auf eine früheste Uhrzeit begrenzt.
+- Eingestellt für Christoph 4, Christoph 19, Christoph 30 und Christoph Europa 2 (frühestens 7 Uhr). Nach Sonnenuntergang gehen sie auf Status 6; ein laufender Einsatz wird zu Ende geflogen.
+- Für Christoph 6, 29, 44 und Hansa sind keine Betriebszeiten belegt, sie bleiben ohne Dienstzeit.
+- Beim Bearbeiten eines solchen Fahrzeugs werden die heutigen Zeiten als feste Uhrzeiten übernommen.
+
 Version 8.51:
 - Feuerwehr Niedersachsen: 24 weitere FF-Standorte (jetzt 139 mit 435 Fahrzeugen), u. a. Melle und Bramsche (LK Osnabrück), Neustadt am Rübenberge, Burgdorf, Garbsen, Lehrte und Laatzen (Region Hannover) sowie Ortsfeuerwehren in Wolfsburg und Braunschweig.
 - Bremen: Rettungswachen 93 (Hemelinger Hafendamm), 95 (ASB Ritterhude), 96 (DRK Borcherdingstraße), 97 (Heidbleek) und die Malteser-Rettungswache Huchting mit Regel-RTW und Intensivverlegungs-RTW. Die Wachen sind durch die Stadt Bremen belegt; Fahrzeuganzahl und Rufnamen nicht (je 1 RTW angenommen, Rufname aus der Wachennummer abgeleitet).

@@ -504,7 +504,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
 <header id="topbar">
  <div class="tb-left">
   <span class="tb-brand"><span class="tb-logo">🚑</span><span class="tb-name">Leitstelle<b>.sim</b></span></span>
-  <span id="versionTag" class="tb-ver">v8.51</span>
+  <span id="versionTag" class="tb-ver">v8.52</span>
   <span id="syncState"></span>
   <a id="deskTag" href="#" onclick="renameDesk();return false" title="Name dieses Platzes (für „offen an …“) – antippen zum Ändern"></a>
  </div>
@@ -4256,6 +4256,11 @@ const DEFAULT_DUTY={
  "84-93-01":{from:"07:00",to:"19:00"},
  "87-83-02":{from:"07:00",to:"19:00"},
  "Northern 06":{from:"08:00",to:"20:00"}, // Tagbereitschaft 08–20 Uhr
+ // v8.51: Tagbetrieb laut Quellen (ADAC-Bilanz 2024: C19/C30 morgens bis Dunkelheit; Christoph 4 laut MHH/doccheck; Christoph Europa 2 frühestens 7 Uhr laut ADAC)
+ "Christoph 4":{sun:true,lat:52.385,lng:9.807},
+ "Christoph 19":{sun:true,lat:52.973,lng:10.533},
+ "Christoph 30":{sun:true,lat:52.153,lng:10.548},
+ "Christoph Europa 2":{sun:true,earliest:"07:00",lat:52.277,lng:7.432},
  "Christoph Weser":{from:"08:00",to:"21:00"},
  "Northern Hoist 4":{from:"08:00",to:"20:00"}, // v7.43: Nutzerangabe // v7.42: 08 Uhr bis Sonnenuntergang, Winter bis 21 Uhr – Ende vereinfacht 21 Uhr
  // DRK Wasserwacht Wangerooge: 15.05.–30.09. (Ende angenommen), täglich 10–18 Uhr
@@ -4265,8 +4270,20 @@ const DUTY_DAYS=["Mo","Di","Mi","Do","Fr","Sa","So"];
 function unitDuty(u){if(u.duty)return u.duty.none?null:u.duty;return DEFAULT_DUTY[u.name]||null}
 function hmToMin(t){const m=String(t||"").match(/^(\d{1,2}):(\d{2})/);return m?Number(m[1])*60+Number(m[2]):null}
 function ddmmToNum(t){const m=String(t||"").match(/^(\d{1,2})\.(\d{1,2})/);return m?Number(m[2])*100+Number(m[1]):null}
+// v8.51: Tagbetrieb Luftrettung – Sonnenaufgang bis Sonnenuntergang (NOAA-Näherung, ±2 min), frühestens duty.earliest
+function sunTimes(date,lat,lng){const rad=Math.PI/180,d0=new Date(date.getFullYear(),date.getMonth(),date.getDate(),12);
+ const n=Math.round((d0-new Date(d0.getFullYear(),0,1,12))/86400000)+1, g=2*Math.PI/365*(n-1);
+ const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+ const dec=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+ const c=(Math.cos(90.833*rad)/(Math.cos(lat*rad)*Math.cos(dec)))-Math.tan(lat*rad)*Math.tan(dec); if(c>1||c<-1)return null;
+ const ha=Math.acos(c)/rad, tz=-d0.getTimezoneOffset();
+ return {rise:Math.round(720-4*(lng+ha)-eq+tz), set:Math.round(720-4*(lng-ha)-eq+tz)}}
+function minToHm(m){m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")}
+function dutyResolve(duty,now=new Date()){if(!duty||!duty.sun)return duty;const s=sunTimes(now,duty.lat||52.6,duty.lng||9.5);if(!s)return {...duty,from:"07:00",to:"19:00"};
+ const e=hmToMin(duty.earliest||"")??0;return {...duty,from:minToHm(Math.max(s.rise,e)),to:minToHm(s.set)}}
 function dutyActive(duty,now=new Date()){
  if(!duty)return true;
+ duty=dutyResolve(duty,now);
  const wd=d=>(d.getDay()+6)%7; // 0=Mo … 6=So
  const days=Array.isArray(duty.days)&&duty.days.length?duty.days:[0,1,2,3,4,5,6];
  const seasonOk=d=>{const a=ddmmToNum(duty.dateFrom),b=ddmmToNum(duty.dateTo);if(a==null||b==null)return true;const md=(d.getMonth()+1)*100+d.getDate();return a<=b?(md>=a&&md<=b):(md>=a||md<=b)};
@@ -4280,6 +4297,7 @@ function dutyActive(duty,now=new Date()){
 }
 function dutyText(duty){
  if(!duty)return "immer im Dienst";
+ if(duty.sun){const r=dutyResolve(duty);return `täglich Sonnenaufgang${duty.earliest?` (frühestens ${duty.earliest})`:""} bis Sonnenuntergang, heute ${r.from}–${r.to} Uhr`}
  const days=Array.isArray(duty.days)&&duty.days.length&&duty.days.length<7?duty.days.map(i=>DUTY_DAYS[i]).join(", "):"täglich";
  return `${days} ${duty.from||"?"}–${duty.to||"?"} Uhr${duty.dateFrom&&duty.dateTo?` (${duty.dateFrom}–${duty.dateTo})`:""}`;
 }
@@ -11786,7 +11804,7 @@ function addUnit(){unitDraft={id:null,org:"",type:"",name:"",opta:"",location:""
 function unitDutyToggleDay(i,on){const d=unitDraft.duty;d.days=d.days.filter(x=>x!==i);if(on)d.days.push(i);d.days.sort()}
 function editUnit(id){
  const u=db.units.find(x=>String(x.id)===String(id)); if(!u)return;
- const du=unitDuty(u);
+ const du=dutyResolve(unitDuty(u));
  unitDraft={id:u.id,org:u.org||"",type:u.type||"",name:u.name||"",opta:u.opta||"",location:u.location||"",crew:String(u.crew??""),skills:u.skills||"",qual:u.qual||"",carry:u.carry||"",towOpta:u.towOpta||"",offroad:u.offroad!=null?!!u.offroad:unitOffroadGuess(u),offroadSrc:u.offroadSrc||"Annahme",winch:heliHasWinch(u),pilots:heliPilots(u),pos:numOk(u.homeLat)&&numOk(u.homeLng)?`${u.homeLat}, ${u.homeLng}`:"",turnoutMin:u.turnoutMin??"",fachgruppe:u.org==="THW"?thwGroup(u).replace(/^Ohne Fachgruppe$/,""):"",
    district:unitDistrict(u),traeger:u.traeger||"",patLying:unitPatCap(u).lying,patSitting:unitPatCap(u).sitting,
    dutyOn:!!du,duty:du?{from:du.from||"07:00",to:du.to||"19:00",days:Array.isArray(du.days)&&du.days.length?[...du.days]:[0,1,2,3,4,5,6],dateFrom:du.dateFrom||"",dateTo:du.dateTo||""}:{from:"07:00",to:"19:00",days:[0,1,2,3,4,5,6],dateFrom:"",dateTo:""}};
