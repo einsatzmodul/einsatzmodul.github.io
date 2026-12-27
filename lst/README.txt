@@ -1607,6 +1607,15 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.54:
+- Simulierte Baustellen sind grundsätzlich aus. Vorhandene simulierte Baustellen werden einmalig entfernt; echte Meldungen der Autobahn GmbH und selbst eingetragene Sperrungen bleiben. Einschalten weiterhin über die Sperrungsliste.
+- Landkreis: Fahrzeuge ohne belegten Kreis werden nicht mehr pauschal „Friesland“ (bzw. dem ersten Kreis des Szenarios) zugeordnet. Reihenfolge: eigener Eintrag, Funkrufname, Standortname, nächster bekannter Ort bis 25 km; sonst „unbekannt“.
+- Hubschrauber haben den Kreis ihres Standorts (z. B. Christoph Hansa Hamburg, Lifeliner 4 Groningen NL). Gespeicherte Hubschrauber mit „Friesland“ werden einmalig korrigiert (außer Christoph 26).
+
+Version 8.53:
+- Feuerwehr: Salzgitter (4 Ortsfeuerwehren), Stadt Cuxhaven (7), Hameln-Pyrmont (Bad Pyrmont, Bad Münder, Hessisch Oldendorf, Fischbeck) und im Szenario Bremerhaven 9 Wehren aus Schiffdorf und Geestland (LK Cuxhaven). Insgesamt 154 FF-Standorte mit 472 Fahrzeugen in der RLS Niedersachsen.
+- Quelle BOS-Fahrzeuge.info (Abruf 27.12.2026), ohne KdoW/MTW, Koordinaten ungefähr.
+
 Version 8.52:
 - Dienstzeit "Sonnenaufgang bis Sonnenuntergang": wird täglich für den Standort berechnet (Genauigkeit etwa 2 Minuten) und optional auf eine früheste Uhrzeit begrenzt.
 - Eingestellt für Christoph 4, Christoph 19, Christoph 30 und Christoph Europa 2 (frühestens 7 Uhr). Nach Sonnenuntergang gehen sie auf Status 6; ein laufender Einsatz wird zu Ende geflogen.

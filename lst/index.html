@@ -504,7 +504,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
 <header id="topbar">
  <div class="tb-left">
   <span class="tb-brand"><span class="tb-logo">🚑</span><span class="tb-name">Leitstelle<b>.sim</b></span></span>
-  <span id="versionTag" class="tb-ver">v8.53</span>
+  <span id="versionTag" class="tb-ver">v8.54</span>
   <span id="syncState"></span>
   <a id="deskTag" href="#" onclick="renameDesk();return false" title="Name dieses Platzes (für „offen an …“) – antippen zum Ändern"></a>
  </div>
@@ -2995,6 +2995,8 @@ if(!db.abV752){db.abV752=true;try{const have=new Set((db.units||[]).map(u=>u.opt
 // v7.51: Fahrzeugtyp korrigiert (GOL: TLF/GTLF/HTLF waren als LF, WLF als LF eingetragen; Ostfriesland: StLF als TLF) – in Spielständen nachziehen (einmalig)
 if(!db.fwTypeV751){db.fwTypeV751=true;try{const m=new Map((defaults.units||[]).filter(u=>u.org==="Feuerwehr"&&u.opta).map(u=>[u.opta,u]));(db.units||[]).forEach(u=>{const d=m.get(u.opta);if(d&&u.org==="Feuerwehr"&&u.type!==d.type&&["LF","TLF","WLF"].includes(u.type)&&["LF","TLF","WLF"].includes(d.type)){u.type=d.type;if(d.crew)u.crew=d.crew}})}catch(e){console.warn(e)}}
 // v7.44: gespeicherter Landkreis „Friesland“, obwohl der Standort woanders liegt (z. B. Hubschrauber, Seenotretter) → richtigstellen (einmalig)
+if(!db.rcSimOffV854){db.rcSimOffV854=true;db.rcSimOn=false;try{db.roadClosures=(db.roadClosures||[]).filter(x=>x&&x.src!=="sim")}catch(e){}} // v8.54: simulierte Baustellen grundsätzlich aus (Nutzerwunsch)
+if(!db.unitDistrictV853){db.unitDistrictV853=true;try{(db.units||[]).forEach(u=>{const hd=HELI_DISTRICT[u.name];if(hd&&u.district==="Friesland"&&hd!=="Friesland")delete u.district})}catch(e){}} // v8.53: Hubschrauber nicht mehr pauschal „Friesland“
 if(!db.unitDistrictV744)setTimeout(()=>{try{let n=0;(db.units||[]).forEach(u=>{if(u.neighborLoan||u.district!=="Friesland")return;const d=districtOfLocation(u.location);if(d&&d!=="Friesland"){u.district=d;n++}});db.unitDistrictV744=true;save()}catch(e){console.warn(e)}},0); // Tabelle steht weiter unten
 // v7.44: alle Hubschrauber transportieren nur liegend (einmalig, auch selbst angelegte)
 if(!db.heliLyingV744){db.heliLyingV744=true;(db.units||[]).forEach(u=>{if(u.org==="Luftrettung"){u.patLying=1;u.patSitting=0}})}
@@ -4989,7 +4991,7 @@ async function rcFetchLive(){
 }
 function rcActive(){
  const now=Date.now();
- const own=(db.roadClosures||[]).filter(x=>x&&(!x.until||x.until>now)&&(x.src!=="sim"||db.rcSimOn!==false));
+ const own=(db.roadClosures||[]).filter(x=>x&&(!x.until||x.until>now)&&(x.src!=="sim"||db.rcSimOn===true));
  return [...own,...(db.rcLiveOn===false?[]:RC_LIVE)];
 }
 // eigenes Gebiet für simulierte Baustellen: Orte des disponierten Bereichs
@@ -5002,7 +5004,7 @@ function rcSimTowns(){
  return out;
 }
 async function rcSimTick(n){
- if(IS_MONITOR||db.rcSimOn===false||typeof fetch!=="function")return;
+ if(IS_MONITOR||db.rcSimOn!==true||typeof fetch!=="function")return;
  if(n===undefined){for(let i=0;i<3;i++)await rcSimTick(i);return}
  const now=Date.now();
  db.roadClosures=(db.roadClosures||[]).filter(x=>!(x.until&&x.until<now-3600000));
@@ -5225,7 +5227,7 @@ function rcListOpen(){
   <div class="muted" style="font-size:13px">Um Vollsperrungen fahren die Fahrzeuge auf einer echten Umleitungsroute herum (Zeit laut Route). Teilsperrungen, Baustellen und Gefahrenstellen bleiben befahrbar und sind Hinweise. Autobahn: ${db.rcLiveOn===false?"aus":RC_LIVE_ERR?esc(RC_LIVE_ERR):RC_LIVE_AT?`live, Stand ${new Date(RC_LIVE_AT).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})} Uhr`:"wird geladen …"}</div>
   <div style="max-height:55vh;overflow:auto;margin:6px 0">${act.length?act.map(row).join(""):`<p class="muted">Keine Sperrungen.</p>`}</div>
   <div class="row" style="gap:6px;flex-wrap:wrap">
-   <button onclick="db.rcSimOn=db.rcSimOn===false;save();rcChanged(false);if(db.rcSimOn!==false)rcSimTick();rcListOpen()">${db.rcSimOn===false?"Simulierte Baustellen an":"Simulierte Baustellen aus"}</button>
+   <button onclick="db.rcSimOn=db.rcSimOn!==true;save();rcChanged(false);if(db.rcSimOn===true)rcSimTick();rcListOpen()">${db.rcSimOn===true?"Simulierte Baustellen aus":"Simulierte Baustellen an"}</button>
    <button onclick="db.rcLiveOn=db.rcLiveOn===false;save();rcFetchLive().then(rcListOpen)">${db.rcLiveOn===false?"Autobahn live an":"Autobahn live aus"}</button>
    <button class="primary" onclick="closeModal()">Schließen</button></div>`);
 }
@@ -5791,7 +5793,7 @@ const LOC_DISTRICT_EXTRA={"Wilhelmshaven":"Wilhelmshaven","Bremen":"Bremen","Bre
  "Groningen (Eelde)":"Drenthe (NL)","Eelde":"Drenthe (NL)","Hannover-Langenhagen":"Region Hannover","Langenhagen":"Region Hannover",
  "Norden-Norddeich":"Aurich","Norddeich":"Aurich","Norden":"Aurich","Juist":"Aurich","Norderney":"Aurich","Baltrum":"Aurich","Borkum":"Leer",
  "Langeoog":"Wittmund","Spiekeroog":"Wittmund","Neuharlingersiel":"Wittmund","Wangerooge":"Friesland","Horumersiel":"Friesland","Hooksiel":"Friesland",
- "Schillig":"Friesland","Dangast":"Friesland","Fedderwardersiel":"Wesermarsch","Sanderbusch (Sande)":"Friesland","Sanderbusch":"Friesland"};
+ "Schillig":"Friesland","Dangast":"Friesland","Wangerland":"Friesland","Sande":"Friesland","Zetel":"Friesland","Friesland":"Friesland","Schortens":"Friesland","Bockhorn":"Friesland","Varel":"Friesland","Jever":"Friesland","Fedderwardersiel":"Wesermarsch","Sanderbusch (Sande)":"Friesland","Sanderbusch":"Friesland"};
 let _locDistMap=null;
 function locDistrictMap(){
  if(_locDistMap)return _locDistMap; const m=new Map();
@@ -5807,20 +5809,26 @@ function districtOfLocation(loc){
  for(const c of cand)if(m.has(c))return m.get(c);
  return null;
 }
+// v8.53: Luftrettung und Nachbarstandorte – Landkreis des Standorts (nicht „Friesland“ als Ersatz)
+const HELI_DISTRICT={"Christoph 26":"Friesland","Lifeliner 4":"Groningen (NL)","Christoph 6":"Bremen","Christoph Weser":"Bremen","Northern 06":"Aurich","Northern 10":"Aurich","Northern Hoist 4":"Aurich",
+ "Christoph Niedersachsen":"Region Hannover","Christoph 4":"Region Hannover","Christoph 19":"Uelzen","Christoph 30":"Wolfenbüttel","Christoph 44":"Göttingen","Christoph 29":"Hamburg","Christoph Hansa":"Hamburg",
+ "Christoph Europa 2":"Steinfurt (NRW)","Christoph Westfalen":"Steinfurt (NRW)"};
 function unitDistrict(u){
  if(u.neighborLoan)return u.homeDistrict||"Nachbarkreis";
  if(u.district)return u.district; // v6.50: im Fahrzeug selbst gewählter Landkreis
+ if(HELI_DISTRICT[u.name])return HELI_DISTRICT[u.name];
  if(CUSTOM_SC)return (SCENARIOS[currentScenarioId]&&SCENARIOS[currentScenarioId].custom&&SCENARIOS[currentScenarioId].custom.district)||"Eigener Kreis";
  const m=String(u.opta||"").match(/^(?:Rettung|Rotkreuz|Akkon|Florian|Pelikan|Johannes|Sama)\s+([A-ZÄÖÜ][\wäöüß-]+)/);
  if(m)return m[1];
  const dl=districtOfLocation(u.location); if(dl)return dl;
- if(REGION){ // v7.56: in anderen Leitstellen nicht „Friesland“, sondern der Kreis des nächsten Ortes bzw. der erste eigene Kreis
-   try{const hp=numOk(u.homeLat)&&numOk(u.homeLng)?[+u.homeLat,+u.homeLng]:(numOk(u.lat)&&numOk(u.lng)?[+u.lat,+u.lng]:null);
-     if(hp){let best=null,bd=1e9;for(const t of (REGION.towns||[])){if(!numOk(t[1]))continue;const d=haversine(hp[0],hp[1],+t[1],+t[2]);if(d<bd){bd=d;best=t}}
-       const ar=best&&REGION.areas.find(a=>a.k===best[3]);if(ar&&bd<25)return ar.district}}catch(e){}
-   return REGION.areas[0].district;
- }
- return "Friesland"; // v7.44
+ // v8.53: sonst über den nächsten bekannten Ort (max. 25 km); ohne Treffer „unbekannt“ statt eines geratenen Kreises
+ try{let hp=numOk(u.homeLat)&&numOk(u.homeLng)?[+u.homeLat,+u.homeLng]:null;
+   if(!hp){const ov=STATION_OVERRIDE[`${u.org}__${u.location}`];if(ov)hp=ov}
+   if(hp&&REGION){let best=null,bd=1e9;for(const t of (REGION.towns||[])){if(!numOk(t[1]))continue;const d=haversine(hp[0],hp[1],+t[1],+t[2]);if(d<bd){bd=d;best=t}}
+     const ar=best&&REGION.areas.find(a=>a.k===best[3]);if(ar&&bd<25)return ar.district}
+   if(hp&&!REGION){if(hp[0]>53.25&&hp[0]<53.82&&hp[1]>7.72&&hp[1]<8.26&&!(hp[0]>53.48&&hp[0]<53.62&&hp[1]>8.02&&hp[1]<8.20))return "Friesland"}
+ }catch(e){}
+ return "unbekannt";
 }
 function loanNeighborUnit(nu){
  const loaned={
