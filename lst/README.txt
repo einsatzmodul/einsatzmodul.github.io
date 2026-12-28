@@ -1607,6 +1607,12 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.61:
+- Bisher dünn besetzte Kreise aufgefüllt: Wolfenbüttel (Cremlingen, Schandelah, Samtgemeinde Elm-Asse mit 8 Ortswehren), Northeim (Bad Gandersheim mit Drehleiter, Altgandersheim, Moringen, weitere Ortswehren), Holzminden (OF Holzminden um LF 20/16, HLF und WLF ergänzt, Neuhaus im Solling), Grafschaft Bentheim (Gildehaus, Neuenhaus, Emlichheim mit GW-Mess, Hoogstede, Ringe, Laar, Schüttorf).
+- RLS Niedersachsen jetzt 255 FF-Standorte mit 678 Fahrzeugen.
+- Messfahrzeuge (GW-Mess) laufen jetzt als GW-Mess statt als allgemeiner GW.
+- Quelle BOS-Fahrzeuge.info (Abruf 28.12.2026), ohne KdoW/MTW, Koordinaten grob.
+
 Version 8.60:
 - LK Cuxhaven (Szenario Bremerhaven) ergänzt: Wurster Nordseeküste (Dorum, Midlum, Wremen, Deichsende), Samtgemeinde Land Hadeln (Otterndorf mit Boot, Cadenberge, Neuhaus/Oste mit RTB, Nordleda), Samtgemeinde Hemmoor (5), Samtgemeinde Börde Lamstedt (4), Geestland (Langen mit Drehleiter, Bad Bederkesa, Debstedt mit WLF, Imsum, Ankelohe). Jetzt 96 FF-Standorte im Szenario.
 - Noch nicht drin: übrige Ortswehren in Geestland (z. B. Köhlen) und Land Hadeln, für die keine Fahrzeuge belegt waren.
