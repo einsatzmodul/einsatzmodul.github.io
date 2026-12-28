@@ -1607,6 +1607,13 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.59:
+- LK Osterholz (Szenario Bremerhaven) Gemeinde für Gemeinde ergänzt: Ritterhude (3), Grasberg (7), Schwanewede (jetzt 9), Osterholz-Scharmbeck (jetzt 9), Lilienthal (jetzt 5), Worpswede (jetzt 6), Samtgemeinde Hambergen (7). Dazu DLRG OG Osterholz-Scharmbeck (GW Taucher, MZB) und THW OV Osterholz-Scharmbeck (GKW 1).
+- OF Osterholz-Scharmbeck um LF 8, HLF 20/13, GW-L2 und den Kreis-Rüstwagen mit Kran ergänzt.
+- Fehler aus v8.58 behoben: StLF wurden pauschal als LF geführt. Jetzt nach Funkrufname: Kennung 2x (z. B. StLF 20/25 Hüttenbusch, STLF Stade) als TLF, sonst LF.
+- Nicht aufgenommen: OF Platjenwerbe (Adresse nicht belegt), OF Lesumstotel-Werschenrege (Fahrzeuge nicht belegt).
+- Quelle BOS-Fahrzeuge.info (Abruf 28.12.2026), ohne KdoW/MTW, Koordinaten grob.
+
 Version 8.58:
 - Kleine Ortsfeuerwehren mit Grundausstattung (TSF, TSF-W, StLF): 28 Standorte in Duderstadt, Seevetal, Bergen, Visselhövede, Bleckede, Wittingen, Sassenburg, Bad Salzdetfurth, Bockenem, Edemissen, Ilsede, Vechelde und Lengede; im Szenario Bremerhaven 8 in Loxstedt, Beverstedt und Hagen im Bremischen.
 - RLS Niedersachsen jetzt 226 FF-Standorte mit 620 Fahrzeugen, Szenario Bremerhaven 43 FF-Standorte.
