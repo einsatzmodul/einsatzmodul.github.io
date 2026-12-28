@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.60:
+- LK Cuxhaven (Szenario Bremerhaven) ergänzt: Wurster Nordseeküste (Dorum, Midlum, Wremen, Deichsende), Samtgemeinde Land Hadeln (Otterndorf mit Boot, Cadenberge, Neuhaus/Oste mit RTB, Nordleda), Samtgemeinde Hemmoor (5), Samtgemeinde Börde Lamstedt (4), Geestland (Langen mit Drehleiter, Bad Bederkesa, Debstedt mit WLF, Imsum, Ankelohe). Jetzt 96 FF-Standorte im Szenario.
+- Noch nicht drin: übrige Ortswehren in Geestland (z. B. Köhlen) und Land Hadeln, für die keine Fahrzeuge belegt waren.
+- Quelle BOS-Fahrzeuge.info (Abruf 28.12.2026), ohne KdoW/MTW, Koordinaten grob.
+
 Version 8.59:
 - LK Osterholz (Szenario Bremerhaven) Gemeinde für Gemeinde ergänzt: Ritterhude (3), Grasberg (7), Schwanewede (jetzt 9), Osterholz-Scharmbeck (jetzt 9), Lilienthal (jetzt 5), Worpswede (jetzt 6), Samtgemeinde Hambergen (7). Dazu DLRG OG Osterholz-Scharmbeck (GW Taucher, MZB) und THW OV Osterholz-Scharmbeck (GKW 1).
 - OF Osterholz-Scharmbeck um LF 8, HLF 20/13, GW-L2 und den Kreis-Rüstwagen mit Kran ergänzt.
