@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.65:
+- Geklärt: 89/44-02 bei Neuenkirchen ist das ausgemusterte LF-KatS (Baujahr 1988); das aktuelle LF 20-KatS (2021) steht in Visbek. Eintrag bleibt nur bei Visbek.
+- Geklärt: Holdorf 30/48-02 ist ein LF 16/12 mit Rettungssatz, von der Wehr als HLF 2 geführt (laut feuerwehr-holdorf.de). Läuft jetzt als HLF.
+- Neu: FF Steinfeld (Oldb) mit zwei HLF 20/16, TLF 24/50, GW-L2 (Fahrzeugliste laut feuerwehr-steinfeld.com und BOS-Fahrzeuge.info), Ortsfeuerwehr Fladderlohausen (TLF 16/24-Tr, LF 8).
+
 Version 8.64:
 - LK Vechta weiter aufgefüllt: Damme mit Kreis-Drehleiter und RW, Osterfeine, Holdorf mit Kreis-WLF, Vörden, Neuenkirchen, Goldenstedt, Bakum, Lüsche.
 - Das LF 89/44-02 wird nur bei Visbek geführt (bei Neuenkirchen widersprüchlich gelistet).
