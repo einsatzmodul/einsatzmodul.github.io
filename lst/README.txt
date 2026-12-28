@@ -1607,6 +1607,12 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.58:
+- Kleine Ortsfeuerwehren mit Grundausstattung (TSF, TSF-W, StLF): 28 Standorte in Duderstadt, Seevetal, Bergen, Visselhövede, Bleckede, Wittingen, Sassenburg, Bad Salzdetfurth, Bockenem, Edemissen, Ilsede, Vechelde und Lengede; im Szenario Bremerhaven 8 in Loxstedt, Beverstedt und Hagen im Bremischen.
+- RLS Niedersachsen jetzt 226 FF-Standorte mit 620 Fahrzeugen, Szenario Bremerhaven 43 FF-Standorte.
+- Korrektur: Staffellöschfahrzeuge (StLF) werden als LF geführt, nicht als TLF.
+- Quelle BOS-Fahrzeuge.info (Abruf 27.12.2026), ohne KdoW/MTW. Koordinaten dieser kleinen Wehren grob (Ortslage), sie werden über die Adresse nachgeschärft.
+
 Version 8.57:
 - Weitere Feuerwehren: Adendorf-Erbstorf und Bleckede (LK Lüneburg), Wittingen, Knesebeck, Radenbeck und Sassenburg-Grußendorf (LK Gifhorn), Elze, Bad Salzdetfurth und Bockenem (LK Hildesheim), Edemissen und Ilsede (LK Peine). RLS Niedersachsen jetzt 198 FF-Standorte.
 - Quelle BOS-Fahrzeuge.info (Abruf 27.12.2026), ohne KdoW/MTW, Koordinaten ungefähr.
