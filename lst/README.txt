@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.64:
+- LK Vechta weiter aufgefüllt: Damme mit Kreis-Drehleiter und RW, Osterfeine, Holdorf mit Kreis-WLF, Vörden, Neuenkirchen, Goldenstedt, Bakum, Lüsche.
+- Das LF 89/44-02 wird nur bei Visbek geführt (bei Neuenkirchen widersprüchlich gelistet).
+- Steinfeld nicht gefunden. Quelle BOS-Fahrzeuge.info (Abruf 28.12.2026), ohne KdoW/MTW, Koordinaten grob.
+
 Version 8.63:
 - Vechta: FF Dinklage (mit Messleitwagen des Kreises) und FF Visbek (mit LF 20-KatS) ergänzt.
 - Heidekreis: Bad Fallingbostel mit Teleskopmast, Bomlitz, Südkampen, Marbostel, Hötzingen, Schneverdingen mit Drehleiter und RW, Munster (nur TLF und RW bekannt).
