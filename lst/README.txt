@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.70:
+- Weitere Wachenadressen: FF Bremen-Neustadt (Seesenthom 4), Neustadt am Rübenberge (Nienburger Straße 31, Postanschrift der Stadtfeuerwehr, Gerätehaus nicht bestätigt), Langenhagen (Konrad-Adenauer-Straße) und Lehrte (Schützenstraße), beide ohne Hausnummer.
+- Quelle je Wache im Fahrzeug vermerkt.
+
 Version 8.69:
 - Ändert sich die Adresse einer Wache (wie in 8.68), wird ihr Standort beim nächsten Start neu gesucht, auch wenn er schon einmal ermittelt war.
 
