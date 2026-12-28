@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.67:
+- Standorte genauer: Wachen ohne Hausnummer (nur Ort oder Name) werden beim Start zuerst als Gebäude gesucht (OpenStreetMap: Feuerwehr bzw. Rettungswache im Ort), aus bis zu 5 Treffern der nächste innerhalb von 6 km. Erst wenn das nichts findet, die Adresse wie bisher.
+- Bisher nur auf die Ortsmitte gesetzte Fahrzeuge werden dabei neu eingeordnet. Die Suche läuft einmal im Hintergrund (etwa 1 Sekunde je Wache) und wird im Gerät gemerkt.
+- Neue Adressen: FF Vörden (Heiligen Wall 12), FF Steinfeld (Bahnhofstraße 38).
+
 Version 8.66:
 - Drohnengruppe LK Vechta bei der FF Steinfeld: GW-Drohne 80/15-01 (VW Amarok) und 80/15-02 (VW Pritsche), laut Unterlage der FF Steinfeld.
 - Feuerwehr-Drohnen werden jetzt auch bei Alarmstichworten alarmiert, die eine DLRG-Drohne anfordern (z. B. Personensuche), wenn sie näher sind.
