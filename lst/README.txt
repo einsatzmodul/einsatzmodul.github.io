@@ -1607,6 +1607,12 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.62:
+- Weitere Kreise aufgefüllt: Helmstedt (Königslutter mit Drehleiter und 5 Ortswehren, Schöningen mit Teleskopmast, Flechtorf, Mackendorf, Groß Sisbeck), Goslar (Bad Harzburg mit RW und ELW 2, Bündheim-Schlewecke, Braunlage mit Drehleiter, Langelsheim, Hahausen, Bredelem, Bodenstein, Ildehausen), Nienburg (Rehburg-Loccum mit 4 Ortswehren), Diepholz (Twistringen mit Drehleiter und 4 Ortswehren, Weyhe mit 3 Ortswehren).
+- RLS Niedersachsen jetzt 285 FF-Standorte mit 746 Fahrzeugen.
+- Teleskopmast (TLK) läuft als Hubrettungsfahrzeug.
+- Quelle BOS-Fahrzeuge.info (Abruf 28.12.2026), ohne KdoW/MTW, Koordinaten grob.
+
 Version 8.61:
 - Bisher dünn besetzte Kreise aufgefüllt: Wolfenbüttel (Cremlingen, Schandelah, Samtgemeinde Elm-Asse mit 8 Ortswehren), Northeim (Bad Gandersheim mit Drehleiter, Altgandersheim, Moringen, weitere Ortswehren), Holzminden (OF Holzminden um LF 20/16, HLF und WLF ergänzt, Neuhaus im Solling), Grafschaft Bentheim (Gildehaus, Neuenhaus, Emlichheim mit GW-Mess, Hoogstede, Ringe, Laar, Schüttorf).
 - RLS Niedersachsen jetzt 255 FF-Standorte mit 678 Fahrzeugen.
