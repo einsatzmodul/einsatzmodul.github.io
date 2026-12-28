@@ -1607,6 +1607,13 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.71:
+- Karte: Wachen mit ungenauem Standort haben einen orange gestrichelten Ring. Ungenau heißt: Standort stammt nur aus Ortsname oder Straße ohne Hausnummer, oder die Suche hat nichts gefunden. Im Popup steht "Standort ungenau, bitte prüfen".
+- Legende unten links zeigt die Anzahl ungenauer Wachen. Antippen schaltet um zwischen "Nur ungenaue zeigen" und "Alle Wachen zeigen".
+- Standort von Hand setzen: Wache antippen, "Standort verschieben", Punkt auf das Gebäude ziehen, loslassen und bestätigen. Alle Fahrzeuge der Wache bekommen den neuen Standort (Fahrzeuge in der Wache werden mitversetzt), die Suche überschreibt ihn nicht mehr. Im Fahrzeug steht "Standort von Hand gesetzt".
+- "Zurücksetzen" im Popup stellt den vorherigen Standort wieder her.
+- Doppelte Quellenvermerke bei einigen Bremer und Osterholzer Wachen entfernt.
+
 Version 8.70:
 - Weitere Wachenadressen: FF Bremen-Neustadt (Seesenthom 4), Neustadt am Rübenberge (Nienburger Straße 31, Postanschrift der Stadtfeuerwehr, Gerätehaus nicht bestätigt), Langenhagen (Konrad-Adenauer-Straße) und Lehrte (Schützenstraße), beide ohne Hausnummer.
 - Quelle je Wache im Fahrzeug vermerkt.
