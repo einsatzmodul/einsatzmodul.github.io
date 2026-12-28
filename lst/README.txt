@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.69:
+- Ändert sich die Adresse einer Wache (wie in 8.68), wird ihr Standort beim nächsten Start neu gesucht, auch wenn er schon einmal ermittelt war.
+
 Version 8.68:
 - 30 Wachen mit Straßenadresse statt nur Ortsname, u. a. Celle, Stade, Uelzen, Verden, Lingen, Helmstedt, Bückeburg, Buxtehude, Bad Harzburg, Braunlage, Langelsheim, Königslutter, Schneverdingen, Dinklage, Visbek, Goldenstedt, Lilienthal, Grasberg, Schwanewede, Hambergen, Bremen-Lehesterdeich, -Farge, -Grambkermoor.
 - Quelle: Branchenverzeichnis ortsdienst.de, ungeprüft (im Fahrzeug vermerkt). Holzminden, Munster, Twistringen, Diepholz nur Straße ohne Hausnummer.

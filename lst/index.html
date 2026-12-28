@@ -504,7 +504,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
 <header id="topbar">
  <div class="tb-left">
   <span class="tb-brand"><span class="tb-logo">🚑</span><span class="tb-name">Leitstelle<b>.sim</b></span></span>
-  <span id="versionTag" class="tb-ver">v8.68</span>
+  <span id="versionTag" class="tb-ver">v8.69</span>
   <span id="syncState"></span>
   <a id="deskTag" href="#" onclick="renameDesk();return false" title="Name dieses Platzes (für „offen an …“) – antippen zum Ändern"></a>
  </div>
@@ -1431,8 +1431,8 @@ async function stationGeoRefine(){
      if(kind){r=pick(await geoQ(`${kind} in ${ort}${/\d{5}|bremen|hamburg/i.test(ort)?"":", "+w[2]}`,5),w,6);if(r)via="Gebäude"}}
    if(!r&&w[5]){const q=/\d{5}|bremen|hamburg/i.test(w[5])?w[5]:`${w[5]}, ${w[2]}`;r=pick(await geoQ(q,1),w)}
    if(!r)continue;
-   for(const u of (db.units||[])){if(u.location!==w[0]||u.geoRefined==="2")continue;const atHome=String(u.status)==="2"&&(!numOk0(u.lat)||haversine(Number(u.lat),Number(u.lng),Number(u.homeLat)||w[3],Number(u.homeLng)||w[4])<0.05);
-     u.homeLat=r[0];u.homeLng=r[1];if(atHome){u.lat=r[0];u.lng=r[1]}u.geoRefined="2";u.verified=String(u.verified||"").replace(" · Standort ungefähr (Ortsmitte)","").replace(/ · Standort per (Adress|Gebäude)suche ermittelt/g,"")+" · Standort per "+via+"suche ermittelt";changed++}}
+   for(const u of (db.units||[])){if(u.location!==w[0]||(u.geoRefined==="2"&&u.geoAddr===A))continue;const atHome=String(u.status)==="2"&&(!numOk0(u.lat)||haversine(Number(u.lat),Number(u.lng),Number(u.homeLat)||w[3],Number(u.homeLng)||w[4])<0.05);
+     u.homeLat=r[0];u.homeLng=r[1];if(atHome){u.lat=r[0];u.lng=r[1]}u.geoRefined="2";u.geoAddr=A;u.verified=String(u.verified||"").replace(" · Standort ungefähr (Ortsmitte)","").replace(/ · Standort per (Adress|Gebäude)suche ermittelt/g,"")+" · Standort per "+via+"suche ermittelt";changed++}}
  if(changed){save();try{if(["karte","fahrzeuge"].includes(currentPage))bgRender(currentPage)}catch(e){}}
 }
 setTimeout(()=>{try{stationGeoRefine()}catch(e){}},6000);
