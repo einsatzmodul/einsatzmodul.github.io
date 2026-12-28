@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.66:
+- Drohnengruppe LK Vechta bei der FF Steinfeld: GW-Drohne 80/15-01 (VW Amarok) und 80/15-02 (VW Pritsche), laut Unterlage der FF Steinfeld.
+- Feuerwehr-Drohnen werden jetzt auch bei Alarmstichworten alarmiert, die eine DLRG-Drohne anfordern (z. B. Personensuche), wenn sie näher sind.
+- Drohnengruppe Nord bei der FF Vechta noch nicht eingetragen: Funkrufname nicht gefunden.
+
 Version 8.65:
 - Geklärt: 89/44-02 bei Neuenkirchen ist das ausgemusterte LF-KatS (Baujahr 1988); das aktuelle LF 20-KatS (2021) steht in Visbek. Eintrag bleibt nur bei Visbek.
 - Geklärt: Holdorf 30/48-02 ist ein LF 16/12 mit Rettungssatz, von der Wehr als HLF 2 geführt (laut feuerwehr-holdorf.de). Läuft jetzt als HLF.
