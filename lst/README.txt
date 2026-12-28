@@ -1610,6 +1610,7 @@ Version 5.05:
 Version 8.60:
 - LK Cuxhaven (Szenario Bremerhaven) ergänzt: Wurster Nordseeküste (Dorum, Midlum, Wremen, Deichsende), Samtgemeinde Land Hadeln (Otterndorf mit Boot, Cadenberge, Neuhaus/Oste mit RTB, Nordleda), Samtgemeinde Hemmoor (5), Samtgemeinde Börde Lamstedt (4), Geestland (Langen mit Drehleiter, Bad Bederkesa, Debstedt mit WLF, Imsum, Ankelohe). Jetzt 96 FF-Standorte im Szenario.
 - Noch nicht drin: übrige Ortswehren in Geestland (z. B. Köhlen) und Land Hadeln, für die keine Fahrzeuge belegt waren.
+- Korrektur: Feuerwehrboote (Otterndorf, Loxstedt-Stotel) als Boot (RTB) statt als Gerätewagen.
 - Quelle BOS-Fahrzeuge.info (Abruf 28.12.2026), ohne KdoW/MTW, Koordinaten grob.
 
 Version 8.59:
