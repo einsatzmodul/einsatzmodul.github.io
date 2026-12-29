@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.72:
+- Genaue Wachenstandorte aus OpenStreetMap: Beim Start lädt die App einmal alle Feuerwachen und Rettungswachen im Gebiet (Overpass-Abfrage) und ordnet jeder Wache ihr Gebäude zu. Bedingung: Der Ortsteilname steht im Gebäudenamen ohne fremde Ortsnamen, oder es gibt im Umkreis von 2,5 km genau ein unbenanntes Feuerwehrhaus. Ein Gebäude, das zu einer anderen Wache besser passt, wird nicht genommen.
+- Im Fahrzeug steht dann "Standort laut OpenStreetMap" mit dem Gebäudenamen. Ergebnis wird 30 Tage im Gerät gemerkt. Für Wachen ohne Treffer läuft danach wie bisher die Adresssuche.
+- Private und HiOrg-KTW-Standorte werden nicht zugeordnet. Von Hand gesetzte Standorte bleiben unberührt.
+
 Version 8.71:
 - Karte: Wachen mit ungenauem Standort haben einen orange gestrichelten Ring. Ungenau heißt: Standort stammt nur aus Ortsname oder Straße ohne Hausnummer, oder die Suche hat nichts gefunden. Im Popup steht "Standort ungenau, bitte prüfen".
 - Legende unten links zeigt die Anzahl ungenauer Wachen. Antippen schaltet um zwischen "Nur ungenaue zeigen" und "Alle Wachen zeigen".

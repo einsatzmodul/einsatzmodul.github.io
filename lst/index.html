@@ -504,7 +504,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
 <header id="topbar">
  <div class="tb-left">
   <span class="tb-brand"><span class="tb-logo">🚑</span><span class="tb-name">Leitstelle<b>.sim</b></span></span>
-  <span id="versionTag" class="tb-ver">v8.71</span>
+  <span id="versionTag" class="tb-ver">v8.72</span>
   <span id="syncState"></span>
   <a id="deskTag" href="#" onclick="renameDesk();return false" title="Name dieses Platzes (für „offen an …“) – antippen zum Ändern"></a>
  </div>
@@ -1423,7 +1423,7 @@ async function stationGeoRefine(){
      if(r!==undefined){cache[k]=r;try{localStorage.setItem("lst-geo-cache",JSON.stringify(cache))}catch(e){}}await new Promise(x=>setTimeout(x,1200))}
    return r};
  const pick=(r,w,max=15)=>{if(!r)return null;const l=Array.isArray(r[0])?r:[r];let b=null,bd=1e9;for(const p of l){const d=haversine(p[0],p[1],w[3],w[4]);if(d<bd){bd=d;b=p}}return bd<=max?b:null};
- for(const w of todo){let r=null,via="Adress";const A=String(w[5]||w[0]);
+ for(const w of todo){if((db.units||[]).filter(u=>u.location===w[0]).every(u=>u.geoRefined==="osm"||u.geoRefined==="manual"))continue;let r=null,via="Adress";const A=String(w[5]||w[0]);
    const noNo=!/\d/.test(A.replace(/\d{5}/,""));
    if(noNo){const m=String(w[0]).match(/^(?:FF|Feuerwehr)\s+(?:SG\s+|Stadt\s+|Gemeinde\s+)?(.+?)\s+OF\s+(.+?)(?:\s*\(.*\))?$/);
      const ort=m?(m[2]===m[1]?m[1]:`${m[2]}, ${m[1]}`):(w[5]?A:A.replace(/^(FF|Freiwillige Feuerwehr|Feuerwehr)\s+/i,"").replace(/\s*\(.*\)$/,"")).replace(/^(Freiwillige Feuerwehr|Feuerwehr)\s+/i,"");
@@ -1431,11 +1431,70 @@ async function stationGeoRefine(){
      if(kind){r=pick(await geoQ(`${kind} in ${ort}${/\d{5}|bremen|hamburg/i.test(ort)?"":", "+w[2]}`,5),w,6);if(r)via="Gebäude"}}
    if(!r&&w[5]){const q=/\d{5}|bremen|hamburg/i.test(w[5])?w[5]:`${w[5]}, ${w[2]}`;r=pick(await geoQ(q,1),w)}
    if(!r)continue;
-   for(const u of (db.units||[])){if(u.location!==w[0]||u.geoRefined==="manual"||(u.geoRefined==="2"&&u.geoAddr===A))continue;const atHome=String(u.status)==="2"&&(!numOk0(u.lat)||haversine(Number(u.lat),Number(u.lng),Number(u.homeLat)||w[3],Number(u.homeLng)||w[4])<0.05);
+   for(const u of (db.units||[])){if(u.location!==w[0]||u.geoRefined==="manual"||u.geoRefined==="osm"||(u.geoRefined==="2"&&u.geoAddr===A))continue;const atHome=String(u.status)==="2"&&(!numOk0(u.lat)||haversine(Number(u.lat),Number(u.lng),Number(u.homeLat)||w[3],Number(u.homeLng)||w[4])<0.05);
      u.homeLat=r[0];u.homeLng=r[1];if(atHome){u.lat=r[0];u.lng=r[1]}u.geoRefined="2";u.geoAddr=A;u.verified=String(u.verified||"").replace(" · Standort ungefähr (Ortsmitte)","").replace(/ · Standort per (Adress|Gebäude)suche ermittelt/g,"")+" · Standort per "+via+"suche ermittelt";changed++}}
  if(changed){save();try{if(["karte","fahrzeuge"].includes(currentPage))bgRender(currentPage)}catch(e){}}
 }
-setTimeout(()=>{try{stationGeoRefine()}catch(e){}},6000);
+// v8.72: Genaue Wachenstandorte aus OpenStreetMap (Overpass): einmal alle Feuerwachen und Rettungswachen im Gebiet laden
+// und jeder Wache das passende Gebäude zuordnen (Name des Ortsteils muss passen, sonst nur ein einziges unbenanntes Haus in 2,5 km).
+// Ergebnis wird im Gerät gemerkt (30 Tage). Danach sucht stationGeoRefine nur noch für die übrigen Wachen per Adresse.
+const OSM_NORM=s=>String(s||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g," ").trim();
+function stationOsmTokens(w){
+ const n=String(w[0]).replace(/\s*\([^)]*\)/g,"");
+ const m=n.match(/^(?:FF|Feuerwehr|BF)\s+(?:SG\s+|Stadt\s+|Gemeinde\s+)?(.+?)\s+OF\s+(.+)$/);
+ let ot,gm;
+ if(m){gm=m[1];ot=m[2]}else{ot=n.replace(/^(FF|BF|Freiwillige Feuerwehr|Feuerwehr|RW|Rettungswache|DRK|ASB|JUH|MHD|Malteser|Johanniter)\s+/ig,"").replace(/^(FF|BF|RW|Rettungswache)\s+/i,"");gm=""}
+ ot=ot.replace(/\b(Zug\s+[IVX\d]+|Schwerpunktfeuerwehr|Stützpunktfeuerwehr|Ortsfeuerwehr|Freiwillige|Feuerwehr|Feuer-|und|Rettungswache|Wache)\b/gi," ");
+ const STOP=new Set(["feuer","feuerwehr","freiwillige","rettung","rettungswache","wache","feuerwache","ortsfeuerwehr","stadt","gemeinde","samtgemeinde","berufsfeuerwehr","hauptberufliche","wachbereitschaft","stuetzpunkt","schwerpunkt"]);
+ const toks=OSM_NORM(ot).split(" ").filter(t=>(t.length>=4||/^\d+$/.test(t))&&!STOP.has(t));
+ return {toks,gm:OSM_NORM(gm)};
+}
+async function stationOsmMatch(){
+ if(!REGION||!Array.isArray(REGION.stations)||IS_MONITOR)return;
+ const todo=REGION.stations.filter(w=>!w[7]);if(!todo.length)return;
+ let la1=90,la2=-90,ln1=180,ln2=-180;todo.forEach(w=>{la1=Math.min(la1,w[3]);la2=Math.max(la2,w[3]);ln1=Math.min(ln1,w[4]);ln2=Math.max(ln2,w[4])});
+ const bb=[la1-.08,ln1-.12,la2+.08,ln2+.12].map(x=>x.toFixed(3)).join(",");
+ const ck="lst-osm-wachen-"+(REGION.id||"x");let data=null;
+ try{const c=JSON.parse(localStorage.getItem(ck)||"null");if(c&&c.bb===bb&&Date.now()-c.t<30*864e5)data=c.d}catch(e){}
+ if(!data){
+   const q=`[out:json][timeout:90];(nwr["amenity"="fire_station"](${bb});nwr["emergency"="ambulance_station"](${bb}););out center tags;`;
+   try{const r=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(q),headers:{"Content-Type":"application/x-www-form-urlencoded"}});
+     const j=await r.json();
+     data=(j.elements||[]).map(e=>{const la=e.lat??(e.center&&e.center.lat),lo=e.lon??(e.center&&e.center.lon);const t=e.tags||{};
+       return [Number(la),Number(lo),t.amenity==="fire_station"?"f":"a",String(t.name||t.official_name||t["name:de"]||t.operator||"")]}).filter(x=>Number.isFinite(x[0])&&Number.isFinite(x[1]));
+     try{localStorage.setItem(ck,JSON.stringify({bb,t:Date.now(),d:data}))}catch(e){}
+   }catch(e){return}
+ }
+ let changed=0;
+ const ST=new Set(["feuer","feuerwehr","freiwillige","rettung","rettungswache","wache","feuerwache","ortsfeuerwehr","feuerwehrhaus","geraetehaus","feuerwehrgeraetehaus","freiwilligen","ortswehr","ortsfeuerwehr","berufsfeuerwehr","hauptwache","ff","bf","drk","asb","juh","mhd","der","die","des","und","in","im","am","an","e","v"]);
+ const plan=[], owner={};
+ for(const w of todo){
+   const fire=w[1]==="Feuerwehr"&&!/^(RW|Rettungswache|Notarzt|NEF)\b/i.test(w[0]), amb=!fire&&/^(RW|Rettungswache)\b|Rettungswache|Rettungszentrum/i.test(w[0]); // private/HiOrg-KTW-Standorte nicht raten
+   if(!fire&&!amb)continue;
+   const {toks,gm}=stationOsmTokens(w);
+   const cand=data.filter(o=>o[2]===(fire?"f":"a")).map(o=>({o,d:haversine(w[3],w[4],o[0],o[1]),n:OSM_NORM(o[3])})).filter(x=>x.d<=8);
+   if(!cand.length)continue;
+   const hasT=(x,t)=>/^\d+$/.test(t)?x.n.split(" ").includes(t):x.n.includes(t);
+   const extra=x=>x.n.split(" ").filter(t=>t&&!ST.has(t)&&!toks.includes(t)&&!(gm&&gm.split(" ").includes(t))).length;
+   const strong=cand.filter(x=>toks.length&&toks.every(t=>hasT(x,t))).map(x=>({...x,e:extra(x)}));
+   strong.forEach(x=>{const k=x.o[0]+","+x.o[1];if(owner[k]===undefined||x.e<owner[k])owner[k]=x.e});
+   const near=cand.filter(x=>x.d<=2.5);
+   plan.push({w,strong,near});
+ }
+ for(const {w,strong,near} of plan){
+   let best=null,how="";
+   const mine=strong.filter(x=>x.e===0||(x.e===owner[x.o[0]+","+x.o[1]]&&x.e===0)); // Gebäude, das zu einer anderen Wache besser passt, nicht nehmen
+   if(mine.length){best=mine.sort((a,b)=>a.e-b.e||a.d-b.d)[0];how="Name passt"}
+   else if(!strong.length&&near.length===1&&!near[0].n){best=near[0];how="einziges Gebäude in der Nähe, ohne Namen"}
+   if(!best)continue;
+   for(const u of (db.units||[])){if(u.location!==w[0]||u.geoRefined==="manual"||(u.geoRefined==="osm"&&u.geoOsm===best.o[0]+","+best.o[1]))continue;
+     const atHome=String(u.status)==="2"&&(!numOk0(u.lat)||haversine(Number(u.lat),Number(u.lng),Number(u.homeLat)||w[3],Number(u.homeLng)||w[4])<0.05);
+     u.homeLat=best.o[0];u.homeLng=best.o[1];if(atHome){u.lat=best.o[0];u.lng=best.o[1]}u.geoRefined="osm";u.geoOsm=best.o[0]+","+best.o[1];
+     u.verified=String(u.verified||"").replace(/ · Standort (ungefähr \(Ortsmitte\)|per (Adress|Gebäude)suche ermittelt|laut OpenStreetMap[^·]*)/g,"").trim()+` · Standort laut OpenStreetMap (${best.o[3]?"„"+best.o[3]+"“, ":""}${how})`;changed++}
+ }
+ if(changed){save();try{if(["karte","fahrzeuge"].includes(currentPage))bgRender(currentPage)}catch(e){}}
+}
+setTimeout(async()=>{try{await stationOsmMatch()}catch(e){}try{stationGeoRefine()}catch(e){}},6000);
 function numOk0(v){return v!==null&&v!==""&&v!==undefined&&Number.isFinite(Number(v))}
 const DEFAULTS_GOL=regionDefaults(REGION_GOL);
 // v8.37: Feuerwehr- und Rettungsleitstelle Bremen (Stadtgemeinde Bremen). Daten: BOS-Fahrzeuge.info (Fahrzeugliste,
@@ -3481,7 +3540,7 @@ function stationIdx(){if(_stIdx&&_stIdx.r===REGION)return _stIdx.m;const m=new M
 function stationApprox(location,units){
  const w=stationIdx().get(location); if(!w||w[7])return false; // nur Wachen aus den Regionsdaten ohne genaue Koordinate
  const A=String(w[5]||w[0]), hasNo=/\d/.test(A.replace(/\d{5}/,""));
- if(units.some(u=>u.geoRefined==="manual"))return false;
+ if(units.some(u=>u.geoRefined==="manual"||u.geoRefined==="osm"))return false;
  if(units.some(u=>u.geoRefined==="2"&&/Gebäudesuche/.test(String(u.verified||""))))return false;
  if(units.some(u=>u.geoRefined==="2"&&/Adresssuche/.test(String(u.verified||""))))return !hasNo; // nur Ort/Straße ohne Nr. gefunden
  return true; // noch nicht gesucht oder nichts gefunden: Startpunkt aus den Daten (grob)
