@@ -504,7 +504,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
 <header id="topbar">
  <div class="tb-left">
   <span class="tb-brand"><span class="tb-logo">🚑</span><span class="tb-name">Leitstelle<b>.sim</b></span></span>
-  <span id="versionTag" class="tb-ver">v8.72</span>
+  <span id="versionTag" class="tb-ver">v8.73</span>
   <span id="syncState"></span>
   <a id="deskTag" href="#" onclick="renameDesk();return false" title="Name dieses Platzes (für „offen an …“) – antippen zum Ändern"></a>
  </div>
@@ -1532,7 +1532,7 @@ const REGION_NN={id:"nn",label:"RLS Niedersachsen",
  areas:[{k:"fri",label:"Friesland",district:"Friesland",rm:3},{k:"whv",label:"Wilhelmshaven",district:"Wilhelmshaven",rm:3},
    {k:"aur",label:"Aurich",district:"Aurich",rm:4},{k:"ler",label:"Leer",district:"Leer",rm:4},{k:"wtm",label:"Wittmund",district:"Wittmund",rm:2},{k:"emd",label:"Emden",district:"Emden",rm:2},
    {k:"ols",label:"Oldenburg",district:"Oldenburg (Stadt)",rm:4},{k:"oll",label:"LK Oldenburg",district:"Oldenburg (Land)",rm:3},{k:"del",label:"Delmenhorst",district:"Delmenhorst",rm:2},
-   {k:"amm",label:"Ammerland",district:"Ammerland",rm:3},{k:"clp",label:"Cloppenburg",district:"Cloppenburg",rm:4},{k:"bra",label:"Wesermarsch",district:"Wesermarsch",rm:2},...REGION_NDS2_DATA.areas],
+   {k:"amm",label:"Ammerland",district:"Ammerland",rm:3},{k:"clp",label:"Cloppenburg",district:"Cloppenburg",rm:4},{k:"bra",label:"Wesermarsch",district:"Wesermarsch",rm:2},...REGION_NDS2_DATA.areas].sort((a,b)=>a.label.localeCompare(b.label,"de")), // v8.73: Bereiche nach dem Alphabet
  stations:[...REGION_OF_DATA.stations,...REGION_GOL_DATA.stations,...REGION_NDS2_DATA.stations],
  towns:[...REGION_OF_DATA.towns,...REGION_GOL_DATA.towns,...REGION_NDS2_DATA.towns,
    // Wilhelmshaven: Orte wie bei den Nachbar-Anfragen der LST Ostfriesland
@@ -5476,10 +5476,16 @@ function notAlarmable(u){return !!u&&((u.manualOnly&&!MANUAL_PICK)||!!u.noAlarm|
 const AREA_KEY="lst-dispatch-area";
 // v5.80: Ein Platz disponiert entweder Friesland oder WHV (kein „beide“ mehr). Die Wahl gilt je Fenster/Tab
 // (sessionStorage), damit ein zweiter Bildschirm bzw. ein zweites Fenster den anderen Bereich übernehmen kann.
-function dispatchArea(){if(REGION){let v="";try{v=sessionStorage.getItem(AREA_KEY+"-"+currentScenarioId)||localStorage.getItem(AREA_KEY+"-"+currentScenarioId)||""}catch(e){}return v==="beide"||REGION.areas.some(a=>a.k===v)?v:REGION.areas[0].k}
+function dispatchDistricts(){ // v8.73: Kreise des gerade disponierten Bereichs
+ const a=dispatchArea();
+ if(REGION){if(a==="beide")return [...new Set([...REGION.areas.map(x=>x.district),...(REGION.includeFri?["Friesland"]:[])])];const ar=REGION.areas.find(x=>x.k===a);return ar?[ar.district]:[]}
+ if(CUSTOM_SC_EARLY()){try{return [unitDistrict({})]}catch(e){return []}}
+ return a==="whv"?["Wilhelmshaven"]:a==="fri"?["Friesland"]:["Friesland","Wilhelmshaven"];
+}
+function dispatchArea(){if(REGION){let v="";try{v=sessionStorage.getItem(AREA_KEY+"-"+currentScenarioId)||localStorage.getItem(AREA_KEY+"-"+currentScenarioId)||""}catch(e){}return v==="beide"||REGION.areas.some(a=>a.k===v)?v:(REGION.id==="nn"?"beide":REGION.areas[0].k)}
  if(SC_BASE!=="fri-whv"||CUSTOM_SC_EARLY())return "beide";try{const v=sessionStorage.getItem(AREA_KEY)||localStorage.getItem(AREA_KEY);return v==="whv"?"whv":"fri"}catch(e){return "fri"}}
 function CUSTOM_SC_EARLY(){return !!((SCENARIOS[currentScenarioId]||{}).custom)}
-function setDispatchArea(v){if(REGION){if(v!=="beide"&&!REGION.areas.some(a=>a.k===v))v=REGION.areas[0].k;try{sessionStorage.setItem(AREA_KEY+"-"+currentScenarioId,v);localStorage.setItem(AREA_KEY+"-"+currentScenarioId,v)}catch(e){};areaSelSync();toast(v==="beide"?"📍 Dieser Platz disponiert alle Bereiche":`📍 Dieser Platz disponiert ${regionAreaLabel(v)}`);render(currentPage);return}
+function setDispatchArea(v){if(REGION){if(v!=="beide"&&!REGION.areas.some(a=>a.k===v))v=REGION.id==="nn"?"beide":REGION.areas[0].k;try{sessionStorage.setItem(AREA_KEY+"-"+currentScenarioId,v);localStorage.setItem(AREA_KEY+"-"+currentScenarioId,v)}catch(e){};areaSelSync();toast(v==="beide"?"📍 Dieser Platz disponiert alle Bereiche":`📍 Dieser Platz disponiert ${regionAreaLabel(v)}`);render(currentPage);return}
  v=v==="whv"?"whv":"fri";try{sessionStorage.setItem(AREA_KEY,v);localStorage.setItem(AREA_KEY,v)}catch(e){};areaSelSync();toast(v==="whv"?"📍 Dieser Platz disponiert Wilhelmshaven":"📍 Dieser Platz disponiert Friesland");render(currentPage)}
 function areaOfText(t){if(REGION)return regionAreaOfText(t);return /wilhelmshaven/i.test(String(t||""))?"whv":"fri"}
 function unitArea(u){if(!u||u.neighborLoan||!["Feuerwehr","Rettungsdienst"].includes(u.org))return null;
@@ -14601,10 +14607,9 @@ function mittel(){
    // v6.86: alle Organisationen erst nach Landkreis/Stadt (einklappbar), dann nach Wache (einklappbar)
    const byDist=true;
    const locKey=u=>byDist?`${unitDistrict(u)}\u0001${u.location||"Sonstige"}`:(u.location||"Sonstige");
-   const homeD=REGION?((REGION.areas.find(a=>a.k===dispatchArea())||REGION.areas[0]).district):"Friesland"; // v7.56
-   const ownD=byDist?(orgUnits.some(u=>!u.neighborLoan&&unitDistrict(u)===homeD)?homeD:unitDistrict(orgUnits.find(u=>!u.neighborLoan)||{})):"";
-   const ownSet=new Set(orgUnits.filter(u=>!u.neighborLoan).map(unitDistrict));
-   const locs=[...new Set(orgUnits.map(locKey))].sort((a,b)=>{const[da,la]=a.split("\u0001"),[db2,lb]=b.split("\u0001");return (da===ownD?0:ownSet.has(da)?1:2)-(db2===ownD?0:ownSet.has(db2)?1:2)||da.localeCompare(db2,"de")||(org==="Feuerwehr"?fwStationSort(la,lb):la.localeCompare(lb,"de"))});
+   // v8.73: Der disponierte Bereich steht oben, danach alle übrigen Kreise nach dem Alphabet (kein fester Vorrang für Friesland)
+   const dispD=new Set(dispatchDistricts());
+   const locs=[...new Set(orgUnits.map(locKey))].sort((a,b)=>{const[da,la]=a.split("\u0001"),[db2,lb]=b.split("\u0001");return (dispD.has(da)?0:1)-(dispD.has(db2)?0:1)||da.localeCompare(db2,"de")||(org==="Feuerwehr"?fwStationSort(la,lb):la.localeCompare(lb,"de"))});
    let lastD=null;
    const locBlocks=locs.map(lk=>{
      const loc=byDist?lk.split("\u0001")[1]:lk, dist=byDist?lk.split("\u0001")[0]:null;
@@ -14612,7 +14617,7 @@ function mittel(){
      const multiD=new Set(orgUnits.map(unitDistrict)).size>1;
      const dKey=`D__${org}__${dist}`, dOpen=mittelOpenLocs.has(dKey);
      const dU=orgUnits.filter(u=>unitDistrict(u)===dist), dFree=dU.filter(u=>["1","2"].includes(String(u.status))).length;
-     const dHead=multiD&&dist!==lastD?`${lastD!==null?"</details>":""}<details class="mittel-dist" ${dOpen?"open":""} ontoggle="mittelToggleLoc(${esc(JSON.stringify(dKey))},this.open)"><summary style="cursor:pointer;font-weight:800;font-size:16px;padding:9px 10px;margin-top:10px;border-bottom:2px solid var(--line)">🗺️ ${/^Region |\(NL\)$/.test(dist)?"":/^(Wilhelmshaven|Oldenburg \(Stadt\)|Emden|Delmenhorst|Bremen|Bremerhaven)$/.test(dist)?"Stadt ":"LK "}${/\(NL\)$/.test(dist)?"Provinz ":""}${esc(String(dist).replace(/ \((Stadt|Land)\)$/,""))}${loanD?` <small class="muted">(Nachbarkreis – ausgeliehen)</small>`:""} <span class="muted" style="font-weight:600;font-size:12px">· ${dU.length} Fahrzeug${dU.length===1?"":"e"} · ${dFree} frei</span></summary>`:""; if(multiD)lastD=dist;
+     const dHead=multiD&&dist!==lastD?`${lastD!==null?"</details>":""}<details class="mittel-dist" ${dOpen?"open":""} ontoggle="mittelToggleLoc(${esc(JSON.stringify(dKey))},this.open)"><summary style="cursor:pointer;font-weight:800;font-size:16px;padding:9px 10px;margin-top:10px;border-bottom:2px solid var(--line)">🗺️ ${/^Region |\(NL\)$/.test(dist)?"":/^(Wilhelmshaven|Oldenburg \(Stadt\)|Emden|Delmenhorst|Bremen|Bremerhaven|Hamburg|Braunschweig|Salzgitter|Wolfsburg|Osnabrück \(Stadt\)|Cuxhaven \(Stadt\))$/.test(dist)?"Stadt ":"LK "}${/\(NL\)$/.test(dist)?"Provinz ":""}${esc(String(dist).replace(/ \((Stadt|Land)\)$/,""))}${loanD?` <small class="muted">(Nachbarkreis – ausgeliehen)</small>`:""} <span class="muted" style="font-weight:600;font-size:12px">· ${dU.length} Fahrzeug${dU.length===1?"":"e"} · ${dFree} frei</span></summary>`:""; if(multiD)lastD=dist;
      const rows=geoSortUnits(orgUnits.filter(u=>locKey(u)===lk));
      // Feuerwehr/Rettungsdienst: jede Wache als einklappbarer Reiter (Stand je Gerät gemerkt)
      const fold=true; // v6.86: jede Wache einklappbar (alle Organisationen)
@@ -15210,7 +15215,7 @@ function isBuiltinAao(id){const s=String(id);return LINKED_AAO_IDS.has(s)||(/^wh
 // Zu jeder Standard-AAO gibt es eine WHV-Fassung (ID „whv-<id>“), einzeln bearbeitbar. Bei einem Einsatz
 // in Wilhelmshaven gilt die WHV-Fassung, sonst die Friesland-Fassung. Wasser-AAOs: BF statt DLRG.
 let AAO_AREA_CTX=null;
-function callAreaOf(c){if(REGION&&c){const d=regionDistrictOfText(c.geocodedAddress);if(d&&REGION_DIST[d])return REGION_DIST[d];return areaOfText(`${c.location||""} ${c.geocodedAddress||""}`)||regionAreaOfPoint(c.lat,c.lng)||REGION.areas[0].k}
+function callAreaOf(c){if(REGION&&c){const d=regionDistrictOfText(c.geocodedAddress);if(d&&REGION_DIST[d])return REGION_DIST[d];return areaOfText(`${c.location||""} ${c.geocodedAddress||""}`)||regionAreaOfPoint(c.lat,c.lng)||(dispatchArea()!=="beide"?dispatchArea():REGION.areas[0].k)}
  if(SC_BASE!=="fri-whv"||CUSTOM_SC_EARLY()||!c)return "fri";return /wilhelmshaven/i.test(`${c.location||""} ${c.geocodedAddress||""}`)?"whv":"fri"}
 function whvAaoVariant(base){
  const v=JSON.parse(JSON.stringify(base)), water=(base.rules&&base.rules.event==="Person im Wasser")||(base.units||[]).some(x=>x.org==="DLRG"&&/^(RTB|GW Wasserrettung)$/.test(x.type))||String(base.id)==="19";

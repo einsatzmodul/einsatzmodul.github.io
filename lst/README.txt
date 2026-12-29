@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.73:
+- Fahrzeuge: Der gerade disponierte Bereich steht oben, danach alle übrigen Kreise und Städte nach dem Alphabet. Friesland hat keinen festen Vorrang mehr.
+- RLS Niedersachsen: Bereichsauswahl nach dem Alphabet; ohne eigene Auswahl disponiert der Platz jetzt alle Bereiche (bisher Friesland). Einsätze, deren Bereich nicht erkennbar ist, fallen auf den gewählten Bereich statt auf Friesland.
+- Braunschweig, Salzgitter, Wolfsburg, Osnabrück, Cuxhaven und Hamburg werden als "Stadt" statt "LK" überschrieben.
+
 Version 8.72:
 - Genaue Wachenstandorte aus OpenStreetMap: Beim Start lädt die App einmal alle Feuerwachen und Rettungswachen im Gebiet (Overpass-Abfrage) und ordnet jeder Wache ihr Gebäude zu. Bedingung: Der Ortsteilname steht im Gebäudenamen ohne fremde Ortsnamen, oder es gibt im Umkreis von 2,5 km genau ein unbenanntes Feuerwehrhaus. Ein Gebäude, das zu einer anderen Wache besser passt, wird nicht genommen.
 - Im Fahrzeug steht dann "Standort laut OpenStreetMap" mit dem Gebäudenamen. Ergebnis wird 30 Tage im Gerät gemerkt. Für Wachen ohne Treffer läuft danach wie bisher die Adresssuche.
