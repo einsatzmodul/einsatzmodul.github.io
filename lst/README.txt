@@ -1607,6 +1607,12 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.74:
+- Sachliche Darstellung (ohne Emojis) gilt jetzt auch für Fahrzeug-, Anrufer- und Nachbar-Links. Bisher wurden Emojis dort noch angezeigt.
+- Zusätzlich entfernt: die Knopf-Symbole ✕, ↺, ↩, ↳ und ⌫. Knöpfe, die nur aus einem Symbol bestanden, zeigen ein Wort (z. B. Löschen, Bearbeiten, Entfernen).
+- Meldungsfenster (Hinweis, Rückfrage) und Seitentitel ebenfalls ohne Emojis.
+- Unverändert: Navigationspfeile im Fahrzeug-Navi, Statuspunkte, Häkchen in Auswahlfeldern, Aufklapp-Dreiecke und Pfeile im Fließtext.
+
 Version 8.73:
 - Fahrzeuge: Der gerade disponierte Bereich steht oben, danach alle übrigen Kreise und Städte nach dem Alphabet. Friesland hat keinen festen Vorrang mehr.
 - RLS Niedersachsen: Bereichsauswahl nach dem Alphabet; ohne eigene Auswahl disponiert der Platz jetzt alle Bereiche (bisher Friesland). Einsätze, deren Bereich nicht erkennbar ist, fallen auf den gewählten Bereich statt auf Friesland.

@@ -504,7 +504,7 @@ html.vt-dv body,#vehicleTerminal.dv{background:#000!important;color:#f1f5f9}
 <header id="topbar">
  <div class="tb-left">
   <span class="tb-brand"><span class="tb-logo">🚑</span><span class="tb-name">Leitstelle<b>.sim</b></span></span>
-  <span id="versionTag" class="tb-ver">v8.73</span>
+  <span id="versionTag" class="tb-ver">v8.74</span>
   <span id="syncState"></span>
   <a id="deskTag" href="#" onclick="renameDesk();return false" title="Name dieses Platzes (für „offen an …“) – antippen zum Ändern"></a>
  </div>
@@ -2656,35 +2656,40 @@ function uiPlain(){return true} // v8.03: immer sachlich – Symbol-Darstellung 
 try{localStorage.removeItem("lst-ui")}catch(e){}
 function uiToggle(){} // v8.03: entfällt
 const EMOJI_RE=/(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\u20E3|\p{Emoji_Modifier})*(?:\u200D(?:\p{Extended_Pictographic})(?:\uFE0F)*)*\uFE0F?/gu;
-const EMOJI_TEST=/\p{Extended_Pictographic}|\p{Regional_Indicator}/u;
-function plainText(t){return t.replace(EMOJI_RE,"").replace(/\uFE0F/g,"").replace(/[ \t]{2,}/g," ").replace(/^\s+(?=\S)/,m=>m.includes("\n")?m:"")}
+const EMOJI_TEST=/\p{Extended_Pictographic}|\p{Regional_Indicator}|[✕✖↺↻↩↪↳⌫]/u;
+const SYM_EXTRA_RE=/[✕✖↺↻↩↪↳⌫]\uFE0F?/g; // v8.74: auch diese Knopf-Symbole sachlich (Pfeile im Fließtext, ● und ✓ bleiben)
+const SYM_WORD=[[/🗑/,"Löschen"],[/✏/,"Bearbeiten"],[/[✕✖]/,"Entfernen"],[/⌫/,"Löschen"],[/📍/,"Karte"],[/📵/,"Auflegen"],[/[📞☎]/,"Anrufen"],[/🔇/,"Ton aus"],[/[🔊🔈]/,"Ton an"],[/[▶⏵]/,"Start"],[/⏸/,"Pause"],[/🔑/,"Token"],[/🏷/,"Fächer"],[/🟢/,"grün"],[/🟡/,"gelb"],[/🔴/,"rot"],[/🩺/,"Quali"],[/👁/,"Ausblenden"],[/🚫/,"Einblenden"],[/⌨/,"Tastatur"],[/📥/,"Laden"],[/😱/,"aufgeregt"],[/🔄/,"Neu laden"]];
+function plainText(t){return t.replace(EMOJI_RE,"").replace(SYM_EXTRA_RE,"").replace(/\uFE0F/g,"").replace(/[ \t]{2,}/g," ").replace(/^\s+(?=\S)/,m=>m.includes("\n")?m:"")}
 function plainify(root){
  if(!root||!uiPlain())return;
- const skip=el=>el&&el.closest&&el.closest("textarea,input,script,style,.leaflet-tile-pane"); // v8.03: auch Auswahllisten sachlich, keine Ausnahmen mehr
+ const skip=el=>el&&el.closest&&el.closest("textarea,input,script,style,.leaflet-tile-pane,[data-sym]"); // v8.74: [data-sym] = Navigationspfeile bleiben
  const w=document.createTreeWalker(root.nodeType===3?root.parentNode:root,NodeFilter.SHOW_TEXT,null);
- const touched=new Set(); let n;
+ const touched=new Map(); let n;
  while((n=w.nextNode())){
    if(!EMOJI_TEST.test(n.nodeValue)||skip(n.parentElement))continue;
-   const nv=plainText(n.nodeValue); if(nv!==n.nodeValue){n.nodeValue=nv;touched.add(n.parentElement)}
+   const ov=n.nodeValue,nv=plainText(ov); if(nv!==ov){n.nodeValue=nv;touched.set(n.parentElement,(touched.get(n.parentElement)||"")+ov)}
  }
- // Knöpfe, die nur aus einem Symbol bestanden: Kurztitel anzeigen
- for(const el of touched){
+ // Knöpfe, die nur aus einem Symbol bestanden: Kurztitel bzw. ein passendes Wort anzeigen
+ for(const [el,ov] of touched){
    const b=el&&el.closest&&el.closest("button,a,.tb-btn");
-   if(b&&!b.textContent.trim()&&b.title){b.textContent=plainText(b.title).split(/:| – |\(/)[0].trim().slice(0,22)||"•"}
+   if(b&&!b.textContent.trim()){const t=b.title?plainText(b.title).split(/:| – |\(/)[0].trim().slice(0,22):"";const sw=SYM_WORD.find(x=>x[0].test(ov));b.textContent=t||(sw?sw[1]:"OK")}
  }
  if(root.querySelectorAll){root.querySelectorAll("[title]").forEach(e=>{if(EMOJI_TEST.test(e.title))e.title=plainText(e.title).trim()});root.querySelectorAll("[placeholder]").forEach(e=>{if(EMOJI_TEST.test(e.placeholder))e.placeholder=plainText(e.placeholder).trim()});root.querySelectorAll("input[type=button],input[type=submit]").forEach(e=>{if(EMOJI_TEST.test(e.value))e.value=plainText(e.value).trim()})}
 }
-if(!isTerminalLink){
- document.documentElement.setAttribute("data-ui",uiPlain()?"plain":"bunt");
- if(uiPlain()){
-   let pend=false; const q=new Set();
-   const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")q.add(m.target.parentElement);else m.addedNodes.forEach(x=>q.add(x.nodeType===3?x.parentElement:x))}
-     if(!pend){pend=true;queueMicrotask(()=>{pend=false;const list=[...q];q.clear();mo.disconnect();try{list.forEach(x=>x&&x.isConnected&&plainify(x))}finally{mo.observe(document.body,{childList:true,subtree:true,characterData:true})}})}});
-   const start=()=>{plainify(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true})};
-   if(document.body)start();else document.addEventListener("DOMContentLoaded",start);
- }
+function plainStart(){ // v8.74: gilt auch für Fahrzeug-, Anrufer- und Nachbar-Links
+ document.documentElement.setAttribute("data-ui","plain");
+ let pend=false; const q=new Set();
+ const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")q.add(m.target.parentElement);else m.addedNodes.forEach(x=>q.add(x.nodeType===3?x.parentElement:x))}
+   if(!pend){pend=true;queueMicrotask(()=>{pend=false;const list=[...q];q.clear();mo.disconnect();try{list.forEach(x=>x&&x.isConnected&&plainify(x))}finally{mo.observe(document.body,{childList:true,subtree:true,characterData:true})}})}});
+ const start=()=>{plainify(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true})};
+ if(document.body)start();else document.addEventListener("DOMContentLoaded",start);
+ // Meldungsfenster und Seitentitel ebenfalls ohne Symbole
+ try{const A=window.alert.bind(window),C=window.confirm.bind(window),P=window.prompt.bind(window);
+   window.alert=m=>A(plainText(String(m??"")));window.confirm=m=>C(plainText(String(m??"")));window.prompt=(m,d)=>P(plainText(String(m??"")),d)}catch(e){}
+ try{const t=document.querySelector("title");if(t)new MutationObserver(()=>{if(EMOJI_TEST.test(document.title))document.title=plainText(document.title).trim()}).observe(t,{childList:true,characterData:true,subtree:true});if(EMOJI_TEST.test(document.title))document.title=plainText(document.title).trim()}catch(e){}
 }
-else{
+if(uiPlain())plainStart();
+if(isTerminalLink){
  // Terminal-Links (Fahrzeug/Nachbar/Anrufer) zeigen weder Szenario- noch Geräte-Umschalter an.
  document.getElementById("deviceSwitchLink")?.remove();
  document.getElementById("monitorLink")?.remove();
@@ -14140,7 +14145,7 @@ function naviStepText(st){
   default:return dir.charAt(0).toUpperCase()+dir.slice(1)+n;
  }
 }
-function naviArrow(st){if(!st)return "↑";if(st.type==="arrive")return "🏁";if(/roundabout|rotary/.test(st.type))return "⟳";return NAVI_ARROW[st.modifier||"straight"]||"↑"}
+function naviArrow(st){if(!st)return "↑";if(st.type==="arrive")return "Ziel";if(/roundabout|rotary/.test(st.type))return "⟳";return NAVI_ARROW[st.modifier||"straight"]||"↑"}
 function naviFmtDist(m){return m>=1000?(m/1000).toFixed(m>=10000?0:1).replace(".",",")+" km":(m>=100?Math.round(m/50)*50:Math.max(0,Math.round(m/10)*10))+" m"}
 function naviSay(t){if(!NAV.voice||typeof speechSynthesis==="undefined")return;try{const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=1.05;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function naviLineDist(p,a,b){ // Meter von p zur Strecke a–b, plus Anteil t
@@ -14248,11 +14253,11 @@ function naviGroundRender(){
    if(NAV.route.straight&&!arrived){ // v5.71: ohne Straßenroute – Pfeil zeigt zum Ziel, Entfernung Luftlinie
      const mp=from||P.p, brg=naviBearing(mp,[tgt.lat,tgt.lng]), hd=vehicleNaviGps&&vehicleNaviGps[2]!=null&&!NAV.sim?vehicleNaviGps[2]:(NAV.head||0), rel=((brg-hd)%360+360)%360;
      const km=haversine(mp[0],mp[1],tgt.lat,tgt.lng), dir=["Norden","Nordosten","Osten","Südosten","Süden","Südwesten","Westen","Nordwesten"][Math.round(brg/45)%8];
-     ban.innerHTML=`<div style="font-size:48px;line-height:1;width:56px;text-align:center;transform:rotate(${Math.round(rel)}deg)">⬆</div><div style="min-width:0"><div style="font-size:30px;font-weight:900;line-height:1.1">${naviFmtDist(km*1000)}</div><div style="font-size:16px;font-weight:600">Luftlinie Richtung ${dir}${NAV.noRoute?" · ohne Route":""}</div></div>`;
+     ban.innerHTML=`<div data-sym="1" style="font-size:48px;line-height:1;width:56px;text-align:center;transform:rotate(${Math.round(rel)}deg)">⬆</div><div style="min-width:0"><div style="font-size:30px;font-weight:900;line-height:1.1">${naviFmtDist(km*1000)}</div><div style="font-size:16px;font-weight:600">Luftlinie Richtung ${dir}${NAV.noRoute?" · ohne Route":""}</div></div>`;
      then.style.display="none";
    }else{
    ban.innerHTML=arrived?`<div style="font-size:44px;line-height:1">🏁</div><div><div style="font-size:24px;font-weight:900">Ziel erreicht</div><div style="font-size:14px">${esc(tgt.label)}${tgt.kind==="einsatz"?" – Status 4 drücken":tgt.kind==="klinik"?" – Status 8 drücken":""}</div></div>`
-    :`<div style="font-size:52px;line-height:1;font-weight:900;width:56px;text-align:center">${naviArrow(P.next)}</div><div style="min-width:0"><div style="font-size:30px;font-weight:900;line-height:1.1">${naviFmtDist(P.toNext)}</div><div style="font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(naviStepText(P.next))}</div></div>`;
+    :`<div data-sym="1" style="font-size:52px;line-height:1;font-weight:900;width:56px;text-align:center">${naviArrow(P.next)}</div><div style="min-width:0"><div style="font-size:30px;font-weight:900;line-height:1.1">${naviFmtDist(P.toNext)}</div><div style="font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(naviStepText(P.next))}</div></div>`;
    if(P.after&&!arrived&&P.toNext<400){then.style.display="block";then.textContent=`danach: ${naviStepText(P.after)}`}else then.style.display="none";
    // Sprachansage
    const sid=String(P.next.idx);
