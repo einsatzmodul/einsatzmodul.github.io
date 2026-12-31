@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.07:
+- LK Schaumburg: 3 KdoW und 2 MTW Rinteln, MTW Krankenhagen, Wennenkamp, Steinbergen, Uchtdorf nachgetragen.
+- LK Harburg: MTW Hittfeld; Heidekreis: KdoW und MTW Bomlitz, MTF und KdoW (Drohne) Walsrode; LK Uelzen: MTW Brockhöfe/Lintzel, Bad Bevensen.
+- Neu: OF Möllenbeck, Strücken (Rinteln), Kirchboitzen (Walsrode), Höver, Hohenbünstorf, Himbergen (Bevensen-Ebstorf).
+
 Version 9.06:
 - LK Northeim: KdoW SBM, KdoW BvD/OBM und MTW Bad Gandersheim, MTW Altgandersheim, Seboldshausen, Hillerse, Hammenstedt nachgetragen.
 - LK Celle: MTW Hermannsburg und Baven; LK Lüchow-Dannenberg: MTW Clenze.
