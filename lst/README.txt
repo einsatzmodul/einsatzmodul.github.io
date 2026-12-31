@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.89:
+- Neu: Elbtalaue Dannenberg u.a. 7 OF; Seevetal Hoersten, Meckelfeld, Moor; Buxtehude Immenbeck; Bad Muender 6 OF.
+
 Version 9.88:
 - Neu: Amt Neuhaus Kaarssen, Sumte, Tripkau, Wehningen, Haar; Hameln Unsen, Hilligsfeld, Afferde.
 
