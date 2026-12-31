@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.24:
+- LK Vechta: MTW Damme und Bakum, MTF und MZF Steinfeld.
+- LK Diepholz: MTW und MZF Twistringen.
+- LK Lüneburg: MTW Adendorf und Erbstorf.
+
 Version 9.23:
 - MTW/MTF bei den Schwerpunktfeuerwehren Winsen (Luhe), Ritterhude und Hitzacker.
 - Neu: OF Groß Heide (SG Elbtalaue) mit MTW.
