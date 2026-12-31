@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.60:
+- Neu Region Hannover: Seelze (6 OF), Ronnenberg (5), Hemmingen (4), Sehnde (6).
+
 Version 9.59:
 - Neu: SG Hankensbuettel (8 OF), SG Boldecker Land (5), SG Papenteich (7), Brome-Hoitlingen. Korrektur: MTW Brechtorf 17/17-34 entfernt (a.D.).
 
