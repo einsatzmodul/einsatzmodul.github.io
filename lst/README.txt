@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.93:
+- Region Hannover: MTW/MZF bzw. KdoW nachgetragen für Langenhagen, Garbsen Wache 2, Neustadt (Mariensee, Eilvese, Wulfelade, Laderholz), Uetze (Dollbergen, Dedenhausen).
+- 13 weitere Ortsfeuerwehren neu: Langenhagen (Engelbostel, Schulenburg, Godshorn, Kaltenweide mit ELW 2, Krähenwinkel mit Boot), Garbsen (Meyenfeld, Heitlingen, Frielingen, Schloß Ricklingen, Osterwald Unterende mit GW-Dekon P), Neustadt (Suttorf, Bordenau, Helstorf).
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026).
+
 Version 8.92:
 - Region Hannover: KdoW/MTW/MZF für 31 bestehende Ortsfeuerwehren nachgetragen (Burgdorf, Neustadt a. Rbge., Wedemark, Wunstorf, Lehrte, Springe, Pattensen, Isernhagen, Garbsen).
 - 43 weitere Ortsfeuerwehren der Region Hannover neu, u. a. Lehrte (Arpke, Immensen, Sievershausen, Kolshorn, Steinwedel, Aligse, Röddensen), Neustadt (Mardorf, Schneeren, Basse, Borstel, Niedernstöcken), Wedemark (Brelingen, Meitze, Wennebostel, Berkhof), Wunstorf (Idensen, Blumenau, Kolenfeld, Mesmerode), Springe, Pattensen, Uetze, Isernhagen, Burgwedel, Garbsen, Burgdorf.
