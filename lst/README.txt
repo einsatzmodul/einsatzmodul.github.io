@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.32:
+- Neu: Hildesheim OF Sorsum (2), Bockenem OF Bockenem (5), Volkersheim, Bültum, Hary.
+
 Version 10.31:
 - Neu: Schladen-Werla OF Werlaburgdorf (3). Ergänzt: Elze OF Elze SW 2000 KatS, GW-G2.
 
