@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.04:
+- Neu: SG Wathlingen OF Wathlingen/Nienhagen/Adelheidsdorf/Großmoor; SG Tostedt 9 OF (Heidenau, Otter, Todtglüsingen, Wistedt, Kampen, Bötersheim, Dohren, Kakenstorf, Todtshorn).
+
 Version 10.03:
 - Neu: Nordhorn GH Klausheide; Eschede OF Scharnhorst/Endeholz/Höfer; Hambühren GH Wildpfad und OF Oldau.
 
