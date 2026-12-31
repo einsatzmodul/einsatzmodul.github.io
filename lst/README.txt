@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.71:
+- LK Vechta: OF Borringhausen (MTW) neu, UTV Visbek und Goldenstedt ergaenzt.
+
 Version 9.70:
 - Neu Braunschweig: OF Watenbuettel, Timmerlah, Voelkenrode, Stiddien, Riddagshausen, Stoeckheim. Cuxhaven: GW-L2 Sahlenburg, TSF-W Luedingworth und Duhnen-Stickenbuettel. Waggum: MTF 09/17-25 entfernt (widerspruechliche Quellen).
 
