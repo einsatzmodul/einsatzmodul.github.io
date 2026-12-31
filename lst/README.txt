@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.05:
+- Neu (LK Harburg): SG Hollenstedt 5 OF, SG Hanstedt 9 OF, Rosengarten 8 OF, SG Salzhausen 7 OF.
+
 Version 10.04:
 - Neu: SG Wathlingen OF Wathlingen/Nienhagen/Adelheidsdorf/Großmoor; SG Tostedt 9 OF (Heidenau, Otter, Todtglüsingen, Wistedt, Kampen, Bötersheim, Dohren, Kakenstorf, Todtshorn).
 
