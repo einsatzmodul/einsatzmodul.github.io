@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.25:
+- Neu: Langelsheim OF Lutter (5), Wolfshagen im Harz (3), Nauen, Neuwallmoden; Kalefeld OF Wiershausen.
+
 Version 10.24:
 - Neu: Dassel OF Lauenberg, Sievershausen, Lüthorst; Liebenburg OF Othfresen (6).
 
