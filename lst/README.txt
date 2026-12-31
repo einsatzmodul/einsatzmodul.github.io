@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.90:
+- Region Hannover: alle acht Ortsfeuerwehren von Gehrden (OF Gehrden mit Drehleiter und RW).
+- Nienburg (Weser): Winzlar, Heemsen, Rohrsen, Anderten, Haßbergen, Wendenborstel.
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026), ohne KdoW/MTW/MZF.
+
 Version 8.89:
 - Vechta: Lutten, Rechterfeld (neues Gerätehaus 2025, Adresse noch ohne Hausnummer).
 - Landkreis Cuxhaven: Großenhain, Köhlen (mit HLF), Schwegen.
