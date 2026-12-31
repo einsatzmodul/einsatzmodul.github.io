@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.72:
+- Neu LK Rotenburg (Wuemme): Scheessel 6 OF, SG Zeven OF Zeven, Gnarrenburg 7 OF.
+
 Version 9.71:
 - LK Vechta: OF Borringhausen (MTW) neu, UTV Visbek und Goldenstedt ergaenzt.
 
