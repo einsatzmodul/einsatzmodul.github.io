@@ -1607,6 +1607,12 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.85:
+- Peine: Röhrse, Schwicheldt, Eixe, Schmedenstedt, Essinghausen, Berkum.
+- Verden: Eissel (mit Boot), Döhlbergen-Rieda, Hönisch-Hutbergen, Thedinghausen (mit GW-Rüst), Kirchlinteln.
+- Harburg: Stöckte, Laßrönne (mit Rettungsboot), Bahlburg, Rottorf, Sangenstedt.
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026), ohne KdoW/MTW/MTF.
+
 Version 8.84:
 - Stadt Göttingen: neun Ortsfeuerwehren der FF neu (u. a. Weende, Grone mit CBRN-Erkunder, Geismar, Holtensen).
 - Stadt Hildesheim: zehn Ortsfeuerwehren der FF neu (u. a. Neuhof mit ELW 2, Himmelsthür, Bavenstedt mit WLF).
