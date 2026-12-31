@@ -1607,6 +1607,14 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.82:
+- Stadt Osnabrück: alle sieben Ortsfeuerwehren der FF neu (Voxtrup, Sutthausen, Neustadt mit Drehleiter, Stadtmitte mit GW-Mess, Schinkel, Eversburg, Haste).
+- Rotenburg (Wümme): Frankenbostel, Wense, Ippensen, Bötersen, Fintel.
+- Stade: Mittelsdorf, Neuland, Estorf.
+- Diepholz: Aschen, Heede, Ströhen, Eydelstedt, Hüde-Marl, Uenzen, Wetschen, Anstedt.
+- Osnabrück (Land): Gehrde.
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026), ohne KdoW/MTW/MZF, Koordinaten grob.
+
 Version 8.81:
 - Wolfenbüttel: OF Wolfenbüttel (ELW, TLF; Drehleiter 21/30-01 nur aus der Kennung abgeleitet, im Datensatz markiert), Adersheim, Fümmelse, Ahlum (mit RW), Groß Stöckheim, Wendessen, Leinde, Halchter, LG Atzum.
 - Northeim: Bühle, Hollenstedt, Lagershausen, Höckelheim, Hillerse, Hammenstedt, Hohnstedt.
