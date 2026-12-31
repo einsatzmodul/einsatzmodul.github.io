@@ -1607,6 +1607,13 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.86:
+- Lüneburg: Boltersen, Zeetze, Stapel, Lemgrabe-Dumstorf, Wittorf.
+- Lüchow-Dannenberg: Sachau, Nienbergen, Billerbeck, LG Lüthentien, Plate.
+- Stadt Cuxhaven: Holte-Spangen.
+- Hameln-Pyrmont: Haverbeck, Holtensen, Tündern, Halvestorf.
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026), ohne KdoW/MTW/MTF.
+
 Version 8.85:
 - Peine: Röhrse, Schwicheldt, Eixe, Schmedenstedt, Essinghausen, Berkum.
 - Verden: Eissel (mit Boot), Döhlbergen-Rieda, Hönisch-Hutbergen, Thedinghausen (mit GW-Rüst), Kirchlinteln.
