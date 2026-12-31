@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.01:
+- Korrektur: 41 doppelte Rufnamen innerhalb derselben Wache entfernt (37 Niedersachsen, 4 Bremerhaven/Osterholz); Build entfernt solche Doppelungen jetzt automatisch.
+- Neu: Lingen OF Brögbern; Sarstedt OF Schliekum/Heisede; Alfeld OF Limmer/Hörsum; Osterbrock LF 8/6; Lingen GW-G.
+
 Version 10.00:
 - Korrektur: doppelter Eintrag Florian Emsland 25/17-11 (OF Freren) entfernt.
 
