@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.38:
+- MTW Bergen (Dumme), MTF Seevetal-Lindhorst.
+- Neu: OF Gorleben mit MTF.
+
 Version 9.37:
 - Schnega: 2 MTW. Freiheit: MTW.
 - Neu: OF Förste (Stützpunktfeuerwehr) mit MTW.
