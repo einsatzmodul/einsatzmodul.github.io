@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.10:
+- Neu (LK Hameln-Pyrmont): Aerzen 10 OF, Emmerthal 10 OF, Salzhemmendorf 3 OF, Coppenbrügge 5 OF, Hessisch Oldendorf 8 OF.
+
 Version 10.09:
 - Neu: Südheide OF Weesen, LG Lutterloh; Bergen OF Diesten; Eversen MTW; Hermannsburg ELW 1.
 
