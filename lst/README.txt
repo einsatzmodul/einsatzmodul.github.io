@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.74:
+- Neu LK Rotenburg (Wuemme): SG Geestequelle 9 OF, SG Sottrum 7 OF, SG Zeven 3 OF, SG Fintel 4 OF.
+
 Version 9.73:
 - Neu LK Rotenburg (Wuemme): Bremervoerde 9 OF, SG Tarmstedt 9 OF, SG Selsingen 9 OF, SG Bothel 6 OF.
 
