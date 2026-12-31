@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.16:
+- Neu: Twistringen LG Marhorst und LG Ridderade; Visselhövede OF Kettenburg; Weyhe OF Lahausen LF 10.
+
 Version 10.15:
 - Neu: SG Sittensen 8 OF; Syke OF Henstedt/Jardinghausen/Okel.
 
