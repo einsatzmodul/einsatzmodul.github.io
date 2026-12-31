@@ -1607,6 +1607,13 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.89:
+- Vechta: Lutten, Rechterfeld (neues Gerätehaus 2025, Adresse noch ohne Hausnummer).
+- Landkreis Cuxhaven: Großenhain, Köhlen (mit HLF), Schwegen.
+- Emsland: Twist, Salzbergen und Spelle (je mit Hubrettungsbühne), Schapen, Emsbüren; Schöninghsdorf um ELW, HLF und GW-Messtechnik ergänzt.
+- Region Hannover: Laatzen-Ingeln-Oesselse und alle neun Ortsfeuerwehren von Wennigsen (OF Wennigsen mit Drehleiter).
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026), ohne KdoW/MTW/MZF.
+
 Version 8.88:
 - Nienburg (Weser): Marklohe, Buchhorst-Behlingen-Mehlbergen, Wietzen (mit HLF), Anemolter, Uchte.
 - Emsland: Dörpen und Lathen (beide mit Drehleiter), Heede, Sustrum, Osterbrock, Groß Hesepe, Werlte (mit Drehleiter, RW), Lorup; Haselünne um ELW und zwei TLF ergänzt, Adresse Dammstraße 19.
