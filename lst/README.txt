@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.88:
+- Neu: Amt Neuhaus Kaarssen, Sumte, Tripkau, Wehningen, Haar; Hameln Unsen, Hilligsfeld, Afferde.
+
 Version 9.87:
 - Neu LK Schaumburg: Rodenberg Lauenau, Feggendorf; Auetal 3 OF; Eilsen Luhden; Nienstaedt Helpsen, Schierneichen-Deinsen-Baum.
 
