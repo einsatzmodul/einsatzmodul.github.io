@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.81:
+- Neu LK Lueneburg: SG Ostheide 8 OF, SG Amelinghausen 8 OF, SG Dahlenburg 6 OF.
+
 Version 9.80:
 - Neu LK Lueneburg: SG Bardowick 5 OF, SG Gellersen 5 OF, SG Ilmenau 6 OF, SG Scharnebeck 8 OF.
 
