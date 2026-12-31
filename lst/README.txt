@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.65:
+- Neu LK Osnabrueck: Hasbergen, Hagen a.T.W. (2 OF), Bad Laer, Glandorf (2 OF), Bad Rothenfelde, Belm, Bramsche-Mitte, Engter, Ueffeln-Balkum.
+
 Version 9.64:
 - Neu LK Osnabrueck: SG Bersenbrueck (5 OF), SG Neuenkirchen (3), Bad Iburg (2), Hilter (2), Dissen, Artland Badbergen/Nortrup.
 
