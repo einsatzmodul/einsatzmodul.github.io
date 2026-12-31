@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.38:
+- Neu: Braunschweig OF Bevenrode (2); SG Papenteich OF Meine (6), Groß Schwülper (4).
+
 Version 10.37:
 - Ergänzt: Wendeburg OF Bortfeld MTW, HLF 20; Hohenhameln OF Hohenhameln LF 8/6.
 
