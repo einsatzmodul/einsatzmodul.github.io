@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.33:
+- Braunschweig Innenstadt: 2 MTW.
+- Celle-Hauptwache Innenstadt: 2 KdoW, 2 MTW.
+- Nordhorn Wache Süd: 2 MTF.
+
 Version 9.32:
 - Neu: OF Peine Kernstadt (Schwerpunktfeuerwehr) mit MTW.
 - MTF Braunschweig-Querum; MZF und MTW Syke.
