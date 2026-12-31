@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.45:
+- Neu: OF Bad Lauterberg (KdoW, MTW); Herzberg am Harz: OF Sieber, Scharzfeld, Pöhlde, Lonau (je MTW).
+
 Version 9.44:
 - Neu: OF Barbis, Bartolfelde (Bad Lauterberg); OF Schaafhausen, Gusborn, Damnatz, Jameln (Elbtalaue); OF Ahlden (Aller).
 - MTF Osterhagen.
