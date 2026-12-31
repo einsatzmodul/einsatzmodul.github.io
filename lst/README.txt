@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.46:
+- Neu: OF Herzberg; Bad Sachsa (Bad Sachsa, Neuhof, Steina, Tettenborn); Walkenried (Walkenried, Wieda); Bad Grund (Gittelde, Badenhausen, Eisdorf, Willensen).
+
 Version 9.45:
 - Neu: OF Bad Lauterberg (KdoW, MTW); Herzberg am Harz: OF Sieber, Scharzfeld, Pöhlde, Lonau (je MTW).
 
