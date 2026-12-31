@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.78:
+- Neue Feuerwehrstandorte: Gifhorn (Rade, Westerbeck mit GW-L2 des Landes, Neudorf-Platendorf), Peine (Münstedt, Lengede mit RW, Broistedt, Abbensen, Eddesse, Mödesse), Hildesheim (Sarstedt mit Drehleiter, Wehrstedt, Östrum, Klein Düngen, Giesen im Neubau Emmerker Straße), Wolfsburg (Fallersleben mit Drehleiter, Vorsfelde, Sülfeld, Hehlingen).
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026), ohne KdoW/MTW, Koordinaten grob.
+
 Version 8.77:
 - Neue Feuerwehrstandorte: Celle (Wietze mit RW, Jeversen, Hornbostel, Meißendorf, Thören, Wolthausen, Hermannsburg, Beckedorf, Bonstorf, Baven; dazu zwei Waldbrand-TLF des Landes), Lüneburg (Adendorf mit RW, Bleckede mit Drehleiter, RW und Boot, Garze, Raven/Rolfsen), Harburg (Holm, Holtorfsloh, Ohlendorf, Beckedorf-Metzendorf), Osterode und Umgebung (Osterhagen, Lerbach, Dorste, Düna, Nienstedt, Marke), Hedemünden.
 - Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026), ohne KdoW/MTW, Koordinaten grob.
