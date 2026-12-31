@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.13:
+- LK Goslar: MTW Hahausen, Bredelem, Langelsheim; neu: OF Astfeld, Lautenthal, Alt Wallmoden.
+- Hameln-Pyrmont: MTW Bad Pyrmont; neu: OF Baarsen und Hagen (je mit KdoW).
+- LK Nienburg: MTW Steimbke, Stöckse, Wendenborstel; neu: OF Linsburg, Rodewald, Lichtenhorst.
+
 Version 9.12:
 - LK Osnabrück: MTW bzw. ELW/MTW Melle-Neuenkirchen, Gesmold, Bruchmühlen, Buer, Riemsloh, Altenmelle nachgetragen; neu: OF Markendorf, Oldendorf, Hoyel, Niederholsten.
 - LK Helmstedt: MTW Rottorf, Glentorf; neu: OF Ochsendorf, Lelm, Rhode, Bornum am Elm (Königslutter).
