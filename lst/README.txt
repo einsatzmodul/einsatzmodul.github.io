@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.98:
+- Neu: Liebenburg 3 OF; Elze 6 OF; Bockenem 8 OF; Haren (Ems) 2 OF.
+
 Version 9.97:
 - Neu: SG Leinebergland 8 OF, Freden 3 OF, Hildesheim-Stadt OF; Bad Harzburg 4 OF; Holzminden Neuhaus/Silberborn.
 
