@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.92:
+- Region Hannover: KdoW/MTW/MZF für 31 bestehende Ortsfeuerwehren nachgetragen (Burgdorf, Neustadt a. Rbge., Wedemark, Wunstorf, Lehrte, Springe, Pattensen, Isernhagen, Garbsen).
+- 43 weitere Ortsfeuerwehren der Region Hannover neu, u. a. Lehrte (Arpke, Immensen, Sievershausen, Kolshorn, Steinwedel, Aligse, Röddensen), Neustadt (Mardorf, Schneeren, Basse, Borstel, Niedernstöcken), Wedemark (Brelingen, Meitze, Wennebostel, Berkhof), Wunstorf (Idensen, Blumenau, Kolenfeld, Mesmerode), Springe, Pattensen, Uetze, Isernhagen, Burgwedel, Garbsen, Burgdorf.
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026).
+
 Version 8.91:
 - KdoW, MTW/MTF und MZF der Feuerwehren werden jetzt mit übernommen (vorher bewusst weggelassen).
 - Nachgetragen für rund 240 Wachen, deren Wachenseiten in den letzten Runden ausgewertet wurden: 207 MTW/MTF, 29 KdoW, 23 MZF.
