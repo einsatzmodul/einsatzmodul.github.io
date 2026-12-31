@@ -1607,6 +1607,13 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.88:
+- Nienburg (Weser): Marklohe, Buchhorst-Behlingen-Mehlbergen, Wietzen (mit HLF), Anemolter, Uchte.
+- Emsland: Dörpen und Lathen (beide mit Drehleiter), Heede, Sustrum, Osterbrock, Groß Hesepe, Werlte (mit Drehleiter, RW), Lorup; Haselünne um ELW und zwei TLF ergänzt, Adresse Dammstraße 19.
+- Region Hannover: Ihme-Roloven, Vörie, Harkenbleck, Dedensen, Gümmer, Bilm (mit GW-Dekon), Rethmar, Wehmingen, Haimar.
+- Osterholz-Scharmbeck geprüft: bereits vollständig.
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026), ohne KdoW/MTW/MZF; unvollständige Kennung (Haselünne 20/3x-11) nicht übernommen.
+
 Version 8.87:
 - Wolfsburg: Ortsfeuerwehren Wendschott, Barnstorf, Mörse, Velstove, Kästorf, Brackstedt neu.
 - Geprüft: Freiwillige Feuerwehren Bremen (20 Wehren) und Hamburg (alle Wehren F 1921 bis F 3935) sowie Landkreis Cloppenburg waren bereits vollständig enthalten.
