@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.61:
+- Neu: Uetze (3 OF), Sehnde Dolgen/Muellingen-Wirringen; Laatzen Gleidingen/Rethen ergaenzt.
+
 Version 9.60:
 - Neu Region Hannover: Seelze (6 OF), Ronnenberg (5), Hemmingen (4), Sehnde (6).
 
