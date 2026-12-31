@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.32:
+- Neu: OF Peine Kernstadt (Schwerpunktfeuerwehr) mit MTW.
+- MTF Braunschweig-Querum; MZF und MTW Syke.
+
 Version 9.31:
 - Stade Zug II: MTW und MZF.
 - Neu: OF Winsen (Aller) (Schwerpunktfeuerwehr) mit 2 MTW.
