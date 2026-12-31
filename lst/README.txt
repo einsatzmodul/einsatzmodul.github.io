@@ -1607,6 +1607,12 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.91:
+- KdoW, MTW/MTF und MZF der Feuerwehren werden jetzt mit übernommen (vorher bewusst weggelassen).
+- Nachgetragen für rund 240 Wachen, deren Wachenseiten in den letzten Runden ausgewertet wurden: 207 MTW/MTF, 29 KdoW, 23 MZF.
+- Wachen aus älteren Runden bekommen ihre KdoW/MTW/MZF schrittweise in den nächsten Versionen.
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026).
+
 Version 8.90:
 - Region Hannover: alle acht Ortsfeuerwehren von Gehrden (OF Gehrden mit Drehleiter und RW).
 - Nienburg (Weser): Winzlar, Heemsen, Rohrsen, Anderten, Haßbergen, Wendenborstel.
