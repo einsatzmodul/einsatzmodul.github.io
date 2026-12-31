@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.94:
+- Region Hannover: KdoW/MTW/MZF nachgetragen für Winninghausen, Laatzen, Altwarmbüchen, Isernhagen HB, Engensen, Wunstorf, Pattensen, Resse.
+- 10 weitere Ortsfeuerwehren neu: Barsinghausen (Langreder, Landringhausen, Großgoltern, Hohenbostel, Groß Munzel, Egestorf, Bantorf, Stemmen), Burgwedel (Fuhrberg, Wettmar).
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026).
+
 Version 8.93:
 - Region Hannover: MTW/MZF bzw. KdoW nachgetragen für Langenhagen, Garbsen Wache 2, Neustadt (Mariensee, Eilvese, Wulfelade, Laderholz), Uetze (Dollbergen, Dedenhausen).
 - 13 weitere Ortsfeuerwehren neu: Langenhagen (Engelbostel, Schulenburg, Godshorn, Kaltenweide mit ELW 2, Krähenwinkel mit Boot), Garbsen (Meyenfeld, Heitlingen, Frielingen, Schloß Ricklingen, Osterwald Unterende mit GW-Dekon P), Neustadt (Suttorf, Bordenau, Helstorf).
