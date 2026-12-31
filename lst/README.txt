@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.76:
+- Neu LK Diepholz: Stuhr OF Brinkum, Gross Mackenstedt, Seckenhausen; Syke OF Barrien, Goedestorf.
+
 Version 9.75:
 - Neu LK Diepholz: Stuhr 2 OF, Bassum 8 OF, Syke Heiligenfelde-Clues, SG Barnstorf 6 OF.
 
