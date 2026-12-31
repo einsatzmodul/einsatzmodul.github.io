@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.21:
+- Stadthagen: KdoW und 2 MTW OF Stadthagen.
+- Neu: OF Bommelsen (Walsrode), Hattendorf (Auetal), Allenbostel-Bode-Hanstedt I (Bevensen-Ebstorf), je mit MTW.
+
 Version 9.20:
 - Heidekreis: KdoW und MTW bei den Schwerpunktfeuerwehren Munster und Schneverdingen.
 
