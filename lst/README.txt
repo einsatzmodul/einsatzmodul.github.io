@@ -1607,6 +1607,13 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.83:
+- Salzgitter: Engelnstedt, Groß Mahner, Beddingen (mit Messkraftwagen).
+- Schaumburg: Escher, Rolfshagen, Kathrinhagen, Ahe, Kirchhorsten; Volksen korrigiert auf TSF-W 26/41-28.
+- Uelzen: Molzen, Masendorf, Hansen, Westerweyhe, Groß Liedern.
+- Helmstedt: Büddenstedt, Barmke, Warberg.
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026), ohne KdoW/MTW; Wachen ohne Funkrufnamen (z. B. Salder, Barum) nicht übernommen.
+
 Version 8.82:
 - Stadt Osnabrück: alle sieben Ortsfeuerwehren der FF neu (Voxtrup, Sutthausen, Neustadt mit Drehleiter, Stadtmitte mit GW-Mess, Schinkel, Eversburg, Haste).
 - Rotenburg (Wümme): Frankenbostel, Wense, Ippensen, Bötersen, Fintel.
