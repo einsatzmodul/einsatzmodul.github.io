@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.04:
+- LK Emsland: MTW Lingen, MZF Altenlingen, Bramsche, Baccum, MTW Papenburg-Obenende, MTF Untenende, MTF und MZF Aschendorf nachgetragen.
+- LK Rotenburg: MTW Visselhövede nachgetragen.
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026).
+
 Version 9.03:
 - LK Peine: MTW Lengede und Broistedt nachgetragen.
 - LK Wolfenbüttel: MTW Cremlingen und Adersheim, MTF Schandelah nachgetragen.
