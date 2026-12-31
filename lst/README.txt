@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.41:
+- Neu: OF Wriedel-Schatensen und OF Altenmedingen (je MTW), OF Vechelde-Wahle (2 MTW).
+
 Version 9.40:
 - MTW Rinteln-Goldbeck.
 - Neu: OF Soltau-Wolterdingen mit MTW.
