@@ -1607,6 +1607,12 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.00:
+- LK Göttingen: KdoW und 2 MTW Duderstadt, KdoW StBM Osterode, MTW Lerbach, Nienstedt, Dorste, MTW und MZF Schwiegershausen nachgetragen.
+- LK Hildesheim: KdoW BvD und MTW Sarstedt, MTW Lechstedt, Heinde, Wehrstedt, Klein Düngen, Wesseln-Detfurth nachgetragen.
+- Neu: OF Breitenberg (Duderstadt), LG Ührde (Osterode), OF Ruthe (Sarstedt).
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026).
+
 Version 8.99:
 - LK Osterholz: KdoW (2) und MTW Osterholz-Scharmbeck, MTW Garlstedt, Bornreihe, Axstedt, Vollersode, Seebergen, Worphausen, MTF Hambergen, MZF Stendorf und St. Jürgen nachgetragen.
 - Ortsfeuerwehr Hülseberg neu.
