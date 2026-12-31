@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.98:
+- LK Osterholz: MTW nachgetragen für Grasberg, Schwanewede, Leuchtenburg, Worpswede, Hüttenbusch, Neu St. Jürgen.
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026).
+
 Version 8.97:
 - LK Cuxhaven: MTF Nordleda, ELW 1/MTW/TLF Bad Bederkesa, KdoW Stotel nachgetragen.
 - 8 weitere Ortsfeuerwehren neu: Bülkau, Oberndorf, Osterbruch, Neuenkirchen, Geversdorf (Land Hadeln), Hollen, Abbenseth, Armstorf (Börde Lamstedt).
