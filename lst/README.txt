@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.15:
+- LK Goslar: MTW Wiedelah, Immenrode, Braunlage; neu: OF Weddingen, Hohegeiß (MZF), St. Andreasberg.
+- SG Mittelweser: MTW Stolzenau; neu: OF Holzhausen.
+- Bad Münder: MTW OF Bad Münder; neu: OF Eimbeckhausen und Hachmühlen (je KdoW), Bakede, Nienstedt, Nettelrede, Beber.
+
 Version 9.14:
 - Hessisch Oldendorf: KdoW und MTW OF Hessisch Oldendorf.
 - Bad Harzburg: je 2 MTW OF Bad Harzburg und Bündheim-Schlewecke; neu: OF Harlingerode.
