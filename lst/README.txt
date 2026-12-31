@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.99:
+- Neu: SG Lengerich Langen/Gersten/Wettrup; SG Herzlake Holte; Esterwegen; SG Freren Beesten/Messingen/Andervenne + Fahrzeuge OF Freren (Adresse ergänzt); Meppen HLF 20, VRW, GW-W; Giesen Emmerke/Ahrbergen; Boffzen.
+
 Version 9.98:
 - Neu: Liebenburg 3 OF; Elze 6 OF; Bockenem 8 OF; Haren (Ems) 2 OF.
 
