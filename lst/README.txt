@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.87:
+- Wolfsburg: Ortsfeuerwehren Wendschott, Barnstorf, Mörse, Velstove, Kästorf, Brackstedt neu.
+- Geprüft: Freiwillige Feuerwehren Bremen (20 Wehren) und Hamburg (alle Wehren F 1921 bis F 3935) sowie Landkreis Cloppenburg waren bereits vollständig enthalten.
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026), ohne KdoW/MTW; Reservefahrzeuge nicht übernommen.
+
 Version 8.86:
 - Lüneburg: Boltersen, Zeetze, Stapel, Lemgrabe-Dumstorf, Wittorf.
 - Lüchow-Dannenberg: Sachau, Nienbergen, Billerbeck, LG Lüthentien, Plate.
