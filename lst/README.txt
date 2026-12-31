@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.58:
+- Neu: SG Meinersen (8 OF), SG Isenbuettel (6), SG Wesendorf (8), SG Brome (9).
+
 Version 9.57:
 - Neu: Hohenhameln (7 OF), SG Heeseberg (2), SG Nord-Elm (5), Schoeningen (2); Ergaenzung Schoeningen.
 
