@@ -1607,6 +1607,12 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.02:
+- LK Peine: MTW Edemissen, Eddesse, Solschen, Münstedt, Gadenstedt nachgetragen.
+- LK Wolfenbüttel: KdoW StBM, KdoW BvD und MTW Wolfenbüttel, MTW Ahlum und Remlingen nachgetragen.
+- Neu: Ortsfeuerwehren Adenstedt, Oberg, Bülten, Groß Lafferde, Klein Ilsede (Ilsede), Salzdahlum (Wolfenbüttel).
+- Groß Bülten und Bülten führen laut Quelle denselben MTW-Funkrufnamen 13-17-2; MTW deshalb bei beiden nicht übernommen.
+
 Version 9.01:
 - LK Göttingen: MTW Hann. Münden und Hedemünden nachgetragen.
 - LK Hildesheim: KdoW Alfeld, KdoW StadtBM und MTW Gerzen, MTW Föhrste, Ochtersum, Achtum-Uppen, Moritzberg, Bavenstedt nachgetragen.
