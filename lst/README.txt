@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.99:
+- LK Osterholz: KdoW (2) und MTW Osterholz-Scharmbeck, MTW Garlstedt, Bornreihe, Axstedt, Vollersode, Seebergen, Worphausen, MTF Hambergen, MZF Stendorf und St. Jürgen nachgetragen.
+- Ortsfeuerwehr Hülseberg neu.
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026).
+
 Version 8.98:
 - LK Osterholz: MTW nachgetragen für Grasberg, Schwanewede, Leuchtenburg, Worpswede, Hüttenbusch, Neu St. Jürgen.
 - Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026).
