@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.62:
+- Neu LK Osnabrueck: Georgsmarienhuette (3 OF), Wallenhorst (2), Bissendorf (4), SG Artland (4).
+
 Version 9.61:
 - Neu: Uetze (3 OF), Sehnde Dolgen/Muellingen-Wirringen; Laatzen Gleidingen/Rethen ergaenzt.
 
