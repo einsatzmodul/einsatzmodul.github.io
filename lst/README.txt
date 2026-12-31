@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.23:
+- MTW/MTF bei den Schwerpunktfeuerwehren Winsen (Luhe), Ritterhude und Hitzacker.
+- Neu: OF Groß Heide (SG Elbtalaue) mit MTW.
+
 Version 9.22:
 - LK Harburg: MTW bei den Schwerpunktfeuerwehren Maschen (Seevetal) und Tostedt.
 
