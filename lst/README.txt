@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.52:
+- Neu: Einbeck (6 OF), Uslar (5), Moringen (2), Bad Gandersheim (4); fehlende KdoW/MTW in Bad Gandersheim, Altgandersheim, Seboldshausen, Gremsheim, Moringen.
+
 Version 9.51:
 - Neu: Uslar (6 OF), Nörten-Hardenberg (6), Einbeck (8), Bodenfelde (3).
 
