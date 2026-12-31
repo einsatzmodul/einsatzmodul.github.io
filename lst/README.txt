@@ -1607,6 +1607,13 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.81:
+- Wolfenbüttel: OF Wolfenbüttel (ELW, TLF; Drehleiter 21/30-01 nur aus der Kennung abgeleitet, im Datensatz markiert), Adersheim, Fümmelse, Ahlum (mit RW), Groß Stöckheim, Wendessen, Leinde, Halchter, LG Atzum.
+- Northeim: Bühle, Hollenstedt, Lagershausen, Höckelheim, Hillerse, Hammenstedt, Hohnstedt.
+- Goslar: Jerstedt, Hahndorf, Lochtum, Immenrode, Wiedelah, Lengde.
+- Heidekreis: Bispingen, Behringen, Steinbeck, Groß Eilstorf, Dorfmark (mit RW), Hodenhagen, Eickeloh, Hademstorf.
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026), ohne KdoW/MTW/MTF, Koordinaten grob.
+
 Version 8.80:
 - Emsland: Rhede (Ems), Schöninghsdorf, Sögel, Börger, Haselünne, Bawinkel, Surwold (mit Drehleiter), Herzlake, Freren neu; Meppen um GW-G und Boot ergänzt; Lingen-Bramsche mit neuer Wache Wolkenkamp 2-4.
 - Grafschaft Bentheim: Ohne, Isterberg, Bad Bentheim (mit Hubrettungsbühne), Wietmarschen neu; Schüttorf um ELW, zwei TLF und Drehleiter ergänzt.
