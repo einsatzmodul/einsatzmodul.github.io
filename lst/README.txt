@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.53:
+- Neu: Liebenburg (3 OF), Clausthal-Zellerfeld (3), Bad Harzburg-Westerode, Schladen-Werla (6, LK Wolfenbüttel); Ergänzungen Bad Harzburg und Bündheim-Schlewecke.
+
 Version 9.52:
 - Neu: Einbeck (6 OF), Uslar (5), Moringen (2), Bad Gandersheim (4); fehlende KdoW/MTW in Bad Gandersheim, Altgandersheim, Seboldshausen, Gremsheim, Moringen.
 
