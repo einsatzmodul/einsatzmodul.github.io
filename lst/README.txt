@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.18:
+- Ergänzt: Bad Sachsa OF Bad Sachsa Dekon-P.
+
 Version 10.17:
 - Neu: SG Bothel OF Hemslingen-Söhlingen.
 
