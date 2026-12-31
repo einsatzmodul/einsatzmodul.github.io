@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.55:
+- Neu: SG Sickte (6 OF), SG Oderwald (7), SG Baddeckenstedt (9), Delligsen (2) + Ergaenzung Delligsen.
+
 Version 9.54:
 - Neu: SG Bevern (6 OF), SG Eschershausen-Stadtoldendorf (8), SG Bodenwerder-Polle (6), Seesen (5); MTW-Ergaenzungen in Seesen-Ortsteilen.
 
