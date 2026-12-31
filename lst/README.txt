@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.54:
+- Neu: SG Bevern (6 OF), SG Eschershausen-Stadtoldendorf (8), SG Bodenwerder-Polle (6), Seesen (5); MTW-Ergaenzungen in Seesen-Ortsteilen.
+
 Version 9.53:
 - Neu: Liebenburg (3 OF), Clausthal-Zellerfeld (3), Bad Harzburg-Westerode, Schladen-Werla (6, LK Wolfenbüttel); Ergänzungen Bad Harzburg und Bündheim-Schlewecke.
 
