@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.05:
+- LK Emsland: MTW Haren, Sögel, Sustrum, MTF Börger nachgetragen.
+- LK Rotenburg: MTW Bremervörde nachgetragen.
+- Neu: OF Klein Berßen (SG Sögel), OF Elsdorf (SG Zeven).
+
 Version 9.04:
 - LK Emsland: MTW Lingen, MZF Altenlingen, Bramsche, Baccum, MTW Papenburg-Obenende, MTF Untenende, MTF und MZF Aschendorf nachgetragen.
 - LK Rotenburg: MTW Visselhövede nachgetragen.
