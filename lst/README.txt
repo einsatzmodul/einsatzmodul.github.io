@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.03:
+- Neu: Nordhorn GH Klausheide; Eschede OF Scharnhorst/Endeholz/Höfer; Hambühren GH Wildpfad und OF Oldau.
+
 Version 10.02:
 - Korrektur: Wachen mit Klammer im Gemeindenamen wurden von der Duplikatprüfung fälschlich übersprungen. Nachgetragen: Winsen (Luhe) OF Scharmbeck, Alfeld (Leine) OF Limmer und OF Hörsum.
 
