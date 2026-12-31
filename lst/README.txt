@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.35:
+- MTF Rinteln-Exten.
+- MTW Lehre-Flechtorf (Funkrufname laut Wachenliste, Fahrzeug 2021 ersetzt).
+
 Version 9.34:
 - MTW Vorsfelde (Stadt-JF).
 - MTF Buxtehude Zug I, Zug II, Ovelgönne-Ketzendorf.
