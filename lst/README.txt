@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.86:
+- Neu LK Schaumburg: SG Sachsenhagen 3 OF, SG Lindhorst 3 OF, SG Niedernwoehren 4 OF, SG Nienstaedt 5 OF, SG Eilsen 2 OF.
+
 Version 9.85:
 - Neu LK Schaumburg: Bueckeburg 5 OF, Obernkirchen 4 OF, SG Nenndorf 5 OF, SG Rodenberg 10 OF.
 
