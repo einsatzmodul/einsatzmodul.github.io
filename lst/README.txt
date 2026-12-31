@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.84:
+- Neu LK Schaumburg: Stadthagen Enzen, Probsthagen, Obernwoehren, Krebshagen-Hoerkamp-Langenbruch, GW-L Stadthagen; Rinteln Friedrichswald, Engern.
+
 Version 9.83:
 - Neu LK Verden: SG Thedinghausen 6 OF; Langwedel GW-N.
 
