@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.66:
+- Neu Grafschaft Bentheim: SG Uelsen OF Uelsen und Wilsum, SG Neuenhaus OF Georgsdorf, Wietmarschen OF Schwartenpohl.
+
 Version 9.65:
 - Neu LK Osnabrueck: Hasbergen, Hagen a.T.W. (2 OF), Bad Laer, Glandorf (2 OF), Bad Rothenfelde, Belm, Bramsche-Mitte, Engter, Ueffeln-Balkum.
 
