@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.29:
+- Neu: Leinebergland OF Gronau (Leine) (5), Lamspringe OF Lamspringe (5), Freden OF Freden (5), Diekholzen OF Egenstedt.
+
 Version 10.28:
 - Neu: Bad Salzdetfurth OF Bad Salzdetfurth (6), SG Leinebergland OF Betheln, Banteln, Rheden.
 
