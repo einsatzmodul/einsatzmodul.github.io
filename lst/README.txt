@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.67:
+- Neu Salzgitter: OF Engerode, Uefingen, Sauingen, Salder, Hallendorf, Barum, Heerte, Lesse, Hohenrode, Osterlinde. Nordhorn: GW-L1 Wache Sued, MTF Brandlecht ergaenzt.
+
 Version 9.66:
 - Neu Grafschaft Bentheim: SG Uelsen OF Uelsen und Wilsum, SG Neuenhaus OF Georgsdorf, Wietmarschen OF Schwartenpohl.
 
