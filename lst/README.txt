@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.30:
+- Neu: Vechelde OF Bodenstedt, Edemissen OF Voigtholz-Ahlemissen, Lengede OF Woltwiesche.
+
 Version 10.29:
 - Neu: Leinebergland OF Gronau (Leine) (5), Lamspringe OF Lamspringe (5), Freden OF Freden (5), Diekholzen OF Egenstedt.
 
