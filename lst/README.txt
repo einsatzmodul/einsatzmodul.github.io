@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.35:
+- Neu: Königslutter OF Rotenkamp, Lauingen, Rieseberg, Scheppau; SG Velpke OF Velpke (6), Volkmarsdorf.
+
 Version 10.34:
 - Neu: SG Heeseberg OF Nord GH Ingeleben, GH Dobbeln. Ergänzt: Helmstedt OF Emmerstedt LF 10.
 
