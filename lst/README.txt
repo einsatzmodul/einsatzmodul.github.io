@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.79:
+- Neu LK Diepholz: Sulingen 5 OF/LG; Quad St. Huelfe und KdoW 82/10-03 Diepholz ergaenzt.
+
 Version 9.78:
 - Neu LK Diepholz: Weyhe-Leeste (MZF Drohne), SG Siedenburg 3 OF, SG Schwafoerden 4 OF, SG Altes Amt Lemfoerde 5 OF, Bruchhausen-Vilsen 5 OF. Korrektur: OF Hüde-Marl in OF Hüde umbenannt, TSF 38/40-05 (gehoert nach Marl) entfernt.
 
