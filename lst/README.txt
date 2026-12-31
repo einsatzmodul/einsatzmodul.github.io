@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.24:
+- Neu: Dassel OF Lauenberg, Sievershausen, Lüthorst; Liebenburg OF Othfresen (6).
+
 Version 10.23:
 - Ergänzt: Langenhagen OF Krähenwinkel GW-ASU.
 
