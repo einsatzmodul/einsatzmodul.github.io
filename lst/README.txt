@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.49:
+- Neu: Staufenberg (6 OF), SG Dransfeld (8), Hann. Münden (5), Duderstadt (3); Breitenberg MTW.
+
 Version 9.48:
 - Neu: Gleichen (10 OF), Bovenden (7), Adelebsen (6), SG Radolfshausen (6).
 
