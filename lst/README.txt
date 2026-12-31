@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.17:
+- Hessisch Oldendorf: MTW Fischbeck; neu: OF Rumbeck, Welsede, Barksen.
+- LK Holzminden neu: OF Arholzen, Lauenförde, Fürstenberg, Delligsen.
+
 Version 9.16:
 - Seesen: MTW Ildehausen; neu: OF Seesen (komplett, mit KdoW), Mechtshausen, Kirchberg, Engelade.
 - LK Nienburg neu: OF Drakenburg, Hassel, Pennigsehl, Liebenau (je mit MTW).
