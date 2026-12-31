@@ -1607,6 +1607,13 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.12:
+- LK Osnabrück: MTW bzw. ELW/MTW Melle-Neuenkirchen, Gesmold, Bruchmühlen, Buer, Riemsloh, Altenmelle nachgetragen; neu: OF Markendorf, Oldendorf, Hoyel, Niederholsten.
+- LK Helmstedt: MTW Rottorf, Glentorf; neu: OF Ochsendorf, Lelm, Rhode, Bornum am Elm (Königslutter).
+- LK Lüneburg: neu OF Radegast, Göddingen, Barskamp (Bleckede).
+- LK Vechta: KdoW und 2 MTF Vechta, MTW Visbek, Osterfeine nachgetragen.
+- Melle: Fahrzeuge mit Quelle-Bezeichnung ELW/MTW als MTW geführt.
+
 Version 9.11:
 - LK Harburg: KdoW BvD Buchholz, MTW Rottorf nachgetragen.
 - LK Stade: MTW Horneburg, MTF Ladekop nachgetragen; neu: OF Nottensdorf, Bliedersdorf (Horneburg), Jork, Estebrügge, Königreich (Jork).
