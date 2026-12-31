@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.75:
+- Neue Feuerwehrstandorte: Hameln (Wehrbergen, Hastenbeck, Welliehausen, Rohrsen), Bad Pyrmont (Thal, Großenberg), Hitzacker mit Drehleiter und RW, Samtgemeinde Bevensen-Ebstorf (Bad Bevensen mit Drehleiter und 8 Ortswehren), Melle (Neuenkirchen, Buer, Altenmelle), Bramsche (Sögeln, Epe, Pente).
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026), ohne KdoW/MTW, Koordinaten grob (werden auf dem Gerät per OpenStreetMap verfeinert).
+
 Version 8.74:
 - Sachliche Darstellung (ohne Emojis) gilt jetzt auch für Fahrzeug-, Anrufer- und Nachbar-Links. Bisher wurden Emojis dort noch angezeigt.
 - Zusätzlich entfernt: die Knopf-Symbole ✕, ↺, ↩, ↳ und ⌫. Knöpfe, die nur aus einem Symbol bestanden, zeigen ein Wort (z. B. Löschen, Bearbeiten, Entfernen).
