@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.06:
+- LK Northeim: KdoW SBM, KdoW BvD/OBM und MTW Bad Gandersheim, MTW Altgandersheim, Seboldshausen, Hillerse, Hammenstedt nachgetragen.
+- LK Celle: MTW Hermannsburg und Baven; LK Lüchow-Dannenberg: MTW Clenze.
+- Neu: OF Unterlüß (Südheide) mit KdoW, OF Wrescherode und Gremsheim (Bad Gandersheim).
+
 Version 9.05:
 - LK Emsland: MTW Haren, Sögel, Sustrum, MTF Börger nachgetragen.
 - LK Rotenburg: MTW Bremervörde nachgetragen.
