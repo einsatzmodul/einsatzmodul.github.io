@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.29:
+- MTF/MTW Thune und Veltenhof (Braunschweig), Imsum (Geestland), Freren.
+
 Version 9.28:
 - KdoW Loxstedt, MTW Sögeln und Pente (Bramsche).
 - Neu: OF Dersum (SG Dörpen) mit MTW.
