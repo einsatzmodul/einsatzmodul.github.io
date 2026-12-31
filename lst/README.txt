@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.77:
+- Neue Feuerwehrstandorte: Celle (Wietze mit RW, Jeversen, Hornbostel, Meißendorf, Thören, Wolthausen, Hermannsburg, Beckedorf, Bonstorf, Baven; dazu zwei Waldbrand-TLF des Landes), Lüneburg (Adendorf mit RW, Bleckede mit Drehleiter, RW und Boot, Garze, Raven/Rolfsen), Harburg (Holm, Holtorfsloh, Ohlendorf, Beckedorf-Metzendorf), Osterode und Umgebung (Osterhagen, Lerbach, Dorste, Düna, Nienstedt, Marke), Hedemünden.
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026), ohne KdoW/MTW, Koordinaten grob.
+
 Version 8.76:
 - Neue Feuerwehrstandorte: Lüchow-Dannenberg (Prezelle, Meetschow, Lübbow, Dünsche, Bösel, Gistenbeck, Schweskau-Volzendorf), Rinteln (7 Ortswehren), Achim (Uphusen, Baden, Bierden, Embsen, Uesen), Oyten-Bassen, Langwedel (3 Ortswehren mit Kreis-Dekon), Nienburg (Wienbergen, Hoysinghausen, Höfen, Stolzenau, Steimbke mit Kreis-GW-L2 und 3 Ortswehren).
 - Aufgelöste Wehren (Westendorf, Schaumburg, Eystrup alt) nicht übernommen. Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026), ohne KdoW/MTW, Koordinaten grob.
