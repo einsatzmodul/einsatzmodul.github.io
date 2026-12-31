@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.26:
+- LK Northeim: MTW Höckelheim, KdoW BvD OF Northeim.
+- LK Helmstedt: MTW Königslutter, 2 MZF Schöningen.
+
 Version 9.25:
 - MTW Holdorf und Elze, MZF Sulingen.
 - Neu: OF Hasede (Giesen) mit MTW.
