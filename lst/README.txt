@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.76:
+- Neue Feuerwehrstandorte: Lüchow-Dannenberg (Prezelle, Meetschow, Lübbow, Dünsche, Bösel, Gistenbeck, Schweskau-Volzendorf), Rinteln (7 Ortswehren), Achim (Uphusen, Baden, Bierden, Embsen, Uesen), Oyten-Bassen, Langwedel (3 Ortswehren mit Kreis-Dekon), Nienburg (Wienbergen, Hoysinghausen, Höfen, Stolzenau, Steimbke mit Kreis-GW-L2 und 3 Ortswehren).
+- Aufgelöste Wehren (Westendorf, Schaumburg, Eystrup alt) nicht übernommen. Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026), ohne KdoW/MTW, Koordinaten grob.
+
 Version 8.75:
 - Neue Feuerwehrstandorte: Hameln (Wehrbergen, Hastenbeck, Welliehausen, Rohrsen), Bad Pyrmont (Thal, Großenberg), Hitzacker mit Drehleiter und RW, Samtgemeinde Bevensen-Ebstorf (Bad Bevensen mit Drehleiter und 8 Ortswehren), Melle (Neuenkirchen, Buer, Altenmelle), Bramsche (Sögeln, Epe, Pente).
 - Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026), ohne KdoW/MTW, Koordinaten grob (werden auf dem Gerät per OpenStreetMap verfeinert).
