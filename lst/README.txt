@@ -1607,6 +1607,13 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.80:
+- Emsland: Rhede (Ems), Schöninghsdorf, Sögel, Börger, Haselünne, Bawinkel, Surwold (mit Drehleiter), Herzlake, Freren neu; Meppen um GW-G und Boot ergänzt; Lingen-Bramsche mit neuer Wache Wolkenkamp 2-4.
+- Grafschaft Bentheim: Ohne, Isterberg, Bad Bentheim (mit Hubrettungsbühne), Wietmarschen neu; Schüttorf um ELW, zwei TLF und Drehleiter ergänzt.
+- Holzminden: Varrigsen, Hehlen, Pegestorf, Tuchtfeld, Holzen, Meinbrexen, Golmbach neu.
+- Braunschweig: zwölf Ortsfeuerwehren der FF neu (u. a. Innenstadt, Melverode, Rüningen, Thune, Wenden).
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026), ohne KdoW/MTW/MTF/ZugTrKw, Koordinaten grob.
+
 Version 8.79:
 - Fehler behoben (von mir in 8.70 eingeführt): Wachen mit nachgetragener Adresse wurden bei jedem Datenaufbau erneut angehängt. Langenhagen, Lehrte, Neustadt am Rübenberge und weitere Wachen standen dadurch mehrfach in der Liste, mit doppelten Funkrufnamen. Jetzt wieder je einmal.
 - Doppelte Funkrufnamen bereinigt: Hameln 03-45-02 nur noch in Rohrsen, Boot Bleckede nur an der Bootsstation, Lüneburger DRK-Fahrzeuge (abgeleitete Namen) mit Zusatz DRK, Hamburg SLF-Tunnel Waltershof mit Ortszusatz.
