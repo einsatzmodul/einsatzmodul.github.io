@@ -1607,6 +1607,12 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.01:
+- LK Göttingen: MTW Hann. Münden und Hedemünden nachgetragen.
+- LK Hildesheim: KdoW Alfeld, KdoW StadtBM und MTW Gerzen, MTW Föhrste, Ochtersum, Achtum-Uppen, Moritzberg, Bavenstedt nachgetragen.
+- 6 weitere Ortsfeuerwehren der Stadt Alfeld neu: Eimsen, Brunkensen, Dehnsen, Langenholzen, Imsen-Wispenstein, Röllinghausen.
+- Koordinaten der neuen Wachen ortsgenau geschätzt.
+
 Version 9.00:
 - LK Göttingen: KdoW und 2 MTW Duderstadt, KdoW StBM Osterode, MTW Lerbach, Nienstedt, Dorste, MTW und MZF Schwiegershausen nachgetragen.
 - LK Hildesheim: KdoW BvD und MTW Sarstedt, MTW Lechstedt, Heinde, Wehrstedt, Klein Düngen, Wesseln-Detfurth nachgetragen.
