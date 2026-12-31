@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.27:
+- Neu: Sibbesse 8 OF (Sibbesse, Adenstedt, Grafelde, Sellenstedt, Segeste, Wrisbergholzen, Petze, Almstedt); SG Elm-Asse OF Schliestedt, Barnstorf, Bansleben, Winnigstedt.
+
 Version 10.26:
 - Ergänzt: Bad Harzburg OF Bad Harzburg (TLF 4000, DLAK 23/12, LF 10, LF 10/20, HLF 20, GW-L1), Bündheim-Schlewecke ATV.
 
