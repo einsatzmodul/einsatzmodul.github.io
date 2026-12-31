@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.20:
+- Neu: SG Suderburg OF Hösseringen (MLF), SG Gieboldehausen OF Gieboldehausen (ELW 1, MTW, LF 20/16, HLF 20/16, RW, GW-L1).
+
 Version 10.19:
 - Ergänzt: Bad Lauterberg OF Bad Lauterberg DLK 23/12, HLF 20, LF 30/40, RW 2.
 
