@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.95:
+- LK Cuxhaven: MTW/MTF nachgetragen für Langen, Drangstedt, Hollen, Heerstedt; Neustadt a. Rbge.: KdoW und 2 MTW.
+- 8 weitere Ortsfeuerwehren neu: Lintig-Meckelstedt, Ueterlande/Overwarfe, Stubben, Wellen, Frelsdorf, Lunestedt, Wehldorf, Nöpke.
+- Koordinaten der neuen Wachen ortsgenau geschätzt, Adressen laut BOS-Fahrzeuge.info.
+
 Version 8.94:
 - Region Hannover: KdoW/MTW/MZF nachgetragen für Winninghausen, Laatzen, Altwarmbüchen, Isernhagen HB, Engensen, Wunstorf, Pattensen, Resse.
 - 10 weitere Ortsfeuerwehren neu: Barsinghausen (Langreder, Landringhausen, Großgoltern, Hohenbostel, Groß Munzel, Egestorf, Bantorf, Stemmen), Burgwedel (Fuhrberg, Wettmar).
