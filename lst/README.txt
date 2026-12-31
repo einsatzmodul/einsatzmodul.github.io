@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.48:
+- Neu: Gleichen (10 OF), Bovenden (7), Adelebsen (6), SG Radolfshausen (6).
+
 Version 9.47:
 - Neu: SG Hattorf (4 OF), SG Gieboldehausen (9 OF), Friedland (9 OF), Rosdorf (6 OF).
 
