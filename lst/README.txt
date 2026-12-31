@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.82:
+- Neu LK Verden: Ottersberg 4 OF, Kirchlinteln 6 OF, Doerverden 5 OF.
+
 Version 9.81:
 - Neu LK Lueneburg: SG Ostheide 8 OF, SG Amelinghausen 8 OF, SG Dahlenburg 6 OF.
 
