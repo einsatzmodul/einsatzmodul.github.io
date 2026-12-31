@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.12:
+- Neu: Eschershausen-Stadtoldendorf OF Stadtoldendorf; Bodenwerder-Polle OF Bodenwerder.
+
 Version 10.11:
 - Neu: Aerzen OF Aerzen/Groß Berkel/GH Königsförde; Bad Pyrmont OF Kleinenberg/Neersen/Eichenborn; Bodenwerder-Polle OF Polle.
 
