@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.77:
+- Neu LK Diepholz: Weyhe Erichshof/Lahausen, Wagenfeld, SG Rehden 5 OF, SG Kirchdorf 8 Standorte.
+
 Version 9.76:
 - Neu LK Diepholz: Stuhr OF Brinkum, Gross Mackenstedt, Seckenhausen; Syke OF Barrien, Goedestorf.
 
