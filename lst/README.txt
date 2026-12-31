@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.13:
+- Neu: Sögel OF Sögel ELW 1, TLF 4000, DLK 23/12, LF 20/16; Papenburg OF Untenende DLK, LF 20, HLF 20, GW-L 1, GW-U; Sögel OF Werpeloh.
+
 Version 10.12:
 - Neu: Eschershausen-Stadtoldendorf OF Stadtoldendorf; Bodenwerder-Polle OF Bodenwerder.
 
