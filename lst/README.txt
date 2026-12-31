@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.06:
+- Neu (LK Harburg): SG Jesteburg Lüllau/Bendestorf/Harmstorf; Neu Wulmstorf OF Neu Wulmstorf/Rübke; Stelle OF Stelle/Fliegenberg-Rosenweide; SG Elbmarsch 9 OF.
+
 Version 10.05:
 - Neu (LK Harburg): SG Hollenstedt 5 OF, SG Hanstedt 9 OF, Rosengarten 8 OF, SG Salzhausen 7 OF.
 
