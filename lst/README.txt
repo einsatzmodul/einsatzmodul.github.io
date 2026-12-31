@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.19:
+- Ergänzt: Bad Lauterberg OF Bad Lauterberg DLK 23/12, HLF 20, LF 30/40, RW 2.
+
 Version 10.18:
 - Ergänzt: Bad Sachsa OF Bad Sachsa Dekon-P.
 
