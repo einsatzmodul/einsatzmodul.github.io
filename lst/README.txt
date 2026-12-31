@@ -1607,6 +1607,13 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.84:
+- Stadt Göttingen: neun Ortsfeuerwehren der FF neu (u. a. Weende, Grone mit CBRN-Erkunder, Geismar, Holtensen).
+- Stadt Hildesheim: zehn Ortsfeuerwehren der FF neu (u. a. Neuhof mit ELW 2, Himmelsthür, Bavenstedt mit WLF).
+- Stadt Celle: Altencelle, Garßen, Hustedt, Scheuen, Altenhagen.
+- Gifhorn: Lagesbüttel, Rothemühle, Abbesbüttel, Bokensdorf, Böckelse.
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026), ohne KdoW/MTW/MTF; Wachen ohne Funkrufnamen (z. B. Roringen) nicht übernommen.
+
 Version 8.83:
 - Salzgitter: Engelnstedt, Groß Mahner, Beddingen (mit Messkraftwagen).
 - Schaumburg: Escher, Rolfshagen, Kathrinhagen, Ahe, Kirchhorsten; Volksen korrigiert auf TSF-W 26/41-28.
