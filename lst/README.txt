@@ -1607,6 +1607,12 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.79:
+- Fehler behoben (von mir in 8.70 eingeführt): Wachen mit nachgetragener Adresse wurden bei jedem Datenaufbau erneut angehängt. Langenhagen, Lehrte, Neustadt am Rübenberge und weitere Wachen standen dadurch mehrfach in der Liste, mit doppelten Funkrufnamen. Jetzt wieder je einmal.
+- Doppelte Funkrufnamen bereinigt: Hameln 03-45-02 nur noch in Rohrsen, Boot Bleckede nur an der Bootsstation, Lüneburger DRK-Fahrzeuge (abgeleitete Namen) mit Zusatz DRK, Hamburg SLF-Tunnel Waltershof mit Ortszusatz.
+- Region Hannover: 37 neue Ortsfeuerwehren in Burgdorf, Uetze, Neustadt am Rübenberge, Springe, Pattensen, Barsinghausen, Wedemark, Burgwedel und Isernhagen.
+- Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026), ohne KdoW/MTW, Koordinaten grob.
+
 Version 8.78:
 - Neue Feuerwehrstandorte: Gifhorn (Rade, Westerbeck mit GW-L2 des Landes, Neudorf-Platendorf), Peine (Münstedt, Lengede mit RW, Broistedt, Abbensen, Eddesse, Mödesse), Hildesheim (Sarstedt mit Drehleiter, Wehrstedt, Östrum, Klein Düngen, Giesen im Neubau Emmerker Straße), Wolfsburg (Fallersleben mit Drehleiter, Vorsfelde, Sülfeld, Hehlingen).
 - Quelle BOS-Fahrzeuge.info (Abruf 31.12.2026), ohne KdoW/MTW, Koordinaten grob.
