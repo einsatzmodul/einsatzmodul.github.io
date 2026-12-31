@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.92:
+- Neu: SG Luehe 3 OF, Nordkehdingen Freiburg, Stade Wiepenkathen/Hagen/Buetzflethermoor; SG Aue 10 OF.
+
 Version 9.91:
 - Neu: SG Harsefeld 8 OF, SG Fredenbeck 5 OF, Apensen Sauensiek; SG Schwarmstedt 3 OF; SG Suderburg 6 OF.
 
