@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.47:
+- Neu: SG Hattorf (4 OF), SG Gieboldehausen (9 OF), Friedland (9 OF), Rosdorf (6 OF).
+
 Version 9.46:
 - Neu: OF Herzberg; Bad Sachsa (Bad Sachsa, Neuhof, Steina, Tettenborn); Walkenried (Walkenried, Wieda); Bad Grund (Gittelde, Badenhausen, Eisdorf, Willensen).
 
