@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.40:
+- Neu: Braunschweig OF Ölper (2). Ergänzt: OF Innenstadt WLF, WLF-Kran, GW-L1, ELW 2, LF 20 KatS.
+
 Version 10.39:
 - Neu: Braunschweig OF Bienrode (3), Mascherode (2).
 
