@@ -1607,6 +1607,12 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.14:
+- Hessisch Oldendorf: KdoW und MTW OF Hessisch Oldendorf.
+- Bad Harzburg: je 2 MTW OF Bad Harzburg und Bündheim-Schlewecke; neu: OF Harlingerode.
+- SG Uchte: MTW Hoysinghausen und Höfen; neu: OF Essern.
+- Hameln: MTW Wehrbergen und Holtensen.
+
 Version 9.13:
 - LK Goslar: MTW Hahausen, Bredelem, Langelsheim; neu: OF Astfeld, Lautenthal, Alt Wallmoden.
 - Hameln-Pyrmont: MTW Bad Pyrmont; neu: OF Baarsen und Hagen (je mit KdoW).
