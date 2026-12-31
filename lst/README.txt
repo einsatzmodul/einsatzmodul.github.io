@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.09:
+- LK Stade: OF Ottensen (Buxtehude) als Wache neu angelegt (MTW, MLF); in v9.08 fehlte die Wache, der MTW wurde dort nicht übernommen.
+
 Version 9.08:
 - LK Gifhorn: KdoW Radenbeck, MTW Wittingen nachgetragen.
 - LK Verden: MTW Achim, MTF Baden, Bierden, Embsen, Uesen, Uphusen nachgetragen.
