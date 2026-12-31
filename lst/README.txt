@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.41:
+- Neu: Lüchow OF Woltersdorf (2), Wustrow (5); Gartow OF Holtorf, Lomitz, Lanze. Ergänzt: Gartow ELW 1, Gorleben RTB.
+
 Version 10.40:
 - Neu: Braunschweig OF Ölper (2). Ergänzt: OF Innenstadt WLF, WLF-Kran, GW-L1, ELW 2, LF 20 KatS.
 
