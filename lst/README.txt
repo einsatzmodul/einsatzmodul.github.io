@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.50:
+- Neu: Kalefeld (8 OF), Katlenburg-Lindau (6), Hardegsen (5), Dassel (8).
+
 Version 9.49:
 - Neu: Staufenberg (6 OF), SG Dransfeld (8), Hann. Münden (5), Duderstadt (3); Breitenberg MTW.
 
