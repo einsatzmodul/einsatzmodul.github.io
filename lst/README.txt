@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.10:
+- LK Stade: MTW Assel, Dornbusch; Diepholz: MTW Kirchweyhe; Gifhorn: MTW Stüde, Grußendorf, Westerbeck, MTF Neudorf-Platendorf nachgetragen.
+- 8 weitere Ortsfeuerwehren neu: Hüll, Asselermoor, Drochtersermoor (Drochtersen), Etelsen, Holtebüttel (mit MZF), Völkersen (Langwedel), Dannenbüttel, Triangel (Sassenburg).
+- Koordinaten der neuen Wachen ortsgenau geschätzt.
+
 Version 9.09:
 - LK Stade: OF Ottensen (Buxtehude) als Wache neu angelegt (MTW, MLF); in v9.08 fehlte die Wache, der MTW wurde dort nicht übernommen.
 
