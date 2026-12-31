@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.44:
+- Neu: OF Barbis, Bartolfelde (Bad Lauterberg); OF Schaafhausen, Gusborn, Damnatz, Jameln (Elbtalaue); OF Ahlden (Aller).
+- MTF Osterhagen.
+
 Version 9.43:
 - Neu: OF Hützel (MTW), OF Dibbersen (MTW), OF Trelde (MTF), OF Tönnhausen (MTF).
 - MZF Buchholz-Holm.
