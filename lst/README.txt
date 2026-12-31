@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.97:
+- Neu: SG Leinebergland 8 OF, Freden 3 OF, Hildesheim-Stadt OF; Bad Harzburg 4 OF; Holzminden Neuhaus/Silberborn.
+
 Version 9.96:
 - Neu LK Hildesheim: Algermissen 5 OF, Soehlde 7 OF, Holle 7 OF, Lamspringe 7 OF, Diekholzen 3 OF.
 
