@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.23:
+- Ergänzt: Langenhagen OF Krähenwinkel GW-ASU.
+
 Version 10.22:
 - Neu: Wedemark OF Mellendorf (7), Bissendorf/Scherenbostel (4), Duden-Rodenbostel; Burgwedel OF Großburgwedel (2); Göttingen OF Elliehausen (3), Herberhausen (3), Nikolausberg (2), Roringen (2).
 
