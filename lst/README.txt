@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.34:
+- Neu: SG Heeseberg OF Nord GH Ingeleben, GH Dobbeln. Ergänzt: Helmstedt OF Emmerstedt LF 10.
+
 Version 10.33:
 - Neu: Peine OF Woltorf (2), Salzgitter OF Lichtenberg (2), Gebhardshagen (KdoW).
 
