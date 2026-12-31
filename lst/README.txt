@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.43:
+- Neu: Elbtalaue OF Neu Darchau-Schutschur (3), Gülden (2), Metzingen (3).
+
 Version 10.42:
 - Neu: Elbtalaue OF Wietzetze (2), Karwitz (3), Mützingen (2). Ergänzt: Uelzen OF Oldenstadt GW-L2.
 
