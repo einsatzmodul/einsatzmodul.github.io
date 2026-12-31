@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.37:
+- Schnega: 2 MTW. Freiheit: MTW.
+- Neu: OF Förste (Stützpunktfeuerwehr) mit MTW.
+
 Version 9.36:
 - MTF Neuenkirchen (Vechta); MTF und MZF Vörden.
 - MTW Scheeßel-Hetzwege.
