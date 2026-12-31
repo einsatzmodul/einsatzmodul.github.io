@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.39:
+- Neu: OF Gartow (Stützpunktfeuerwehr) mit MTW.
+- MTF Ilsede-Groß Ilsede.
+
 Version 9.38:
 - MTW Bergen (Dumme), MTF Seevetal-Lindhorst.
 - Neu: OF Gorleben mit MTF.
