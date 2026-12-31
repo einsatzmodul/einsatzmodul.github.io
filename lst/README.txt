@@ -1607,6 +1607,12 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.03:
+- LK Peine: MTW Lengede und Broistedt nachgetragen.
+- LK Wolfenbüttel: MTW Cremlingen und Adersheim, MTF Schandelah nachgetragen.
+- 7 weitere Ortsfeuerwehren neu: Hordorf, Gardessen, Destedt, Klein Schöppenstedt, Abbenrode (Cremlingen), Denstorf/Klein Gleidingen, Vallstedt-Alvesse (Vechelde).
+- Abbenrode: TSF-W nicht übernommen, Funkrufname in der Quelle unplausibel (24/51-03).
+
 Version 9.02:
 - LK Peine: MTW Edemissen, Eddesse, Solschen, Münstedt, Gadenstedt nachgetragen.
 - LK Wolfenbüttel: KdoW StBM, KdoW BvD und MTW Wolfenbüttel, MTW Ahlum und Remlingen nachgetragen.
