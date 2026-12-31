@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.18:
+- Grafschaft Bentheim: MTF Hoogstede und Ringe/Neugnadenfeld.
+- Schaumburg: MTW Todenmann; KdoW und MTW OF Bückeburg; neu: OF Scheie, Meinsen-Warber-Achum.
+
 Version 9.17:
 - Hessisch Oldendorf: MTW Fischbeck; neu: OF Rumbeck, Welsede, Barksen.
 - LK Holzminden neu: OF Arholzen, Lauenförde, Fürstenberg, Delligsen.
