@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.43:
+- Neu: OF Hützel (MTW), OF Dibbersen (MTW), OF Trelde (MTF), OF Tönnhausen (MTF).
+- MZF Buchholz-Holm.
+
 Version 9.42:
 - Neu: OF Ebstorf (MTW), OF Over-Bullenhausen (MZF), OF Sierße-Fürstenau GH Fürstenau (MTF), OF Honerdingen (MTF).
 
