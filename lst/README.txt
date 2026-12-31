@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.08:
+- Neu: SG Lachendorf 5 OF; SG Flotwedel Sandlingen/Offensen/Bröckel/Hohnebostel; Lohne OF Lohne VLF und GW-VCU, OF Südlohne GW-Pritsche.
+
 Version 10.07:
 - Neu: Jesteburg OF Jesteburg; Neu Wulmstorf OF Elstorf; Faßberg OF Faßberg/Poitzen/Müden (Örtze); SG Flotwedel OF Eicklingen/Wienhausen/Langlingen/Wiedenrode/Oppershausen/Nienhof.
 
