@@ -1607,6 +1607,10 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 9.11:
+- LK Harburg: KdoW BvD Buchholz, MTW Rottorf nachgetragen.
+- LK Stade: MTW Horneburg, MTF Ladekop nachgetragen; neu: OF Nottensdorf, Bliedersdorf (Horneburg), Jork, Estebrügge, Königreich (Jork).
+
 Version 9.10:
 - LK Stade: MTW Assel, Dornbusch; Diepholz: MTW Kirchweyhe; Gifhorn: MTW Stüde, Grußendorf, Westerbeck, MTF Neudorf-Platendorf nachgetragen.
 - 8 weitere Ortsfeuerwehren neu: Hüll, Asselermoor, Drochtersermoor (Drochtersen), Etelsen, Holtebüttel (mit MZF), Völkersen (Langwedel), Dannenbüttel, Triangel (Sassenburg).
