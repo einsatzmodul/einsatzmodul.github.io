@@ -1607,6 +1607,11 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 8.97:
+- LK Cuxhaven: MTF Nordleda, ELW 1/MTW/TLF Bad Bederkesa, KdoW Stotel nachgetragen.
+- 8 weitere Ortsfeuerwehren neu: Bülkau, Oberndorf, Osterbruch, Neuenkirchen, Geversdorf (Land Hadeln), Hollen, Abbenseth, Armstorf (Börde Lamstedt).
+- Koordinaten der neuen Wachen ortsgenau geschätzt, Adressen laut BOS-Fahrzeuge.info.
+
 Version 8.96:
 - LK Cuxhaven: MTW/MTF/MZF nachgetragen für Wremen, Midlum, Schiffdorf, Wehdel, Westersode.
 - 11 weitere Ortsfeuerwehren neu: Hagen, Wittstedt, Rechtenfleth, Nordholz, Wursterheide, Misselwarden, Wanhöden, Cappel-Neufeld, Altluneberg, Spaden, Sellstedt.
