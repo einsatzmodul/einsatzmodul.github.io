@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.52:
+- Neu: Ahlden OF Eilte (TSF), Wolfsburg OF Hattorf (KdoW, TSF-W). Einstellige Funkrufnamen laut Quelle übernommen.
+
 Version 10.51:
 - Korrektur: OF Bortfeld Adresse Polterdamm 5 (Umzug 2021). Entfernt (laut Quelle a.D. bzw. falsch zugeordnet): Langelsheim TLF 12/21-24, OF Esebeck mit LF 10/6 05/45-02, Gildehaus LF 8 35/43-21, Schüttorf MZF 36/59-11.
 
