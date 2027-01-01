@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.48:
+- Neu: Grafschaft Hoya OF Bücken (4), Gemeinde Warpe GH Warpe (TSF).
+
 Version 10.47:
 - Neu: Grafschaft Hoya OF Hilgermissen-Ubbendorf, Warpe Standort Helzendorf; Weser-Aue OF Hesterberg-Mainsche.
 
