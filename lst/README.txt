@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.46:
+- Neu: SG Uchte OF Steinbrink, Huddestorf, Raddestorf, Nordel; SG Mittelweser OF Leese, Müsleringen-Diethe GH Diethe.
+
 Version 10.45:
 - Neu: Weser-Aue OF Bühren (MLF).
 
