@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.50:
+- Neu: Walsrode OF Benzen (LF 20 KatS).
+
 Version 10.49:
 - Neu: LK Verden FTZ Verden (6). Ergänzt: OF Verden KdoW 18/10-01.
 
