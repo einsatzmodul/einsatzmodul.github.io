@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.44:
+- Neu: Neuenhaus OF Veldhausen (3, Funkrufname laut Quelle Florian Ems-Vechte). Ergänzt: Vechta GW-L2, Schüttorf KdoW, Bad Bentheim RW 1, Gildehaus GW.
+
 Version 10.43:
 - Neu: Elbtalaue OF Neu Darchau-Schutschur (3), Gülden (2), Metzingen (3).
 
