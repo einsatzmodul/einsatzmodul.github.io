@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.58:
+- Neu: Eschede OF Habighorst (ELW 1, TLF 4000, LF 10).
+
 Version 10.57:
 - Neu: SG Horneburg OF Agathenburg, Dollern; SG Oldendorf-Himmelpforten OF Burweg, Brobergen, Kranenburg.
 
