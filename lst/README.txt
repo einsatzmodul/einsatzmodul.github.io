@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.57:
+- Neu: SG Horneburg OF Agathenburg, Dollern; SG Oldendorf-Himmelpforten OF Burweg, Brobergen, Kranenburg.
+
 Version 10.56:
 - Neu: SG Apensen OF Beckdorf; SG Fredenbeck OF Essel; SG Nordkehdingen OF Oederquart, Wischhafen, Krummendeich, Balje-Hörne; SG Lühe OF Mittelnkirchen, Guderhandviertel.
 
