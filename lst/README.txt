@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.54:
+- Funkrufnamen Ostfriesland/Oldenburg-Land/Wesermarsch u. a. ebenfalls einheitlich zweistellig.
+
 Version 10.53:
 - Funkrufnamen einheitlich: letzte Stelle immer zweistellig (z. B. 33/45-5 -> 33/45-05, Florian Friesland 12-45-1 -> 12-45-01).
 
