@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.59:
+- Neu: Winsen (Aller) OF Bannetze (TSF-W). Ergänzt: Hambühren MLF 24/42-01, LF 20 KatS 89/44-02.
+
 Version 10.58:
 - Neu: Eschede OF Habighorst (ELW 1, TLF 4000, LF 10).
 
