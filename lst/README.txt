@@ -1607,6 +1607,9 @@ Version 5.05:
   („a, b“ = a ODER b). Mit „🚑 NA-Indikation“ markierte Knöpfe ziehen weiterhin einen Notarzt.
 - Nur „Unauffällig“ (ohne weitere Befunde) zählt weiter als unauffälliges E (R0 möglich).
 
+Version 10.53:
+- Funkrufnamen einheitlich: letzte Stelle immer zweistellig (z. B. 33/45-5 -> 33/45-05, Florian Friesland 12-45-1 -> 12-45-01).
+
 Version 10.52:
 - Neu: Ahlden OF Eilte (TSF), Wolfsburg OF Hattorf (KdoW, TSF-W). Einstellige Funkrufnamen laut Quelle übernommen.
 
